@@ -1,0 +1,15 @@
+# Secrets & server config
+.env
+config/config.php
+
+# Runtime enquiry logs & rate limiting
+storage/enquiries.jsonl
+storage/ratelimit.json
+
+# OS / Editor / temp
+.DS_Store
+Thumbs.db
+node_modules/
+tmp-chrome/
+docs/screenshots/
+*.log
