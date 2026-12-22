@@ -1,23 +1,50 @@
 ErrorDocument 404 /404.html
-# Old addresses keep working.
+
+# Security headers
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>
+
+# Block direct access to private config, storage, and environment files
+<FilesMatch "^\.env|config\.php|enquiries\.jsonl|ratelimit\.json$">
+  Require all denied
+</FilesMatch>
+
+# Preserve legacy URLs with 301 redirects
 RedirectMatch 301 ^/estimate\.html$ /contact.html
 RedirectMatch 301 ^/how-much-does-a-small-business-website-cost/?$ /website-cost.html
 RedirectMatch 301 ^/local-seo-checklist-for-small-businesses/?$ /local-seo-checklist.html
 RedirectMatch 301 ^/5-tasks-small-businesses-should-automate-first/?$ /automate-first.html
 RedirectMatch 301 ^/privacy-policy/?$ /privacy.html
-RedirectMatch 301 ^/(pricing|about|blog|terms|services)/?$ /$1.html
+RedirectMatch 301 ^/(pricing|about|blog|terms|services|work|studio|build)/?$ /$1.html
 RedirectMatch 301 ^/achievements/?$ /work.html
 RedirectMatch 301 ^/packages/?$ /pricing.html
 RedirectMatch 301 ^/(start|contact)/?$ /contact.html
-RedirectMatch 301 ^/services/.+$ /services.html
+
+# Allow real individual service pages (/services/*.html), redirect unknown legacy /services/* paths
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^(storage|config|scripts|docs)/ - [F,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^services/.+$ /services.html [R=301,L]
+</IfModule>
+
+# Caching
 <IfModule mod_expires.c>
   ExpiresActive On
   ExpiresByType image/webp "access plus 30 days"
   ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
   ExpiresByType font/woff2 "access plus 1 year"
   ExpiresByType text/css "access plus 7 days"
   ExpiresByType application/javascript "access plus 7 days"
 </IfModule>
+
+# Compression
 <IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml application/xml
 </IfModule>

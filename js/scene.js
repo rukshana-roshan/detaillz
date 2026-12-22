@@ -186,7 +186,13 @@
     const need = () => {
       if (window.THREE) return go();
       let s = document.querySelector('script[src$="three.min.js"]');
-      if (!s) { s = document.createElement('script'); s.src = 'js/three.min.js'; document.body.append(s); }
+      if (!s) {
+        const self = document.querySelector('script[src*="scene.js"]');
+        const prefix = self ? self.getAttribute('src').replace(/scene\.js.*$/, '') : 'js/';
+        s = document.createElement('script');
+        s.src = prefix + 'three.min.js';
+        document.body.append(s);
+      }
       s.addEventListener('load', go);
     };
     document.readyState === 'complete' ? need() : addEventListener('load', need);

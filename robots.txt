@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /storage/
+Disallow: /config/
+Disallow: /scripts/
 
 Sitemap: https://www.detaillz.com/sitemap.xml
