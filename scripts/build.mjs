@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { SITE, ICONS, SERVICE_GROUPS, SERVICES, PLANS, PACKAGES, PROJECTS, ARTICLES } from './data.mjs';
+import { SITE, ICONS, SERVICE_GROUPS, SERVICES, PLANS, PACKAGES, PROJECTS, PORTFOLIO_PROJECTS, ARTICLES } from './data.mjs';
 import { layout, esc, orgSchema, breadcrumbSchema, ctaBand } from './templates.mjs';
 
 const ROOT = path.resolve(process.cwd());
@@ -366,6 +366,51 @@ const buildIndex = () => {
   </div>
 </section>`;
 
+  const renderPortfolioCard = p => `
+    <article class="pf-card">
+      <a class="pf-media" href="${esc(p.liveUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Open ${esc(p.title)} live demo">
+        <img src="${p.img}" alt="${esc(p.alt)}" width="640" height="360" loading="eager" decoding="async">
+      </a>
+      <div class="pf-body">
+        <span class="pf-cat">${esc(p.category)}</span>
+        <h3>${esc(p.title)}</h3>
+        <p>${esc(p.desc)}</p>
+        <div class="pf-tags">${p.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>
+        <div class="pf-links">
+          <a class="more" href="${esc(p.liveUrl)}" target="_blank" rel="noopener noreferrer">View live ↗</a>
+          ${p.repoUrl ? `<a class="pf-repo" href="${esc(p.repoUrl)}" target="_blank" rel="noopener noreferrer">GitHub</a>` : ''}
+        </div>
+      </div>
+    </article>`;
+
+  const portfolioCarousel = `
+<section class="sec ink arch-grid pf-sec" id="portfolio-carousel" aria-labelledby="h-pf">
+  <div class="wrap">
+    <div class="head" data-r>
+      <div>
+        <p class="label">Portfolio projects</p>
+        <h2 id="h-pf">Built projects &amp; live demos</h2>
+        <p class="lead">Real web, e-commerce, full-stack and AI studio projects from Rukshana’s portfolio — auto-scrolling smoothly. Hover any card or press Pause to inspect.</p>
+      </div>
+      <div class="side pf-controls">
+        <button type="button" class="pf-btn" data-pf-prev aria-label="Previous project">←</button>
+        <button type="button" class="pf-btn pf-play" data-pf-toggle aria-pressed="false" aria-label="Pause automatic carousel">Pause</button>
+        <button type="button" class="pf-btn" data-pf-next aria-label="Next project">→</button>
+      </div>
+    </div>
+  </div>
+  <div class="pf-viewport" id="pf-viewport" aria-label="Automatic horizontal project carousel">
+    <div class="pf-track" id="pf-track">
+      ${PORTFOLIO_PROJECTS.map(renderPortfolioCard).join('')}
+      ${PORTFOLIO_PROJECTS.map(renderPortfolioCard).join('')}
+    </div>
+  </div>
+  <div class="wrap pf-foot">
+    <p class="small muted">Showing 8 web, e-commerce, full-stack &amp; AI projects. Interactive demos and sample builds are clearly linked.</p>
+    <a class="more" style="color:var(--mint)" href="https://rukshana-roshan.github.io/portfolio-rukshana/" target="_blank" rel="noopener noreferrer">Open full portfolio ${ICONS.arrow}</a>
+  </div>
+</section>`;
+
   const workPreview = `
 <section class="sec" aria-labelledby="h-work">
   <div class="wrap">
@@ -512,7 +557,7 @@ const buildIndex = () => {
     schemas: [orgSchema(), { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: SITE.domain }, faqSchema],
     headExtra: `<link rel="preload" href="img/tiles-1400.webp" as="image" imagesrcset="img/tiles-1400.webp 1400w, img/tiles-2400.webp 2400w" imagesizes="100vw">`,
     scripts: ['js/hero.js'],
-    content: hero + ticker + paths + spotlight + journey + servicesBento + workPreview + featuredCase + studioPreview + trust + pricing + faq + ctaBand('')
+    content: hero + ticker + paths + spotlight + journey + servicesBento + portfolioCarousel + workPreview + featuredCase + studioPreview + trust + pricing + faq + ctaBand('')
   }));
 };
 

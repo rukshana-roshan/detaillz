@@ -130,3 +130,84 @@
     });
   }
 }
+
+  // ---- 5. Automatic Side Carousel (Portfolio Projects) ----
+  {
+    const pfViewport = document.querySelector('#pf-viewport');
+    const pfTrack = document.querySelector('#pf-track');
+    if (pfViewport && pfTrack) {
+      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const toggleBtn = document.querySelector('[data-pf-toggle]');
+      const prevBtn = document.querySelector('[data-pf-prev]');
+      const nextBtn = document.querySelector('[data-pf-next]');
+      let paused = calm;
+      let hovering = false;
+      let offset = 0;
+      let lastTs = 0;
+      let startX = null;
+      const SPEED = 44; // px/s calm horizontal side glide
+
+      const halfWidth = () => pfTrack.scrollWidth / 2;
+
+      const applyTransform = () => {
+        const half = halfWidth();
+        if (half <= 0) return;
+        while (offset >= half) offset -= half;
+        while (offset < 0) offset += half;
+        pfTrack.style.transform = `translate3d(${-offset.toFixed(1)}px, 0, 0)`;
+      };
+
+      const tick = ts => {
+        if (!lastTs) lastTs = ts;
+        const dt = Math.min(0.05, (ts - lastTs) / 1000);
+        lastTs = ts;
+        if (!paused && !hovering && !document.hidden) {
+          offset += SPEED * dt;
+          applyTransform();
+        }
+        requestAnimationFrame(tick);
+      };
+
+      const syncToggle = () => {
+        if (!toggleBtn) return;
+        toggleBtn.setAttribute('aria-pressed', String(paused));
+        toggleBtn.setAttribute('aria-label', paused ? 'Play automatic carousel' : 'Pause automatic carousel');
+        toggleBtn.textContent = paused ? 'Play' : 'Pause';
+      };
+
+      const stepCard = dir => {
+        const card = pfTrack.querySelector('.pf-card');
+        const step = card ? card.offsetWidth + 24 : 360;
+        offset += dir * step;
+        pfTrack.style.transition = calm ? 'none' : 'transform 420ms cubic-bezier(.19,1,.22,1)';
+        applyTransform();
+        setTimeout(() => { pfTrack.style.transition = ''; }, 440);
+      };
+
+      pfViewport.addEventListener('pointerenter', () => { hovering = true; });
+      pfViewport.addEventListener('pointerleave', () => { hovering = false; });
+      pfViewport.addEventListener('focusin', () => { hovering = true; });
+      pfViewport.addEventListener('focusout', () => { hovering = false; });
+
+      // Touch swipe support on mobile
+      pfViewport.addEventListener('touchstart', e => {
+        startX = e.touches[0].clientX;
+        hovering = true;
+      }, { passive: true });
+      pfViewport.addEventListener('touchend', e => {
+        if (startX !== null) {
+          const dx = startX - e.changedTouches[0].clientX;
+          if (Math.abs(dx) > 40) stepCard(dx > 0 ? 1 : -1);
+          startX = null;
+        }
+        hovering = false;
+      }, { passive: true });
+
+      toggleBtn?.addEventListener('click', () => { paused = !paused; syncToggle(); });
+      prevBtn?.addEventListener('click', () => stepCard(-1));
+      nextBtn?.addEventListener('click', () => stepCard(1));
+
+      syncToggle();
+      requestAnimationFrame(tick);
+    }
+  }

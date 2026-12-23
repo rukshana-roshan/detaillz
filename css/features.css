@@ -2263,3 +2263,174 @@ legend {
   .seg { width: 100%; }
   .seg button { flex: 1; padding: 0 10px; font-size: 13px; }
 }
+
+/* ==========================================================================
+   PORTFOLIO AUTOMATIC SIDE CAROUSEL (Homepage)
+   Smooth GPU-composited infinite horizontal marquee + manual Prev/Next + Pause
+   ========================================================================== */
+.pf-sec { overflow: hidden; }
+.head > .side.pf-controls,
+.pf-controls {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+@media (max-width: 860px) {
+  .head > .side.pf-controls,
+  .pf-controls { justify-content: flex-start; }
+}
+.pf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--line-dark-strong);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--white);
+  font-size: 14px;
+  font-weight: 600;
+  transition: background var(--dur-hover) var(--ease), border-color var(--dur-hover) var(--ease);
+}
+.pf-btn:hover { background: rgba(185, 122, 255, 0.18); border-color: var(--mint); }
+.pf-btn.pf-play { padding-inline: 16px; }
+
+.pf-viewport {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  overflow: hidden;
+  padding-block: 10px 18px;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
+}
+.pf-viewport::-webkit-scrollbar { display: none; }
+
+.pf-track {
+  display: flex;
+  gap: 24px;
+  width: max-content;
+  padding-inline: var(--margin);
+  will-change: transform;
+}
+
+.pf-card {
+  width: clamp(290px, 31vw, 390px);
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  background: var(--card-dark);
+  border: 1px solid var(--line-dark-strong);
+  border-radius: 18px;
+  overflow: hidden;
+  transition: border-color var(--dur-panel) var(--ease), transform var(--dur-panel) var(--ease), box-shadow var(--dur-panel) var(--ease);
+}
+.pf-card:hover {
+  border-color: var(--mint);
+  transform: translateY(-4px);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.45);
+}
+.pf-media {
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #07072B;
+  border-bottom: 1px solid var(--line-dark);
+}
+.pf-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform var(--dur-enter) var(--ease);
+}
+.pf-card:hover .pf-media img { transform: scale(1.04); }
+
+.pf-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+  flex: 1;
+}
+.pf-cat {
+  align-self: flex-start;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(185, 122, 255, 0.14);
+  color: var(--mint);
+  border: 1px solid rgba(185, 122, 255, 0.28);
+}
+.pf-body h3 {
+  font-size: 20px;
+  color: var(--white);
+  line-height: 1.22;
+}
+.pf-body p {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--body-dark);
+}
+.pf-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+.pf-tags span {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted-dark);
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--line-dark);
+  background: rgba(255, 255, 255, 0.03);
+}
+.pf-links {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--line-dark);
+}
+.pf-links .more {
+  color: var(--mint) !important;
+  min-height: 36px;
+  font-size: 14px;
+}
+.pf-links .more:hover { color: var(--white) !important; }
+.pf-repo {
+  color: var(--body-dark) !important;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line-dark-strong);
+  transition: all var(--dur-hover) var(--ease);
+}
+.pf-repo:hover { color: var(--white) !important; border-color: var(--white); background: rgba(255, 255, 255, 0.08); }
+
+.pf-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 24px;
+  margin-top: var(--space-4);
+}
+@media (max-width: 640px) {
+  .pf-controls { width: 100%; justify-content: flex-start; }
+  .pf-card { width: 284px; }
+  .pf-viewport { mask-image: none; -webkit-mask-image: none; }
+}

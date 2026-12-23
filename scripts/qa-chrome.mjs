@@ -199,6 +199,19 @@ try {
   const tickerPaused = await evalJs(`document.querySelector('#promise-ticker').classList.contains('is-paused')`);
   ok('Promise ticker Pause button works', tickerPaused);
 
+  await evalJs(`document.querySelector('#portfolio-carousel').scrollIntoView({ block: 'start' })`);
+  await new Promise(r => setTimeout(r, 900));
+  const pfTx1 = await evalJs(`document.querySelector('#pf-track').style.transform`);
+  await new Promise(r => setTimeout(r, 700));
+  const pfTx2 = await evalJs(`document.querySelector('#pf-track').style.transform`);
+  ok('Portfolio carousel auto-scrolls horizontally', pfTx1 !== pfTx2, `${pfTx1} -> ${pfTx2}`);
+  const pfImgsOk = await evalJs(`[...document.querySelectorAll('#pf-track img')].every(i => i.complete && i.naturalWidth > 0)`);
+  ok('All portfolio carousel images loaded cleanly', pfImgsOk);
+  await shot('home-v3-portfolio-carousel.png', false);
+  await evalJs(`document.querySelector('[data-pf-toggle]').click()`);
+  const pfPaused = await evalJs(`document.querySelector('[data-pf-toggle]').getAttribute('aria-pressed') === 'true'`);
+  ok('Portfolio carousel Pause button works', pfPaused);
+
   await evalJs(`document.querySelector('#services-overview').scrollIntoView()`);
   await new Promise(r => setTimeout(r, 400));
   await evalJs(`window.scrollBy(0, 1200)`);

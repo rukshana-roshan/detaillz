@@ -529,6 +529,97 @@ export const PROJECTS = [
   }
 ];
 
+export const PORTFOLIO_PROJECTS = [
+  {
+    id: 'lanka-ease',
+    title: 'LankaEase',
+    category: 'Full-Stack Platform',
+    img: 'img/portfolio/lanka-ease-platform.jpg',
+    alt: 'LankaEase Sri Lankan local services platform architecture and workflow',
+    desc: 'On-demand local services platform connecting households with verified trades, real-time GPS tracking, 3 languages and QR invoicing.',
+    tags: ['React', 'TypeScript', 'Spring Boot', 'Supabase'],
+    liveUrl: 'https://lanka-ease.netlify.app',
+    repoUrl: ''
+  },
+  {
+    id: 'anaverse',
+    title: 'Anaverse Healthcare',
+    category: 'Full-Stack & Booking',
+    img: 'img/portfolio/anaverse-healthcare.jpg',
+    alt: 'Anaverse Healthcare hospital website and appointment booking interface',
+    desc: 'Hospital website and live appointment booking platform with PayHere card payments, role dashboards and double-booking protection.',
+    tags: ['React', 'Spring Boot', 'PostgreSQL', 'Docker'],
+    liveUrl: 'https://hospital-booking-system-goki.vercel.app',
+    repoUrl: 'https://github.com/rukshana-roshan/hospital-booking-system'
+  },
+  {
+    id: 'homemart',
+    title: 'HomeMart',
+    category: 'WooCommerce Store',
+    img: 'img/portfolio/homemart-woocommerce.jpg',
+    alt: 'HomeMart custom WooCommerce store shown on desktop and mobile',
+    desc: 'Custom WooCommerce theme and PHP plugin for home & kitchen retail with AJAX slide-out cart, REST live search and 25-district checkout.',
+    tags: ['WooCommerce', 'WordPress', 'PHP', 'REST API'],
+    liveUrl: 'https://homemartshop.infinityfree.io/',
+    repoUrl: 'https://github.com/rukshana-roshan/homemart-woocommerce'
+  },
+  {
+    id: 'dar-al-haya',
+    title: 'Dar Al Haya',
+    category: 'Luxury Boutique Web',
+    img: 'img/portfolio/dar-al-haya-showcase.jpg',
+    alt: 'Dar Al Haya luxury modest fashion boutique website on laptop and mobile',
+    desc: 'Seven-page luxury abaya boutique website built for an Australian client with AUD pricing, lightbox gallery and WhatsApp enquiries.',
+    tags: ['HTML5', 'CSS3', 'JavaScript', 'Responsive'],
+    liveUrl: 'https://rukshana-roshan.github.io/Abaya-shop-website/',
+    repoUrl: 'https://github.com/rukshana-roshan/Abaya-shop-website'
+  },
+  {
+    id: 'noir-aura',
+    title: 'NOIR & AURA',
+    category: 'Interactive Brand Web',
+    img: 'img/portfolio/coffee-shop-showcase.jpg',
+    alt: 'NOIR and AURA specialty coffee atelier website screenshot',
+    desc: 'Cinematic specialty-coffee experience featuring a live drink customizer, thermal roast simulator, brew lab and Web Audio soundscape.',
+    tags: ['HTML5', 'CSS3', 'Canvas', 'Web Audio API'],
+    liveUrl: 'https://rukshana-roshan.github.io/coffee-shop/',
+    repoUrl: 'https://github.com/rukshana-roshan/coffee-shop'
+  },
+  {
+    id: 'ceylon-brew-house',
+    title: 'Ceylon Brew House',
+    category: 'WordPress Café Site',
+    img: 'img/portfolio/ceylon-brew-house-wordpress.jpg',
+    alt: 'Ceylon Brew House WordPress tea café website home page',
+    desc: 'Six-page calm WordPress & Elementor café website showcasing Ceylon tea menus, gift packs, table reservations and WhatsApp chat.',
+    tags: ['WordPress', 'Elementor', 'Astra', 'Responsive'],
+    liveUrl: 'https://homemart.space/',
+    repoUrl: ''
+  },
+  {
+    id: 'nexa-ai',
+    title: 'Nexa AI Studio',
+    category: 'AI Business Website',
+    img: 'img/portfolio/nexa-Ai-website.jpg',
+    alt: 'Nexa AI Studio website screenshot',
+    desc: 'AI-focused digital studio site crafted with engaging animations, structured service highlights and conversion-focused CTAs.',
+    tags: ['HTML5', 'CSS3', 'JavaScript', 'Bootstrap'],
+    liveUrl: 'https://rukshana-roshan.github.io/nexa-Ai-studio-website/',
+    repoUrl: 'https://github.com/rukshana-roshan/nexa-Ai-studio-website'
+  },
+  {
+    id: 'digital-studio',
+    title: 'Digital Studio',
+    category: 'Agency Website',
+    img: 'img/portfolio/digital-studio-website.jpg',
+    alt: 'Digital Studio agency website screenshot',
+    desc: 'Professional agency showcase highlighting digital services, company overview, case studies and creative portfolio structure.',
+    tags: ['HTML5', 'CSS3', 'Bootstrap', 'Responsive'],
+    liveUrl: 'https://rukshana-roshan.github.io/digital-studio-website/',
+    repoUrl: 'https://github.com/rukshana-roshan/digital-studio-website'
+  }
+];
+
 export const ARTICLES = [
   {
     slug: 'website-cost.html',
