@@ -29,6 +29,22 @@ header.top { transition: transform var(--dur-enter) var(--ease), opacity var(--d
 .js .at-logo header.top:not(:focus-within) { transform: translateY(-100%); opacity: 0; pointer-events: none; }
 .open-hint { display: none; }
 
+/* Service names drifting past the logo: see-through, not clickable */
+.open-title { position: relative; padding-block: 110px; }
+.drift {
+  position: absolute; left: 0; right: 0; overflow: hidden; pointer-events: none; user-select: none;
+  color: var(--indigo); opacity: 0.3;
+  font-family: var(--font-head); font-size: clamp(1.25rem, min(4.2svh, 6.5vw), 2.9rem); line-height: 1.3; text-transform: uppercase; white-space: nowrap;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+.drift-top { top: 24px; }
+.drift-bottom { bottom: 24px; }
+.drift-track { display: flex; width: max-content; }
+.drift-set { display: flex; flex: none; }
+.drift-set > span { display: flex; align-items: center; }
+.drift-set > span::after { content: ""; width: 0.3em; height: 0.3em; margin: 0 0.9em; border-radius: 22%; background: currentColor; }
+
 .open-media { position: relative; overflow: hidden; background: var(--ink); }
 .open-media img { display: block; width: 100%; height: min(70svh, 720px); object-fit: cover; object-position: 60% 40%; }
 .open-scrim { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(2, 2, 60, 0.9) 0%, rgba(2, 2, 60, 0.72) 38%, rgba(2, 2, 60, 0.08) 78%); }
@@ -49,8 +65,8 @@ header.top { transition: transform var(--dur-enter) var(--ease), opacity var(--d
 
 @media (prefers-reduced-motion: no-preference) {
   .js .open { height: 330svh; }
-  .js .open-stage { position: sticky; top: var(--nav-h); height: calc(100svh - var(--nav-h)); overflow: hidden; }
-  .js .open-title { position: absolute; inset: 0; min-height: 0; padding-bottom: calc(24px + var(--nav-h)); }
+  .js .open-stage { position: sticky; top: var(--nav-h); height: calc(100svh - var(--nav-h)); }
+  .js .open-title { position: absolute; inset: 0; min-height: 0; padding-top: 24px; padding-bottom: calc(24px + var(--nav-h)); }
   /* The symbol unfolds from its centre tile, the letters rise, then a wave passes through DETAILLZ */
   .js .open-tiles > :not(.open-dot) { transform-box: fill-box; transform-origin: center; animation: tile-out 640ms calc(300ms + var(--i) * 70ms) cubic-bezier(0.2, 1.3, 0.4, 1) backwards; }
   .js .lt {
@@ -60,6 +76,14 @@ header.top { transition: transform var(--dur-enter) var(--ease), opacity var(--d
   }
   .js .lt-p { --flash: var(--ink); }
   .js .open-tag { animation: tag-in 700ms 2000ms var(--ease) backwards; }
+  .js .drift { animation: drift-in 900ms 2300ms ease-out backwards; }
+  /* Uses the space the hidden header leaves above the stage; gone once the header is back */
+  .js .drift-top { top: calc(clamp(20px, 5.5svh, 72px) - var(--nav-h)); }
+  .js .drift { transition: opacity 300ms ease, visibility 300ms; }
+  .js body:not(.at-logo) .drift { opacity: 0; visibility: hidden; }
+  .js .drift-bottom { bottom: calc(28px + 24px + 2.6svh); }
+  .js .drift-track { animation: drift 52s linear infinite; will-change: transform; }
+  .js .drift-bottom .drift-track { animation-direction: reverse; }
   .js .open-hint { position: absolute; left: 0; right: 0; bottom: 28px; margin: 0; max-width: none; display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: var(--caption); }
   .js .open-media { position: absolute; inset: 0; visibility: hidden; will-change: clip-path; }
   .js .open-media img { height: 100%; transform-origin: 60% 45%; }
@@ -68,6 +92,8 @@ header.top { transition: transform var(--dur-enter) var(--ease), opacity var(--d
   .js .open-copy.on { pointer-events: auto; }
 }
 @keyframes tile-out { from { transform: translate(calc(var(--tx) * 168px), calc(var(--ty) * 168px)) scale(0.5); opacity: 0; } }
+@keyframes drift { to { transform: translateX(-25%); } }
+@keyframes drift-in { from { opacity: 0; } }
 @keyframes tag-in { from { opacity: 0; transform: translateY(14px); } }
 @keyframes letter-in { from { transform: translateY(130px); } }
 @keyframes letter-wave {
