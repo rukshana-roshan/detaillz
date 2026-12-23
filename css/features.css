@@ -1796,3 +1796,470 @@ legend {
   gap: var(--gutter);
 }
 @media (max-width: 760px) { .two-col { grid-template-columns: 1fr; } }
+
+/* ==========================================================================
+   V2 AGENCY-GRADE ELEVATION LAYER
+   Inspired by modern international digital studios (Netguru, Codexa,
+   Devrious, TwoStack, AICENS, Semicolans) — 100% original Detaillz Brand Kit v3.0
+   ========================================================================== */
+
+/* Subtle architectural coordinate grid overlay on dark surfaces */
+.arch-grid {
+  position: relative;
+}
+.arch-grid::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+  background-size: 64px 64px;
+  pointer-events: none;
+  z-index: 0;
+}
+.arch-grid > .wrap { position: relative; z-index: 1; }
+
+/* Subtle top ambient glow on hero (restrained, no neon slop) */
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 680px;
+  height: 680px;
+  right: -120px;
+  top: -180px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(155, 48, 255, 0.22) 0%, rgba(155, 48, 255, 0.06) 42%, transparent 72%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Header ultra-refined glass polish */
+.top {
+  background: rgba(2, 2, 60, 0.88);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.top.stuck {
+  background: rgba(2, 2, 60, 0.96);
+  border-bottom-color: rgba(185, 122, 255, 0.18);
+  box-shadow: 0 8px 30px rgba(2, 2, 40, 0.3);
+}
+
+/* Hero availability micro-status + refined ecosystem framing */
+.hero-meta-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+}
+.hero-avail {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--body-dark);
+}
+.hero-avail i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #34D399;
+  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.2);
+  display: block;
+}
+
+/* Cleaner, framed ecosystem container with crisp depth & zero edge clipping */
+.eco-wrap {
+  position: relative;
+  perspective: 1500px;
+  padding: 10px 0 4px;
+}
+.eco-frame-glow {
+  position: absolute;
+  inset: 6% 4% 12% 4%;
+  border-radius: 28px;
+  background: radial-gradient(circle at 55% 45%, rgba(155, 48, 255, 0.2), rgba(2, 2, 60, 0) 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+.eco-node {
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 22px 50px rgba(2, 2, 32, 0.52), 0 1px 0 rgba(255, 255, 255, 0.22) inset;
+}
+
+/* --- 1. Honest Promise & Capability Ticker (zero fake client logos!) --- */
+.ticker-band {
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+  padding-block: 18px;
+}
+.ticker-wrap {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.ticker-viewport {
+  overflow: hidden;
+  flex: 1;
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.ticker-track {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  width: max-content;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.ticker-track span {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+.ticker-track span::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--indigo);
+  flex: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ticker-track {
+    animation: tickerSlide 34s linear infinite;
+  }
+  .ticker-band.is-paused .ticker-track,
+  .ticker-viewport:hover .ticker-track {
+    animation-play-state: paused;
+  }
+  @keyframes tickerSlide {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+}
+.ticker-ctrl {
+  flex: none;
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--caption);
+  font-size: 12px;
+  font-weight: 600;
+  transition: all var(--dur-hover) var(--ease);
+}
+.ticker-ctrl:hover { border-color: var(--indigo); color: var(--indigo-700); }
+
+/* --- 2. Signature Interactive Capabilities Spotlight (Netguru/Semicolans inspired) --- */
+.cap-spot {
+  display: grid;
+  grid-template-columns: minmax(0, 4.2fr) minmax(0, 7.8fr);
+  gap: var(--space-5) var(--gutter);
+  align-items: stretch;
+}
+.cap-tabs {
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--line);
+  align-content: start;
+}
+.cap-tab {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) 20px;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 66px;
+  padding: 14px 12px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--dur-hover) var(--ease), color var(--dur-hover) var(--ease), padding-left var(--dur-panel) var(--ease);
+}
+.cap-tab:hover { background: var(--paper); padding-left: 16px; }
+.cap-tab[aria-selected="true"] {
+  background: var(--ink);
+  color: var(--white);
+  border-bottom-color: var(--ink);
+  border-radius: 12px;
+  padding-left: 16px;
+  margin-block: 4px;
+}
+.cap-tab .c-num {
+  font: 400 13px/1 var(--font-head);
+  color: var(--mint-700);
+}
+.cap-tab[aria-selected="true"] .c-num { color: var(--mint); }
+.cap-tab .c-title {
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--ink);
+  line-height: 1.25;
+}
+.cap-tab[aria-selected="true"] .c-title { color: var(--white); }
+.cap-tab .c-sub {
+  display: block;
+  font-size: 12px;
+  color: var(--caption);
+  font-weight: 400;
+  margin-top: 2px;
+}
+.cap-tab[aria-selected="true"] .c-sub { color: var(--body-dark); }
+.cap-tab svg { color: var(--caption); transition: transform var(--dur-hover) var(--ease); }
+.cap-tab[aria-selected="true"] svg { color: var(--mint); transform: translateX(3px); }
+
+.cap-stage {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--lift-1);
+}
+.cap-panel {
+  display: grid;
+  grid-template-rows: 270px 1fr;
+  height: 100%;
+  animation: fadeUp 320ms var(--ease);
+}
+.cap-panel-vis {
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  padding: var(--space-4);
+  overflow: hidden;
+  position: relative;
+}
+.cap-panel-vis.dark { background: var(--ink); border-bottom-color: var(--line-dark); }
+.cap-panel-vis img {
+  max-height: 235px;
+  width: 100%;
+  object-fit: contain;
+}
+.cap-panel-body {
+  padding: clamp(22px, 3vw, 34px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.cap-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.cap-panel-body h3 { font-size: var(--fs-h3); }
+.cap-delivs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 18px;
+  margin-block: 4px;
+}
+.cap-delivs li {
+  display: flex;
+  align-items: start;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--body);
+}
+.cap-delivs svg { color: var(--indigo); flex: none; margin-top: 3px; }
+.cap-panel-foot {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+@media (max-width: 960px) {
+  .cap-spot { grid-template-columns: 1fr; }
+  .cap-delivs { grid-template-columns: 1fr; }
+  .cap-panel { grid-template-rows: 220px 1fr; }
+}
+
+/* --- 3. Interactive Editorial Growth Journey Stepper --- */
+.j-stepper {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: var(--space-4);
+}
+.j-step-btn {
+  display: grid;
+  gap: 6px;
+  text-align: left;
+  padding: 18px 18px 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--line-dark);
+  color: var(--body-dark);
+  cursor: pointer;
+  transition: all var(--dur-panel) var(--ease);
+}
+.j-step-btn:hover { border-color: rgba(185, 122, 255, 0.55); background: rgba(255, 255, 255, 0.07); }
+.j-step-btn.is-active {
+  background: var(--card-dark-elev);
+  border-color: var(--mint);
+  box-shadow: 0 0 0 1px rgba(185, 122, 255, 0.35);
+}
+.j-step-btn span { font: 400 13px/1 var(--font-head); color: var(--mint); }
+.j-step-btn strong { font: 400 18px/1.2 var(--font-head); text-transform: uppercase; color: var(--white); }
+
+.j-detail {
+  background: var(--card-dark);
+  border: 1px solid var(--line-dark-strong);
+  border-radius: 20px;
+  padding: clamp(24px, 3.8vw, 44px);
+  display: grid;
+  gap: var(--space-4);
+}
+.j-detail-top {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+.j-num {
+  font: 400 clamp(2rem, 3.5vw, 3rem)/1 var(--font-head);
+  color: var(--mint);
+  opacity: 0.9;
+  flex: none;
+}
+.j-detail-top h3 { font-size: var(--fs-h2); color: var(--white); margin-bottom: 6px; }
+.j-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 24px;
+  padding-block: var(--space-3);
+  border-top: 1px solid var(--line-dark);
+  border-bottom: 1px solid var(--line-dark);
+}
+.j-detail-grid li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  color: var(--white);
+}
+.j-detail-grid svg { color: var(--mint); flex: none; }
+.j-detail-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+@media (max-width: 860px) {
+  .j-stepper { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .j-detail-grid { grid-template-columns: 1fr; }
+  .j-detail-top { flex-direction: column; gap: 8px; }
+}
+
+/* --- 4. Codexa-inspired Engagement Models Row --- */
+.engage-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gutter);
+  margin-top: var(--space-5);
+}
+.engage-card {
+  display: grid;
+  gap: 10px;
+  padding: clamp(22px, 3vw, 32px);
+  border-radius: var(--radius-card);
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+.engage-card .e-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.engage-card h3 { font-size: 20px; }
+.engage-card p { font-size: 15px; color: var(--body); }
+@media (max-width: 760px) { .engage-grid { grid-template-columns: 1fr; } }
+
+/* --- 5. Numbered Editorial Case Studies --- */
+.case-num-row {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 16px;
+  align-items: baseline;
+}
+.case-idx {
+  font: 400 28px/1 var(--font-head);
+  color: var(--mint-700);
+}
+@media (max-width: 640px) { .case-num-row { grid-template-columns: 1fr; gap: 6px; } }
+
+/* --- 6. Editorial CTA Band Copy-Email Pill --- */
+.cta-email-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.copy-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--white);
+  font-size: 13px;
+  font-weight: 600;
+  transition: background var(--dur-hover) var(--ease);
+}
+.copy-pill:hover { background: rgba(255, 255, 255, 0.22); }
+
+/* --- 7. Footer Live Status Indicator --- */
+.foot-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line-dark-strong);
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--body-dark);
+}
+.foot-status i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #34D399;
+  display: block;
+}
+
+/* --- 8. Tighten ultra-narrow 320px viewports --- */
+@media (max-width: 360px) {
+  .hero-copy .display { font-size: 2.2rem; }
+  .eco-pill { padding: 0 10px; font-size: 11.5px; }
+  .logo img { width: 118px; }
+  .top .wrap { gap: 10px; }
+  .badge { white-space: normal; }
+  .seg { width: 100%; }
+  .seg button { flex: 1; padding: 0 10px; font-size: 13px; }
+}

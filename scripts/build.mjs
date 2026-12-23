@@ -88,7 +88,10 @@ const buildIndex = () => {
   </div>
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <span class="hero-eyebrow"><span class="pulse" aria-hidden="true"></span>AI-first digital studio</span>
+      <div class="hero-meta-strip">
+        <span class="hero-eyebrow"><span class="pulse" aria-hidden="true"></span>AI-first digital studio</span>
+        <span class="hero-avail"><i aria-hidden="true"></i>Taking new projects</span>
+      </div>
       <h1 class="display" id="hero-title">Every detail,<br><em>handled.</em></h1>
       <p class="lead">We build and run your website, brand and content, so you can focus on running your business.</p>
       <div class="btns">
@@ -99,6 +102,7 @@ const buildIndex = () => {
     </div>
 
     <div class="eco-wrap">
+      <div class="eco-frame-glow" aria-hidden="true"></div>
       <div class="eco-stage" id="eco-stage" role="group" aria-label="Interactive Detaillz Digital Ecosystem preview using concept sample interfaces">
         <svg class="eco-wires" viewBox="0 0 660 490" preserveAspectRatio="none" aria-hidden="true">
           <path class="flow" data-eco-wire="social-website" d="M 185 88 C 225 88, 225 120, 265 120"/>
@@ -168,6 +172,84 @@ const buildIndex = () => {
   </div>
 </section>`;
 
+  const ticker = `
+<div class="ticker-band" id="promise-ticker" aria-label="Detaillz core standards">
+  <div class="wrap ticker-wrap">
+    <div class="ticker-viewport">
+      <div class="ticker-track">
+        <span>Written pricing before work starts</span>
+        <span>One person who answers</span>
+        <span>You own what we build</span>
+        <span>Human approval on AI</span>
+        <span>12 integrated services</span>
+        <span>No hidden setup fees</span>
+        <span>Written pricing before work starts</span>
+        <span>One person who answers</span>
+        <span>You own what we build</span>
+        <span>Human approval on AI</span>
+        <span>12 integrated services</span>
+        <span>No hidden setup fees</span>
+      </div>
+    </div>
+    <button type="button" class="ticker-ctrl" data-ticker-toggle aria-pressed="false" aria-label="Pause banner motion">Pause</button>
+  </div>
+</div>`;
+
+  const spotlightSlugs = ['websites', 'ecommerce', 'branding', 'seo', 'automation', 'artificial-intelligence'];
+  const spotlightList = spotlightSlugs.map(slug => SERVICES.find(s => s.slug === slug)).filter(Boolean);
+  const spotlight = `
+<section class="sec" id="capabilities" aria-labelledby="h-cap">
+  <div class="wrap">
+    <div class="head" data-r>
+      <div><p class="label">Core capabilities</p><h2 id="h-cap">Built as one connected system</h2><p class="lead">Select a capability to preview deliverables, starting prices and how it fits into your business.</p></div>
+      <div class="side"><a class="more" href="services.html">Browse all 12 services ${ICONS.arrow}</a></div>
+    </div>
+    <div class="cap-spot" id="cap-spotlight" data-r>
+      <div class="cap-tabs" role="tablist" aria-label="Core studio capabilities">
+        ${spotlightList.map((s, idx) => `
+          <button type="button" class="cap-tab" role="tab" data-cap-tab="${s.slug}" aria-selected="${idx === 0}" tabindex="${idx === 0 ? 0 : -1}">
+            <span class="c-num">0${idx + 1}</span>
+            <span><span class="c-title">${esc(s.shortName)}</span><span class="c-sub">${esc(s.priceLabel)}</span></span>
+            ${ICONS.arrow}
+          </button>`).join('')}
+      </div>
+      <div class="cap-stage">
+        ${spotlightList.map((s, idx) => `
+          <div class="cap-panel${idx === 0 ? ' is-active' : ''}" role="tabpanel" data-cap-panel="${s.slug}" ${idx === 0 ? '' : 'hidden'}>
+            <div class="cap-panel-vis${s.slug === 'media-production' ? ' dark' : ''}">
+              <img src="${s.img}" alt="${esc(s.imgAlt)}" width="760" height="520" loading="lazy">
+            </div>
+            <div class="cap-panel-body">
+              <div class="cap-panel-head">
+                <h3>${esc(s.name)}</h3>
+                <span class="badge">${esc(s.priceLabel)}</span>
+              </div>
+              <p class="lead" style="font-size:17px">${esc(s.desc)}</p>
+              <ul class="cap-delivs">${s.deliverables.slice(0, 4).map(d => `<li>${ICONS.check}<span>${esc(d)}</span></li>`).join('')}</ul>
+              <div class="cap-panel-foot">
+                <a class="more" href="services/${s.slug}.html">View full service ${ICONS.arrow}</a>
+                <a class="btn sm" href="build.html?service=${s.slug}">Add to project estimate</a>
+              </div>
+            </div>
+          </div>`).join('')}
+      </div>
+    </div>
+
+    <div class="engage-grid" data-r>
+      <div class="engage-card">
+        <div class="e-top"><h3>Fixed one-off scope</h3><span class="badge">From $800</span></div>
+        <p>Ideal for a defined launch — a new website, online store, brand kit, local SEO boost, automation setup or AI assistant — quoted in writing before we start.</p>
+        <a class="more" href="pricing.html#packages">Compare one-off packages ${ICONS.arrow}</a>
+      </div>
+      <div class="engage-card" style="background:var(--ink);border-color:var(--line-dark);color:var(--body-dark)">
+        <div class="e-top"><h3 style="color:#fff">Monthly growth partner</h3><span class="badge amber diamond">From $500/mo</span></div>
+        <p>One calm team keeping your website, SEO, design, content and workflows moving every month. No contract, no setup fee, and 15% off yearly billing.</p>
+        <a class="more" style="color:var(--mint)" href="pricing.html#plans">Compare monthly plans ${ICONS.arrow}</a>
+      </div>
+    </div>
+  </div>
+</section>`;
+
   const paths = `
 <section class="sec paper" aria-labelledby="h-paths">
   <div class="wrap">
@@ -205,7 +287,7 @@ const buildIndex = () => {
 </section>`;
 
   const servicesBento = `
-<section class="sec" id="services-overview" aria-labelledby="h-svcs">
+<section class="sec paper" id="services-overview" aria-labelledby="h-svcs">
   <div class="wrap">
     <div class="head" data-r>
       <div><p class="label">Services</p><h2 id="h-svcs">Twelve services, one calm team</h2><p class="lead">Clear outcomes without technical jargon. Start with one service or combine several inside our project configurator.</p></div>
@@ -249,17 +331,38 @@ const buildIndex = () => {
 </section>`;
 
   const journey = `
-<section class="sec ink" aria-labelledby="h-journey">
+<section class="sec ink arch-grid" aria-labelledby="h-journey">
   <div class="wrap">
     <div class="head" data-r>
-      <div><p class="label">Digital growth journey</p><h2 id="h-journey">Four connected stages. Fewer gaps.</h2><p class="lead">Every service works better when connected to the next step your customer takes.</p></div>
+      <div><p class="label">Digital growth journey</p><h2 id="h-journey">Four connected stages. Fewer gaps.</h2><p class="lead">Click any stage below to see how Detaillz connects discovery, trust, conversion and retention into one system.</p></div>
     </div>
-    <ol class="flow" data-r>
-      <li><span class="n" aria-hidden="true">1</span><h3 class="h4-size"><span class="sr">Stage 1: </span>Get found</h3><p>Help nearby and ready-to-buy customers discover your business cleanly.</p><ul><li>SEO and local search</li><li>Google Business Profile</li><li>Targeted advertising (Scale plan)</li></ul></li>
-      <li><span class="n" aria-hidden="true">2</span><h3 class="h4-size"><span class="sr">Stage 2: </span>Win trust</h3><p>Answer key questions quickly with a website and brand that look the part.</p><ul><li>Fast responsive website</li><li>Cohesive brand identity</li><li>Purposeful content &amp; media</li></ul></li>
-      <li><span class="n" aria-hidden="true">3</span><h3 class="h4-size"><span class="sr">Stage 3: </span>Make it easy</h3><p>Let visitors ask, book or buy in under a minute—day or night.</p><ul><li>Online store &amp; checkout</li><li>Enquiry &amp; booking forms</li><li>24/7 AI chat assistant</li></ul></li>
-      <li><span class="n" aria-hidden="true">4</span><h3 class="h4-size"><span class="sr">Stage 4: </span>Keep them</h3><p>Stay top-of-mind with calm follow-up and clear monthly visibility.</p><ul><li>Email newsletters</li><li>Review requests</li><li>Honest monthly reporting</li></ul></li>
-    </ol>
+    <div id="journey-interactive" data-r>
+      <div class="j-stepper" role="group" aria-label="Digital growth journey stages">
+        <button type="button" class="j-step-btn is-active" data-stage-btn="1" aria-pressed="true"><span>01</span><strong>Get found</strong></button>
+        <button type="button" class="j-step-btn" data-stage-btn="2" aria-pressed="false"><span>02</span><strong>Win trust</strong></button>
+        <button type="button" class="j-step-btn" data-stage-btn="3" aria-pressed="false"><span>03</span><strong>Make it easy</strong></button>
+        <button type="button" class="j-step-btn" data-stage-btn="4" aria-pressed="false"><span>04</span><strong>Keep them</strong></button>
+      </div>
+      <div class="j-detail" id="journey-detail" aria-live="polite">
+        <div class="j-detail-top">
+          <span class="j-num">01</span>
+          <div>
+            <h3>Get found</h3>
+            <p class="lead">Help nearby and ready-to-buy customers discover your business cleanly—before they ever hear your name.</p>
+          </div>
+        </div>
+        <ul class="j-detail-grid">
+          <li>${ICONS.check}<span>Technical &amp; local SEO foundations</span></li>
+          <li>${ICONS.check}<span>Google Business Profile optimisation</span></li>
+          <li>${ICONS.check}<span>Targeted paid campaigns (Scale plan)</span></li>
+          <li>${ICONS.check}<span>Consistent listings &amp; search structure</span></li>
+        </ul>
+        <div class="j-detail-foot">
+          <a class="more" style="color:var(--mint)" href="services/seo.html">Explore SEO &amp; visibility ${ICONS.arrow}</a>
+          <a class="btn second sm" href="build.html">Configure your stack</a>
+        </div>
+      </div>
+    </div>
   </div>
 </section>`;
 
@@ -310,7 +413,7 @@ const buildIndex = () => {
 </section>`;
 
   const studioPreview = `
-<section class="sec ink" aria-labelledby="h-studio">
+<section class="sec ink arch-grid" aria-labelledby="h-studio">
   <div class="wrap studio-split">
     <div class="txt" data-r>
       <span class="badge amber diamond">In development · Interactive demo</span>
@@ -409,7 +512,7 @@ const buildIndex = () => {
     schemas: [orgSchema(), { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: SITE.domain }, faqSchema],
     headExtra: `<link rel="preload" href="img/tiles-1400.webp" as="image" imagesrcset="img/tiles-1400.webp 1400w, img/tiles-2400.webp 2400w" imagesizes="100vw">`,
     scripts: ['js/hero.js'],
-    content: hero + paths + servicesBento + journey + workPreview + featuredCase + studioPreview + trust + pricing + faq + ctaBand('')
+    content: hero + ticker + paths + spotlight + journey + servicesBento + workPreview + featuredCase + studioPreview + trust + pricing + faq + ctaBand('')
   }));
 };
 
@@ -689,12 +792,17 @@ const buildWork = () => {
     <div class="head" data-r>
       <div><p class="label">Full concept briefs</p><h2>Challenge, solution &amp; measurement</h2><p class="lead">No revenue, traffic or conversion percentages are claimed because every business below is fictional.</p></div>
     </div>
-    ${PROJECTS.map(pr => `
+    ${PROJECTS.map((pr, idx) => `
       <article class="case" id="case-${pr.id}" data-r>
         <div class="shot"><span class="pic"><img${pr.isScreen ? ' class="screen"' : ''} src="${pr.img}" alt="${esc(pr.alt)}" loading="lazy"></span></div>
         <div class="body">
-          <span class="badge amber diamond">Concept study · ${esc(pr.industryLabel)}</span>
-          <h3>${esc(pr.name)}: ${esc(pr.subtitle)}</h3>
+          <div class="case-num-row">
+            <span class="case-idx">0${idx + 1}</span>
+            <div>
+              <span class="badge amber diamond" style="margin-bottom:8px">Concept study · ${esc(pr.industryLabel)}</span>
+              <h3>${esc(pr.name)}: ${esc(pr.subtitle)}</h3>
+            </div>
+          </div>
           <dl>
             <div><dt>Design challenge</dt><dd>${esc(pr.brief)}</dd></div>
             <div><dt>Proposed solution</dt><dd>${esc(pr.approach)}</dd></div>

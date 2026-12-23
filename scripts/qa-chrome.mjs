@@ -179,12 +179,31 @@ try {
   ok('Desktop Services mega-menu closes on Escape', megaClosed);
 
   // Scroll captures on homepage
-  await evalJs(`window.scrollTo(0, 1450)`);
+  await evalJs(`document.querySelector('#capabilities').scrollIntoView()`);
   await new Promise(r => setTimeout(r, 500));
+  await evalJs(`document.querySelector('[data-cap-tab="artificial-intelligence"]').click()`);
+  await new Promise(r => setTimeout(r, 350));
+  const capActive = await evalJs(`document.querySelector('[data-cap-panel="artificial-intelligence"]').classList.contains('is-active')`);
+  ok('Capabilities Spotlight tab switches to AI', capActive);
+  await shot('home-v2-spotlight.png', false);
+
+  await evalJs(`document.querySelector('#journey-interactive').scrollIntoView({ block: 'center' })`);
+  await new Promise(r => setTimeout(r, 450));
+  await evalJs(`document.querySelector('[data-stage-btn="3"]').click()`);
+  await new Promise(r => setTimeout(r, 250));
+  const jTitle = await evalJs(`document.querySelector('#journey-detail h3').textContent`);
+  ok('Interactive Growth Journey switches to stage 03', jTitle.includes('Make it easy'), jTitle);
+  await shot('home-v2-journey.png', false);
+
+  await evalJs(`document.querySelector('[data-ticker-toggle]').click()`);
+  const tickerPaused = await evalJs(`document.querySelector('#promise-ticker').classList.contains('is-paused')`);
+  ok('Promise ticker Pause button works', tickerPaused);
+
+  await evalJs(`document.querySelector('#services-overview').scrollIntoView()`);
+  await new Promise(r => setTimeout(r, 400));
+  await evalJs(`window.scrollBy(0, 1200)`);
+  await new Promise(r => setTimeout(r, 400));
   await shot('home-desktop-services.png', false);
-  await evalJs(`window.scrollTo(0, 3900)`);
-  await new Promise(r => setTimeout(r, 500));
-  await shot('home-desktop-journey-work.png', false);
 
   // Homepage Pricing toggle
   await evalJs(`document.querySelector('[data-billing-toggle] [data-bill="year"]').click()`);

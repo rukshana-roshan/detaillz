@@ -141,7 +141,10 @@ export function ctaBand(base, heading = 'Tell us what you need. We reply with a 
         <a class="btn lg" href="${base}contact.html">Get a free estimate ${ICONS.arrow}</a>
         <a class="btn second lg" href="${base}build.html">Build your project</a>
       </div>
-      <p class="small">Or email <a class="mail" href="mailto:${SITE.email}">${SITE.email}</a></p>
+      <div class="cta-email-row">
+        <p class="small">Or email <a class="mail" href="mailto:${SITE.email}">${SITE.email}</a></p>
+        <button type="button" class="copy-pill" data-copy-email="${SITE.email}">Copy email</button>
+      </div>
     </div>
   </div>
 </section>`;
@@ -153,6 +156,7 @@ export function footerHtml(base, showMobileBar = true) {
     <div class="brand">
       <img src="${base}img/brand/detaillz-horizontal-reversed.png" alt="Detaillz" width="240" height="52" loading="lazy">
       <p>Every detail, handled. Detaillz builds and runs your website, brand and content, so you can focus on running your business.</p>
+      <span class="foot-status"><i aria-hidden="true"></i>Replies within 1 business day</span>
     </div>
     <nav aria-label="Services">
       <h2 class="label">Services</h2>
@@ -252,6 +256,7 @@ ${content}
 </main>
 ${footerHtml(base, showMobileBar)}
 <script src="${base}js/site.js" defer></script>
+<script src="${base}js/showcase.js" defer></script>
 ${scripts.map(s => `<script src="${base}${s}" defer></script>`).join('\n')}
 </body>
 </html>
