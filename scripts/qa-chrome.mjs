@@ -212,9 +212,8 @@ try {
   const pfImgsOk = await evalJs(`[...document.querySelectorAll('#pf-track img')].every(i => i.complete && i.naturalWidth > 0)`);
   ok('All portfolio carousel images loaded cleanly', pfImgsOk);
   await shot('home-v3-portfolio-carousel.png', false);
-  await evalJs(`document.querySelector('[data-pf-toggle]').click()`);
-  const pfPaused = await evalJs(`document.querySelector('[data-pf-toggle]').getAttribute('aria-pressed') === 'true'`);
-  ok('Portfolio carousel Pause button works', pfPaused);
+  const removedTopAndControls = await evalJs(`!document.querySelector('.hero-meta-strip') && !document.querySelector('.pf-controls')`);
+  ok('Hero eyebrow strip and portfolio controls removed', removedTopAndControls);
 
   await evalJs(`document.querySelector('#services-overview').scrollIntoView()`);
   await new Promise(r => setTimeout(r, 400));

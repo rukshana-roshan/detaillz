@@ -88,10 +88,6 @@ const buildIndex = () => {
   </div>
   <div class="wrap hero-grid hero-grid-pro">
     <div class="hero-copy">
-      <div class="hero-meta-strip">
-        <span class="hero-eyebrow"><span class="pulse" aria-hidden="true"></span>AI-first digital studio</span>
-        <span class="hero-avail"><i aria-hidden="true"></i>Taking new projects</span>
-      </div>
       <h1 class="display" id="hero-title">Every detail,<br><em>handled.</em></h1>
       <p class="lead">We build and run your website, brand and content, so you can focus on running your business.</p>
       <div class="btns">
@@ -339,12 +335,7 @@ const buildIndex = () => {
       <div>
         <p class="label">Portfolio projects</p>
         <h2 id="h-pf">Built projects &amp; live demos</h2>
-        <p class="lead">Real web, e-commerce, full-stack and AI studio projects from Rukshana’s portfolio — auto-scrolling smoothly. Hover any card or press Pause to inspect.</p>
-      </div>
-      <div class="side pf-controls">
-        <button type="button" class="pf-btn" data-pf-prev aria-label="Previous project">←</button>
-        <button type="button" class="pf-btn pf-play" data-pf-toggle aria-pressed="false" aria-label="Pause automatic carousel">Pause</button>
-        <button type="button" class="pf-btn" data-pf-next aria-label="Next project">→</button>
+        <p class="lead">Real web, e-commerce, full-stack and AI studio projects from Rukshana’s portfolio — auto-scrolling smoothly. Hover any card to pause and inspect.</p>
       </div>
     </div>
   </div>
