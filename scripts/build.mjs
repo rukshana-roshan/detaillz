@@ -56,22 +56,59 @@ const buildIndex = () => {
       </div>
     </div>
 
-    <div class="hero-gallery" id="hero-carousel" role="region" aria-roledescription="carousel" aria-label="Detaillz digital studio photography showcase">
-      <div class="hero-gallery-viewport">
-        <div class="hero-gallery-track" id="hero-gallery-track">
-          <figure class="hero-slide">
-            <img src="img/hero/hero-strategy.jpg" alt="Two digital studio leads collaborating over a laptop in a calm modern studio" width="1200" height="900" fetchpriority="high">
-          </figure>
-          <figure class="hero-slide">
-            <img src="img/hero/hero-branding.jpg" alt="Brand designer reviewing clean colour swatches and printed layout mockups" width="1200" height="900" loading="eager" decoding="async">
-          </figure>
-          <figure class="hero-slide">
-            <img src="img/hero/hero-founder.jpg" alt="Small business owner reviewing digital operations calmly on a laptop" width="1200" height="900" loading="eager" decoding="async">
-          </figure>
-          <figure class="hero-slide">
-            <img src="img/hero/hero-engineering.jpg" alt="Software strategist working on connected web and AI workflows in a navy studio" width="1200" height="900" loading="eager" decoding="async">
-          </figure>
+    <div class="hero-gallery-frame">
+      <div class="hero-gallery" id="hero-carousel" role="region" aria-roledescription="carousel" aria-label="Detaillz digital studio photography showcase">
+        <div class="hero-gallery-viewport">
+          <div class="hero-gallery-track" id="hero-gallery-track">
+            <figure class="hero-slide">
+              <img src="img/hero/hero-strategy.jpg" alt="Two digital studio leads collaborating over a laptop in a calm modern studio" width="1200" height="900" fetchpriority="high">
+            </figure>
+            <figure class="hero-slide">
+              <img src="img/hero/hero-branding.jpg" alt="Brand designer reviewing clean colour swatches and printed layout mockups" width="1200" height="900" loading="eager" decoding="async">
+            </figure>
+            <figure class="hero-slide">
+              <img src="img/hero/hero-founder.jpg" alt="Small business owner reviewing digital operations calmly on a laptop" width="1200" height="900" loading="eager" decoding="async">
+            </figure>
+            <figure class="hero-slide">
+              <img src="img/hero/hero-engineering.jpg" alt="Software strategist working on connected web and AI workflows in a navy studio" width="1200" height="900" loading="eager" decoding="async">
+            </figure>
+          </div>
         </div>
+      </div>
+    </div>
+  </div>
+</section>`;
+
+  const pulseImpact = `
+<section class="pulse-impact" aria-labelledby="h-impact">
+  <div class="wrap">
+    <div class="pulse-sec-head" data-r>
+      <h2 id="h-impact">how we work in principle</h2>
+      <a class="btn" href="about.html">about us</a>
+    </div>
+    <div class="pulse-stats" data-r>
+      <div class="pulse-stat"><strong>clear</strong><span>written pricing first</span></div>
+      <div class="pulse-stat"><strong>direct</strong><span>one person answers</span></div>
+      <div class="pulse-stat"><strong>owned</strong><span>you keep what we build</span></div>
+      <div class="pulse-stat"><strong>12</strong><span>integrated services</span></div>
+    </div>
+  </div>
+</section>`;
+
+  const pulseBrandBand = `
+<section class="pulse-brand-band" aria-labelledby="h-brand-band">
+  <div class="wrap pulse-brand-grid">
+    <div class="pulse-brand-copy" data-r>
+      <h2 id="h-brand-band">detaillz<br>one connected studio!</h2>
+      <p>Your website, brand, content, automation and AI assistants — designed as one calm system instead of disconnected freelancers and guessing games.</p>
+      <a class="btn lg" href="studio.html">explore the tools</a>
+    </div>
+    <div class="pulse-diamond-wrap" data-r aria-hidden="true">
+      <div class="pulse-diamond">
+        <div class="pulse-diamond-cell"><img src="img/services/websites.jpg" alt="" width="400" height="300" loading="lazy"></div>
+        <div class="pulse-diamond-cell"><img src="img/services/branding.jpg" alt="" width="400" height="300" loading="lazy"></div>
+        <div class="pulse-diamond-cell"><img src="img/services/ecommerce.jpg" alt="" width="400" height="300" loading="lazy"></div>
+        <div class="pulse-diamond-cell"><img src="img/services/seo.jpg" alt="" width="400" height="300" loading="lazy"></div>
       </div>
     </div>
   </div>
@@ -353,24 +390,121 @@ const buildIndex = () => {
   </div>
 </section>`;
 
+  const pulseCases = `
+<section aria-labelledby="h-work" id="pulse-case-switcher">
+  <div class="sec" style="padding-block:clamp(48px,5vw,68px) 28px">
+    <div class="wrap">
+      <div class="pulse-sec-head" style="margin-bottom:0" data-r>
+        <h2 id="h-work">concept work, shown honestly</h2>
+        <a class="btn" href="work.html">all concept work</a>
+      </div>
+    </div>
+  </div>
+  <div class="pulse-cases-band">
+    <div class="wrap">
+      <div class="pulse-case-grid" id="pulse-case-panel" role="tabpanel" aria-live="polite">
+        <div class="pulse-case-media" id="pc-media">
+          <img id="pc-img" src="${PROJECTS[0].img}" alt="${esc(PROJECTS[0].alt)}" width="900" height="675" loading="lazy">
+        </div>
+        <div class="pulse-case-copy">
+          <span class="badge dark-soft" id="pc-badge">concept study · ${esc(PROJECTS[0].industryLabel)}</span>
+          <h3 id="pc-title">${esc(PROJECTS[0].name)}: ${esc(PROJECTS[0].subtitle)}</h3>
+          <p id="pc-brief">${esc(PROJECTS[0].brief)}</p>
+          <ul id="pc-delivs">${PROJECTS[0].deliverables.slice(0, 3).map(d => `<li>${ICONS.check}<span>${esc(d)}</span></li>`).join('')}</ul>
+          <a class="btn" id="pc-link" href="work.html#case-${PROJECTS[0].id}">view full concept brief</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pulse-case-selectors-wrap">
+    <div class="wrap">
+      <div class="pulse-case-selectors" role="tablist" aria-label="Switch featured concept project">
+        ${PROJECTS.map((pr, i) => `
+          <button type="button" class="pulse-case-tab" role="tab" data-case-id="${pr.id}" aria-selected="${i === 0 ? 'true' : 'false'}">
+            ${esc(pr.name)}
+            <span>${esc(pr.industryLabel)}</span>
+          </button>`).join('')}
+      </div>
+      <script type="application/json" id="pulse-cases-data">${JSON.stringify(PROJECTS.map(p => ({ id: p.id, name: p.name, subtitle: p.subtitle, industryLabel: p.industryLabel, brief: p.brief, img: p.img, alt: p.alt, isWorkflow: p.img.includes('automation-setup'), delivs: p.deliverables.slice(0, 3) })))}</script>
+    </div>
+  </div>
+</section>`;
+
+  const pulsePillars = `
+<section class="pulse-pillars" aria-label="Core studio pillars">
+  <div class="wrap pulse-pillars-grid" data-r>
+    <div class="pulse-pillar">
+      <span class="pulse-pillar-ico">${ICONS.receipt}</span>
+      <h3>clear pricing</h3>
+      <p>Written scope and price agreed before work starts — never surprise invoices.</p>
+    </div>
+    <div class="pulse-pillar">
+      <span class="pulse-pillar-ico">${ICONS.user}</span>
+      <h3>one person answers</h3>
+      <p>Talk directly to the team building your work, not a ticket queue.</p>
+    </div>
+    <div class="pulse-pillar">
+      <span class="pulse-pillar-ico">${ICONS.key}</span>
+      <h3>you own what we build</h3>
+      <p>Websites, brand files and final deliverables belong to you once paid.</p>
+    </div>
+    <div class="pulse-pillar">
+      <span class="pulse-pillar-ico">${ICONS.shield}</span>
+      <h3>human approval</h3>
+      <p>AI handles routine preparation; real people approve what goes live.</p>
+    </div>
+  </div>
+</section>`;
+
+  const pulseInsights = `
+<section class="sec" aria-labelledby="h-insights">
+  <div class="wrap">
+    <div class="pulse-sec-head" data-r>
+      <h2 id="h-insights">where practical guides meet real business</h2>
+      <a class="btn" href="blog.html">all articles</a>
+    </div>
+    <div class="pulse-asym" data-r>
+      <a class="pulse-asym-feature" href="${ARTICLES[0].slug}">
+        <div class="pf-img"><img src="${ARTICLES[0].img}" alt="${esc(ARTICLES[0].alt)}" width="720" height="450" loading="lazy"></div>
+        <div class="pf-txt">
+          <span class="pulse-meta">${esc(ARTICLES[0].category)} · ${esc(ARTICLES[0].readTime)}</span>
+          <h3>${esc(ARTICLES[0].title)}</h3>
+          <p>${esc(ARTICLES[0].desc)}</p>
+        </div>
+      </a>
+      <div class="pulse-asym-stack">
+        ${ARTICLES.slice(1).map(a => `
+          <a class="pulse-asym-row" href="${a.slug}">
+            <div class="pr-img${a.img.includes('automation-setup') ? ' is-contain' : ''}"><img src="${a.img}" alt="${esc(a.alt)}" width="400" height="300" loading="lazy"></div>
+            <div>
+              <span class="pulse-meta">${esc(a.category)} · ${esc(a.readTime)}</span>
+              <h3>${esc(a.title)}</h3>
+              <p>${esc(a.desc)}</p>
+            </div>
+          </a>`).join('')}
+      </div>
+    </div>
+  </div>
+</section>`;
+
   const studioPreview = `
-<section class="sec ink arch-grid" aria-labelledby="h-studio">
+<section class="sec paper" aria-labelledby="h-studio">
   <div class="wrap studio-split">
     <div class="txt" data-r>
-      <span class="badge amber diamond">In development · Interactive demo</span>
-      <h2 id="h-studio">Detaillz Studio</h2>
+      <span class="badge amber">in development · interactive demo</span>
+      <h2 id="h-studio">detaillz studio</h2>
       <p class="lead">Business owners approve what matters, and the routine runs itself.</p>
       <p>Explore our interactive product demonstration showing content calendars, approval workflows, lead CRM, reporting structure and white-label theme presets—clearly using sample data.</p>
       <div class="btns">
-        <a class="btn lg" href="studio.html">Open interactive demo ${ICONS.arrow}</a>
-        <a class="btn second lg" href="contact.html#need-studio">Request early access</a>
+        <a class="btn lg" href="studio.html">open interactive demo</a>
+        <a class="btn second lg" href="contact.html#need-studio">request early access</a>
       </div>
     </div>
     <div data-r>
-      <a href="studio.html" style="display:block;border-radius:16px;overflow:hidden;border:1px solid var(--line-dark-strong);box-shadow:var(--lift-dark)">
+      <a href="studio.html" style="display:block;border-radius:4px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--lift-2)">
         <img src="img/studio-concept-v1.png" alt="Detaillz Studio dashboard concept interface with sample data for Oak &amp; Alder, Ridgewell and Lumen Studio" width="1280" height="720" loading="lazy">
       </a>
-      <p class="caption" style="color:var(--muted-dark);margin-top:10px">Concept UI preview with fictional client records. Production app is in development.</p>
+      <p class="caption" style="color:var(--caption);margin-top:10px">Concept UI preview with fictional client records. Production app is in development.</p>
     </div>
   </div>
 </section>`;
@@ -453,7 +587,7 @@ const buildIndex = () => {
     schemas: [orgSchema(), { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: SITE.domain }, faqSchema],
     headExtra: `<link rel="preload" href="img/tiles-1400.webp" as="image" imagesrcset="img/tiles-1400.webp 1400w, img/tiles-2400.webp 2400w" imagesizes="100vw">`,
     scripts: ['js/hero.js'],
-    content: hero + portfolioCarousel + paths + spotlight + journey + servicesBento + workPreview + featuredCase + studioPreview + trust + pricing + faq + ctaBand('')
+    content: hero + portfolioCarousel + pulseImpact + pulseBrandBand + spotlight + journey + servicesBento + pulseCases + pulsePillars + studioPreview + pricing + pulseInsights + faq + ctaBand('')
   }));
 };
 

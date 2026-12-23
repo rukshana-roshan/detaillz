@@ -183,7 +183,19 @@ try {
   const megaClosed = await evalJs(`document.querySelector('#services-mega').hidden`);
   ok('Desktop Services mega-menu closes on Escape', megaClosed);
 
-  // Scroll captures on homepage
+  // Scroll captures on homepage (Pulse bands)
+  await evalJs(`document.querySelector('.pulse-impact').scrollIntoView({ block: 'start' })`);
+  await new Promise(r => setTimeout(r, 400));
+  await shot('pulse-impact-brand.png', false);
+
+  await evalJs(`document.querySelector('#pulse-case-switcher').scrollIntoView({ block: 'start' })`);
+  await new Promise(r => setTimeout(r, 400));
+  await evalJs(`document.querySelector('[data-case-id="lumen"]').click()`);
+  await new Promise(r => setTimeout(r, 250));
+  const pcTitle = await evalJs(`document.querySelector('#pc-title').textContent`);
+  ok('Pulse case study switcher swaps to Lumen', pcTitle.toLowerCase().includes('lumen'), pcTitle);
+  await shot('pulse-cases.png', false);
+
   await evalJs(`document.querySelector('#capabilities').scrollIntoView()`);
   await new Promise(r => setTimeout(r, 500));
   await evalJs(`document.querySelector('[data-cap-tab="artificial-intelligence"]').click()`);

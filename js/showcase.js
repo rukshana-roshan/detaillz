@@ -277,3 +277,40 @@
       schedule();
     }
   }
+
+  // ---- 7. Pulse Interactive Case Study Switcher ----
+  {
+    const root = document.querySelector('#pulse-case-switcher');
+    const dataEl = document.querySelector('#pulse-cases-data');
+    if (root && dataEl) {
+      let items = [];
+      try { items = JSON.parse(dataEl.textContent || '[]'); } catch {}
+      const tabs = [...root.querySelectorAll('[data-case-id]')];
+      const media = root.querySelector('#pc-media');
+      const img = root.querySelector('#pc-img');
+      const badge = root.querySelector('#pc-badge');
+      const title = root.querySelector('#pc-title');
+      const brief = root.querySelector('#pc-brief');
+      const delivs = root.querySelector('#pc-delivs');
+      const link = root.querySelector('#pc-link');
+
+      const showCase = id => {
+        const c = items.find(x => x.id === id);
+        if (!c) return;
+        tabs.forEach(t => t.setAttribute('aria-selected', String(t.dataset.caseId === id)));
+        media?.classList.toggle('is-contain', Boolean(c.isWorkflow));
+        if (img) { img.src = c.img; img.alt = c.alt || c.name; }
+        if (badge) badge.textContent = 'concept study · ' + c.industryLabel;
+        if (title) title.textContent = c.name + ': ' + c.subtitle;
+        if (brief) brief.textContent = c.brief;
+        if (delivs) {
+          delivs.innerHTML = (c.delivs || []).map(d =>
+            `<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>${d.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</span></li>`
+          ).join('');
+        }
+        if (link) link.href = 'work.html#case-' + c.id;
+      };
+
+      tabs.forEach(t => t.addEventListener('click', () => showCase(t.dataset.caseId)));
+    }
+  }

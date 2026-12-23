@@ -49,24 +49,24 @@ export function headerHtml(base, current) {
 <header class="top">
   <div class="wrap">
     <a class="logo" href="${base}index.html" aria-label="Detaillz home">
-      <img src="${base}img/brand/detaillz-horizontal-reversed.png" alt="Detaillz" width="240" height="52">
+      <img src="${base}img/brand/detaillz-horizontal-colour.png" alt="Detaillz" width="240" height="52">
     </a>
     <nav aria-label="Main">
       <ul>
         <li>
           <button class="nav-trigger${current === 'services' ? ' current' : ''}" type="button" data-mega-trigger aria-expanded="false" aria-controls="services-mega">
-            Services ${ICONS.chevDown}
+            services ${ICONS.chevDown}
           </button>
         </li>
-        <li><a class="nav-link" href="${base}work.html"${isCurrent('work')}>Work</a></li>
-        <li><a class="nav-link" href="${base}studio.html"${isCurrent('studio')}>Studio</a></li>
-        <li><a class="nav-link" href="${base}pricing.html"${isCurrent('pricing')}>Pricing</a></li>
-        <li><a class="nav-link" href="${base}about.html"${isCurrent('about')}>About</a></li>
-        <li><a class="nav-link" href="${base}blog.html"${isCurrent('blog')}>Blog</a></li>
+        <li><a class="nav-link" href="${base}work.html"${isCurrent('work')}>work</a></li>
+        <li><a class="nav-link" href="${base}studio.html"${isCurrent('studio')}>studio</a></li>
+        <li><a class="nav-link" href="${base}pricing.html"${isCurrent('pricing')}>pricing</a></li>
+        <li><a class="nav-link" href="${base}about.html"${isCurrent('about')}>about</a></li>
+        <li><a class="nav-link" href="${base}blog.html"${isCurrent('blog')}>blog</a></li>
       </ul>
     </nav>
     <div class="top-actions">
-      <a class="btn" href="${base}contact.html">Get a free estimate</a>
+      <a class="btn" href="${base}contact.html">get a free estimate</a>
       <button class="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
         <span class="bars"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></span>
         <span class="x"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span>
@@ -99,7 +99,7 @@ export function headerHtml(base, current) {
         Services ${ICONS.chevDown}
       </button>
       <div class="drawer-sub" id="drawer-services-sub" hidden>
-        <a class="more" href="${base}services.html" style="color:var(--mint);min-height:40px">View all 12 services ${ICONS.arrow}</a>
+        <a class="more" href="${base}services.html" style="color:var(--indigo);min-height:40px">view all 12 services ${ICONS.arrow}</a>
         ${drawerGroups}
       </div>
     </li>
@@ -122,29 +122,13 @@ export function headerHtml(base, current) {
 </div>`;
 }
 
-export function ctaBand(base, heading = 'Tell us what you need. We reply with a plan and a price.') {
-  return `<section class="sec grad cta" aria-labelledby="cta-band-h">
+export function ctaBand(base, heading = 'need more information or want to get started?') {
+  return `<section class="sec cta pulse-cta-strip" aria-labelledby="cta-band-h">
   <div class="wrap">
     <h2 id="cta-band-h" data-r>${esc(heading)}</h2>
-    <div class="side" data-r>
-      <p>Start with our quick estimate form or configure a multi-service project in minutes. No cost and no obligation.</p>
-      <div class="chips">
-        <a href="${base}build.html?service=websites">A website</a>
-        <a href="${base}build.html?service=ecommerce">An online store</a>
-        <a href="${base}build.html?service=seo">SEO</a>
-        <a href="${base}build.html?service=digital-marketing">Marketing</a>
-        <a href="${base}build.html?service=branding">Branding</a>
-        <a href="${base}build.html?service=automation">Automation</a>
-        <a href="${base}build.html?service=artificial-intelligence">AI assistant</a>
-      </div>
-      <div class="btns">
-        <a class="btn lg" href="${base}contact.html">Get a free estimate ${ICONS.arrow}</a>
-        <a class="btn second lg" href="${base}build.html">Build your project</a>
-      </div>
-      <div class="cta-email-row">
-        <p class="small">Or email <a class="mail" href="mailto:${SITE.email}">${SITE.email}</a></p>
-        <button type="button" class="copy-pill" data-copy-email="${SITE.email}">Copy email</button>
-      </div>
+    <div class="pulse-cta-actions" data-r>
+      <a class="btn lg" href="${base}contact.html">get in touch</a>
+      <a class="btn second lg" href="${base}build.html">build your project</a>
     </div>
   </div>
 </section>`;
@@ -191,13 +175,15 @@ export function footerHtml(base, showMobileBar = true) {
       <a href="${SITE.catalogueUrl}">Task catalogue</a>
     </div>
   </div>
-  <div class="wrap">
-    <div class="legal small">
-      <span>&copy; 2026 Detaillz. All rights reserved.</span>
-      <div>
-        <a href="${base}privacy.html">Privacy policy</a>
-        <a href="${base}terms.html">Terms</a>
-        <a href="#top">Back to top</a>
+  <div class="legal-band">
+    <div class="wrap">
+      <div class="legal small">
+        <span>&copy; 2026 Detaillz. All rights reserved.</span>
+        <div>
+          <a href="${base}privacy.html">privacy policy</a>
+          <a href="${base}terms.html">terms</a>
+          <a href="#top">back to top</a>
+        </div>
       </div>
     </div>
   </div>
@@ -236,16 +222,16 @@ ${robots !== 'noindex' ? `<link rel="canonical" href="${esc(canonical)}">` : ''}
 <meta property="og:url" content="${esc(canonical)}">
 <meta property="og:image" content="${SITE.ogImage}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#02023C">
+<meta name="theme-color" content="#4E0F8A">
 <link rel="icon" href="${base}favicon.ico" sizes="32x32">
 <link rel="icon" href="${base}img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${base}img/icon-180.png">
-<link rel="preload" href="${base}fonts/heading.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${base}fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 ${headExtra}
 <link rel="stylesheet" href="${base}css/tokens.css">
 <link rel="stylesheet" href="${base}css/site.css">
 <link rel="stylesheet" href="${base}css/features.css">
+<link rel="stylesheet" href="${base}css/pulse-theme.css">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">${JSON.stringify(schemas.length === 1 ? schemas[0] : schemas)}</script>
 </head>
