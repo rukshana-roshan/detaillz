@@ -1,12 +1,11 @@
 /* ==========================================================================
-   Detaillz Design System Tokens — Pulse Editorial Architecture
-   Visual UI inspired by pulsebysolutions.com (clean white canvas,
-   deep royal purple feature bands, sharp coral CTA buttons, lowercase
-   geometric display headings) while preserving Detaillz's official logos,
-   content, pricing, and honest positioning.
+   Detaillz Design System Tokens — Brand Kit v3.0 (Official Exact Values)
+   Source of truth: Detaillz Brand Kit v3.0 (pages 8, 9, 10, 11, 12, 13, 21).
 
-   Note: Font files are self-hosted SIL OFL Inter (fonts/inter.woff2) and
-   Days One (fonts/heading.woff2) — zero external font dependencies.
+   FONT LICENCE NOTE (Kit p11):
+   Varien's supplied licence is personal/demo use only. Until a commercial
+   licence is purchased from Sensatype, headings use the existing licensed
+   Days One (SIL OFL) font file at ../fonts/heading.woff2 (weight 400 only).
    ========================================================================== */
 
 @font-face {
@@ -28,74 +27,73 @@
 :root {
   color-scheme: light;
 
-  /* --- Pulse-inspired Core Palette --- */
-  --ink: #4E0F8A;           /* Deep Royal Purple — brand bands, footer, headings */
-  --ink-deep: #38066A;      /* Plum Deep — dark contrast bars, hero gradient base */
-  --indigo: #E62B54;        /* Vibrant Coral-Rose — primary action buttons & accents */
-  --indigo-700: #C81E44;    /* Coral Hover (WCAG AA contrast >= 5.2:1 with white) */
-  --coral-graphic: #FC3C61; /* Pure bright coral for graphic lines/brackets/eyebrows */
-  --mint: #FF8AA0;          /* Soft coral highlight on dark purple surfaces */
-  --mint-700: #4E0F8A;      /* Accessible royal purple text on light */
-  --amber: #D9234B;         /* Concept/status rose accent */
-  --paper: #F8F8F8;         /* Crisp neutral off-white card surface */
-  --white: #FFFFFF;         /* Pure white primary canvas */
-  --body: #333333;          /* High-contrast charcoal body text */
-  --caption: #69727D;       /* Clean neutral muted text */
-  --line: #E6E6EB;          /* Architectural hairline border */
-  --danger: #DC2626;
+  /* --- Official Brand Kit v3.0 Core Palette (Kit p8 & p21) --- */
+  --ink: #02023C;           /* Detail Navy — ~25% usage */
+  --ink-deep: #010126;      /* Deeper Navy strip for legal bar */
+  --indigo: #9B30FF;        /* Grid Purple — ~12% usage (primary action) */
+  --indigo-700: #7B1FD6;    /* Purple 700 — hover */
+  --mint: #B97AFF;          /* Soft Lilac — ~6% usage (accents on Navy only) */
+  --mint-700: #6D1BC2;      /* Lilac 700 — accessible lilac text on light (7.8:1 AAA) */
+  --amber: #F59E0B;         /* Spark Amber — ~2% usage (highlights/warnings, Navy text!) */
+  --paper: #F8FAFC;         /* Clean Paper — ~55% with White */
+  --white: #FFFFFF;
+  --body: #334155;          /* Slate 700 — body text */
+  --caption: #64748B;       /* Slate 500 — captions & muted labels */
+  --line: #E2E8F0;          /* Border */
+  --danger: #DC2626;        /* Error */
   --danger-bg: #FEF2F2;
-  --ok: #0F766E;
+  --ok: #0F766E;            /* Accessible teal-green paired with text/icon */
   --ok-bg: #ECFDF5;
-  --warn-ink: #8C1D40;
-  --warn-bg: #FFF0F3;
+  --warn-ink: #02023C;      /* Put Ink, never white, on Amber (Kit p10: 9.1:1 AAA) */
+  --warn-bg: #FDEFD8;       /* Amber 100 */
 
-  /* --- Supporting Ramps --- */
-  --purple-100: #F4EEFA;
-  --purple-200: #E4D4F4;
-  --purple-300: #C5A1E8;
-  --purple-400: #9E68D4;
-  --purple-500: #6F2DB3;
-  --purple-600: #5B199D;
-  --purple-700: #4E0F8A;
-  --purple-800: #38066A;
+  /* --- Official Tint Ramps (Kit p9 — Proposed) --- */
+  --purple-100: #EFDEFF;
+  --purple-200: #DDB9FF;
+  --purple-300: #C88DFF;
+  --purple-400: #B15EFF;
+  --purple-500: #9B30FF;
+  --purple-600: #7F28DC;
+  --purple-700: #641FB9;
+  --purple-800: #471794;
 
-  --lilac-100: #F7F2FC;
-  --lilac-200: #EBDDF7;
-  --tint: #FFF0F3;
+  --lilac-100: #F4EAFF;
+  --lilac-200: #E7D2FF;
+  --tint: #F4EAFF;
 
-  --amber-100: #FFE8ED;
-  --amber-200: #FFCCD7;
-  --amber-600: #E62B54;
-  --amber-700: #B3193A;
+  --amber-100: #FDEFD8;
+  --amber-200: #FCDEAC;
+  --amber-600: #C98214;
+  --amber-700: #9E661D;
 
-  /* --- Dark Surface Roles (Royal Purple Bands) --- */
-  --card-dark: #430A79;
-  --card-dark-elev: #5A189A;
-  --line-dark: rgba(255, 255, 255, 0.16);
-  --line-dark-strong: rgba(255, 255, 255, 0.28);
-  --body-dark: rgba(255, 255, 255, 0.9);
-  --muted-dark: rgba(255, 255, 255, 0.72);
+  /* --- Official Dark Mode Roles (Kit p9) --- */
+  --card-dark: #0A0A47;
+  --card-dark-elev: #11115E;
+  --line-dark: #334155;
+  --line-dark-strong: #475569;
+  --body-dark: #CBD5E1;
+  --muted-dark: #A5B4CE;
 
-  /* --- Subtle Gradients (never applied to logo) --- */
-  --gradient: linear-gradient(135deg, #4E0F8A 0%, #38066A 100%);
-  --gradient-dark: linear-gradient(135deg, #1E043A 0%, #38066A 52%, #4E0F8A 100%);
+  /* --- Signature Gradient (Kit p9 — backdrops & accents only, NEVER on logo) --- */
+  --gradient: linear-gradient(125deg, #6D1BC2 0%, #9B30FF 100%);
+  --gradient-dark: linear-gradient(135deg, #02023C 0%, #0A0A47 60%, #1F0E6E 100%);
 
-  /* --- Typography (Pulse calm architectural sans) --- */
-  --font-head: "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  /* --- Typography (Kit p11) --- */
+  --font-head: "DetaillzDisplay", "Inter", system-ui, sans-serif;
   --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
 
-  --fs-display: clamp(2.5rem, 1.35rem + 4.1vw, 4.5rem);   /* 40px -> 72px */
-  --fs-h1: clamp(2.125rem, 1.25rem + 2.8vw, 3.375rem);    /* 34px -> 54px */
-  --fs-h2: clamp(1.75rem, 1.15rem + 1.9vw, 2.75rem);      /* 28px -> 44px */
-  --fs-h3: clamp(1.25rem, 1.05rem + 0.7vw, 1.625rem);     /* 20px -> 26px */
-  --fs-h4: clamp(1.0625rem, 0.98rem + 0.35vw, 1.25rem);   /* 17px -> 20px */
+  --fs-display: clamp(2.5rem, 1.15rem + 4.9vw, 4.75rem);  /* 40px -> 76px */
+  --fs-h1: clamp(2.125rem, 1.2rem + 3.2vw, 3.5rem);       /* 34px -> 56px */
+  --fs-h2: clamp(1.625rem, 1.05rem + 2.0vw, 2.5rem);      /* 26px -> 40px */
+  --fs-h3: clamp(1.25rem, 1.0rem + 0.85vw, 1.625rem);     /* 20px -> 26px */
+  --fs-h4: clamp(1.0625rem, 0.95rem + 0.4vw, 1.25rem);    /* 17px -> 20px */
   --fs-h5: 0.9375rem;                                     /* 15px */
-  --fs-lead: clamp(1.0625rem, 0.98rem + 0.3vw, 1.1875rem);/* 17px -> 19px */
-  --fs-body: 1rem;
-  --fs-small: 0.875rem;
-  --fs-caption: 0.78rem;
+  --fs-lead: clamp(1.0625rem, 0.95rem + 0.4vw, 1.25rem);  /* 17px -> 20px */
+  --fs-body: 1rem;                                        /* 16px min */
+  --fs-small: 0.875rem;                                   /* 14px */
+  --fs-caption: 0.75rem;                                  /* 12px */
 
-  /* --- Spacing --- */
+  /* --- Spacing (8px grid, Kit p12) --- */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 16px;
@@ -103,33 +101,33 @@
   --space-5: 32px;
   --space-6: 48px;
   --space-7: 64px;
-  --space-8: 92px;
+  --space-8: 96px;
 
-  /* --- Sharp Architectural Radii (Pulse signature 3px–4px) --- */
-  --radius-card: 4px;
-  --radius-control: 3px;
-  --radius-pill: 3px;
+  /* --- Official Shape Rules (Kit p12) --- */
+  --radius-card: 16px;
+  --radius-control: 10px;
+  --radius-pill: 9999px;
 
-  /* --- Subtle Flat Elevation --- */
-  --lift-1: 0 2px 12px rgba(24, 6, 48, 0.05);
-  --lift-2: 0 12px 32px rgba(24, 6, 48, 0.09);
-  --lift-dark: 0 18px 44px rgba(15, 2, 32, 0.35);
+  /* --- Official Elevation (Kit p12 — no heavy or coloured shadows) --- */
+  --lift-1: 0 4px 18px rgba(2, 2, 60, 0.07);
+  --lift-2: 0 16px 50px rgba(2, 2, 60, 0.12);
+  --lift-dark: 0 24px 60px rgba(2, 2, 60, 0.42);
 
-  /* --- Motion --- */
+  /* --- Official Motion (Kit p13) --- */
   --ease: cubic-bezier(0.19, 1, 0.22, 1);
-  --dur-hover: 160ms;
-  --dur-panel: 260ms;
-  --dur-enter: 420ms;
+  --dur-hover: 150ms;
+  --dur-panel: 250ms;
+  --dur-enter: 400ms;
 
-  /* --- Layout Grid --- */
-  --max: 1200px;
+  /* --- Layout Grid (Kit p12: 1160px max) --- */
+  --max: 1160px;
   --margin: 48px;
-  --gutter: 28px;
+  --gutter: 24px;
   --sec: 96px;
   --nav-h: 80px;
 
-  /* --- White-label tenant theme contract --- */
-  --tenant-primary: var(--ink);
+  /* --- White-label tenant theme contract (Kit p20) --- */
+  --tenant-primary: var(--indigo);
   --tenant-primary-fg: #FFFFFF;
 }
 
@@ -143,8 +141,8 @@
 
 @media (max-width: 640px) {
   :root {
-    --margin: 18px;
-    --gutter: 18px;
+    --margin: 16px;
+    --gutter: 16px;
     --sec: 56px;
     --nav-h: 68px;
   }

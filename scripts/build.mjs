@@ -40,40 +40,34 @@ function serviceVisual(s, base = '') {
 // =========================================================================
 const buildIndex = () => {
   const hero = `
-<section class="hero" aria-labelledby="hero-title">
-  <div class="media playing">
-    <div class="field" aria-hidden="true">
-      <img src="img/tiles-2400.webp" srcset="img/tiles-1400.webp 1400w, img/tiles-2400.webp 2400w" sizes="100vw" alt="" width="2400" height="1306" fetchpriority="high">
+<section class="hero hero-fullbleed" aria-labelledby="hero-title">
+  <div class="hero-bg-carousel" id="hero-carousel" role="region" aria-roledescription="carousel" aria-label="Detaillz digital studio photography showcase">
+    <div class="hero-gallery-viewport">
+      <div class="hero-gallery-track" id="hero-gallery-track">
+        <figure class="hero-slide">
+          <img src="img/hero/hero-strategy.jpg" alt="Two digital studio leads collaborating over a laptop in a calm modern studio" width="1200" height="900" fetchpriority="high">
+        </figure>
+        <figure class="hero-slide">
+          <img src="img/hero/hero-branding.jpg" alt="Brand designer reviewing clean colour swatches and printed layout mockups" width="1200" height="900" loading="eager" decoding="async">
+        </figure>
+        <figure class="hero-slide">
+          <img src="img/hero/hero-founder.jpg" alt="Small business owner reviewing digital operations calmly on a laptop" width="1200" height="900" loading="eager" decoding="async">
+        </figure>
+        <figure class="hero-slide">
+          <img src="img/hero/hero-engineering.jpg" alt="Software strategist working on connected web and AI workflows in a navy studio" width="1200" height="900" loading="eager" decoding="async">
+        </figure>
+      </div>
     </div>
   </div>
-  <div class="wrap hero-grid hero-grid-pro">
+  <div class="hero-scrim" aria-hidden="true"></div>
+  <div class="hero-orb" aria-hidden="true"></div>
+  <div class="wrap hero-foreground">
     <div class="hero-copy">
       <h1 class="display" id="hero-title">Every detail,<br><em>handled.</em></h1>
       <p class="lead">We build and run your website, brand and content, so you can focus on running your business.</p>
       <div class="btns">
         <a class="btn lg" href="contact.html">Get a free estimate ${ICONS.arrow}</a>
         <a class="btn second lg" href="studio.html">Explore the tools</a>
-      </div>
-    </div>
-
-    <div class="hero-gallery-frame">
-      <div class="hero-gallery" id="hero-carousel" role="region" aria-roledescription="carousel" aria-label="Detaillz digital studio photography showcase">
-        <div class="hero-gallery-viewport">
-          <div class="hero-gallery-track" id="hero-gallery-track">
-            <figure class="hero-slide">
-              <img src="img/hero/hero-strategy.jpg" alt="Two digital studio leads collaborating over a laptop in a calm modern studio" width="1200" height="900" fetchpriority="high">
-            </figure>
-            <figure class="hero-slide">
-              <img src="img/hero/hero-branding.jpg" alt="Brand designer reviewing clean colour swatches and printed layout mockups" width="1200" height="900" loading="eager" decoding="async">
-            </figure>
-            <figure class="hero-slide">
-              <img src="img/hero/hero-founder.jpg" alt="Small business owner reviewing digital operations calmly on a laptop" width="1200" height="900" loading="eager" decoding="async">
-            </figure>
-            <figure class="hero-slide">
-              <img src="img/hero/hero-engineering.jpg" alt="Software strategist working on connected web and AI workflows in a navy studio" width="1200" height="900" loading="eager" decoding="async">
-            </figure>
-          </div>
-        </div>
       </div>
     </div>
   </div>
@@ -99,16 +93,21 @@ const buildIndex = () => {
 <section class="pulse-brand-band" aria-labelledby="h-brand-band">
   <div class="wrap pulse-brand-grid">
     <div class="pulse-brand-copy" data-r>
-      <h2 id="h-brand-band">detaillz<br>one connected studio!</h2>
+      <p class="label" style="color:var(--mint);margin-bottom:10px">The Detaillz Ecosystem</p>
+      <h2 id="h-brand-band">One connected studio.</h2>
       <p>Your website, brand, content, automation and AI assistants — designed as one calm system instead of disconnected freelancers and guessing games.</p>
-      <a class="btn lg" href="studio.html">explore the tools</a>
+      <div class="btns">
+        <a class="btn lg" href="studio.html">Explore the tools ${ICONS.arrow}</a>
+        <a class="btn second lg" href="build.html">Build your project</a>
+      </div>
     </div>
-    <div class="pulse-diamond-wrap" data-r aria-hidden="true">
-      <div class="pulse-diamond">
-        <div class="pulse-diamond-cell"><img src="img/services/websites.jpg" alt="" width="400" height="300" loading="lazy"></div>
-        <div class="pulse-diamond-cell"><img src="img/services/branding.jpg" alt="" width="400" height="300" loading="lazy"></div>
-        <div class="pulse-diamond-cell"><img src="img/services/ecommerce.jpg" alt="" width="400" height="300" loading="lazy"></div>
-        <div class="pulse-diamond-cell"><img src="img/services/seo.jpg" alt="" width="400" height="300" loading="lazy"></div>
+    <div class="dtz-mosaic-wrap" data-r aria-hidden="true">
+      <div class="dtz-mosaic">
+        <div class="dtz-mosaic-cell"><img src="img/services/websites.jpg" alt="" width="400" height="300" loading="lazy"></div>
+        <div class="dtz-mosaic-cell"><img src="img/services/branding.jpg" alt="" width="400" height="300" loading="lazy"></div>
+        <div class="dtz-mosaic-cell"><img src="img/services/ecommerce.jpg" alt="" width="400" height="300" loading="lazy"></div>
+        <div class="dtz-mosaic-cell"><img src="img/services/seo.jpg" alt="" width="400" height="300" loading="lazy"></div>
+        <span class="dtz-mosaic-centre"></span>
       </div>
     </div>
   </div>

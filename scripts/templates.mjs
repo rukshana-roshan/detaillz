@@ -55,18 +55,18 @@ export function headerHtml(base, current) {
       <ul>
         <li>
           <button class="nav-trigger${current === 'services' ? ' current' : ''}" type="button" data-mega-trigger aria-expanded="false" aria-controls="services-mega">
-            services ${ICONS.chevDown}
+            Services ${ICONS.chevDown}
           </button>
         </li>
-        <li><a class="nav-link" href="${base}work.html"${isCurrent('work')}>work</a></li>
-        <li><a class="nav-link" href="${base}studio.html"${isCurrent('studio')}>studio</a></li>
-        <li><a class="nav-link" href="${base}pricing.html"${isCurrent('pricing')}>pricing</a></li>
-        <li><a class="nav-link" href="${base}about.html"${isCurrent('about')}>about</a></li>
-        <li><a class="nav-link" href="${base}blog.html"${isCurrent('blog')}>blog</a></li>
+        <li><a class="nav-link" href="${base}work.html"${isCurrent('work')}>Work</a></li>
+        <li><a class="nav-link" href="${base}studio.html"${isCurrent('studio')}>Studio</a></li>
+        <li><a class="nav-link" href="${base}pricing.html"${isCurrent('pricing')}>Pricing</a></li>
+        <li><a class="nav-link" href="${base}about.html"${isCurrent('about')}>About</a></li>
+        <li><a class="nav-link" href="${base}blog.html"${isCurrent('blog')}>Blog</a></li>
       </ul>
     </nav>
     <div class="top-actions">
-      <a class="btn" href="${base}contact.html">get a free estimate</a>
+      <a class="btn" href="${base}contact.html">Get a free estimate</a>
       <button class="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
         <span class="bars"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></span>
         <span class="x"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span>
@@ -122,13 +122,13 @@ export function headerHtml(base, current) {
 </div>`;
 }
 
-export function ctaBand(base, heading = 'need more information or want to get started?') {
+export function ctaBand(base, heading = 'Need more information or want to get started?') {
   return `<section class="sec cta pulse-cta-strip" aria-labelledby="cta-band-h">
   <div class="wrap">
     <h2 id="cta-band-h" data-r>${esc(heading)}</h2>
     <div class="pulse-cta-actions" data-r>
-      <a class="btn lg" href="${base}contact.html">get in touch</a>
-      <a class="btn second lg" href="${base}build.html">build your project</a>
+      <a class="btn lg" href="${base}contact.html">Get in touch ${ICONS.arrow}</a>
+      <a class="btn second lg" href="${base}build.html">Build your project</a>
     </div>
   </div>
 </section>`;
@@ -222,10 +222,11 @@ ${robots !== 'noindex' ? `<link rel="canonical" href="${esc(canonical)}">` : ''}
 <meta property="og:url" content="${esc(canonical)}">
 <meta property="og:image" content="${SITE.ogImage}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#4E0F8A">
+<meta name="theme-color" content="#02023C">
 <link rel="icon" href="${base}favicon.ico" sizes="32x32">
 <link rel="icon" href="${base}img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${base}img/icon-180.png">
+<link rel="preload" href="${base}fonts/heading.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${base}fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 ${headExtra}
 <link rel="stylesheet" href="${base}css/tokens.css">
