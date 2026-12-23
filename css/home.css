@@ -20,9 +20,10 @@
 .open-tiles { fill: var(--indigo); }
 .open-dot, .lt { fill: var(--ink); }
 .lt-p { fill: var(--indigo); }
-/* The header logo steps aside while the large one is on screen (js/home.js) */
-.top .logo { transition: opacity var(--dur-panel) var(--ease), visibility var(--dur-panel); }
-.js .at-logo .top .logo { opacity: 0; visibility: hidden; }
+/* The whole header stays away while the large logo is on screen (js/home.js).
+   It is still reachable by keyboard: tabbing into it slides it back. */
+header.top { transition: transform var(--dur-enter) var(--ease), opacity var(--dur-panel) var(--ease); }
+.js .at-logo header.top:not(:focus-within) { transform: translateY(-100%); opacity: 0; pointer-events: none; }
 .open-hint { display: none; }
 
 .open-media { position: relative; overflow: hidden; background: var(--ink); }
@@ -46,7 +47,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .js .open { height: 330svh; }
   .js .open-stage { position: sticky; top: var(--nav-h); height: calc(100svh - var(--nav-h)); overflow: hidden; }
-  .js .open-title { position: absolute; inset: 0; min-height: 0; padding-bottom: calc(24px + var(--nav-h) * 0.6); }
+  .js .open-title { position: absolute; inset: 0; min-height: 0; padding-bottom: calc(24px + var(--nav-h)); }
   /* The symbol unfolds from its centre tile, the letters rise, then a wave passes through DETAILLZ */
   .js .open-tiles > :not(.open-dot) { transform-box: fill-box; transform-origin: center; animation: tile-out 640ms calc(300ms + var(--i) * 70ms) cubic-bezier(0.2, 1.3, 0.4, 1) backwards; }
   .js .lt {
