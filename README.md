@@ -21,7 +21,7 @@ node scripts/verify.mjs   # Checks links, images, H1s, titles, canonicals, JSON-
 ```
 
 ## Key Features Implemented
-- **Cinematic 3D Digital Ecosystem Hero (`index.html`, `js/hero.js`)** — Split layout combining the interactive Three.js rounded-tile background with a layered 5-node Digital Ecosystem (Desktop site, Mobile site, Social post, Studio CRM, AI Assistant), clickable focus states, play/pause toggle, pointer perspective, and clean mobile/reduced-motion/no-WebGL fallbacks.
+- **Scroll opening and service tour (`index.html`, `css/home.css`, `js/home.js`)** — The page opens on the tagline; its full stop is a tile from the Detaillz symbol that grows into the full-screen photo on scroll. Further down, six core services advance as you scroll (desktop; plain tabs on phones and short screens). Reduced-motion and no-JS visitors get a normal stacked page.
 - **Services Mega-Menu & 12 Individual Service Pages (`services/*.html`)** — Grouped into *Build it*, *Get found*, and *Run smoother*, each with hero, challenge, solution, benefits, deliverables, related concept brief, FAQs, JSON-LD `Service` + `BreadcrumbList`, and preselected estimate links.
 - **Interactive Project Configurator (`build.html`, `js/configurator.js`)** — 6-step flow with dynamic service-specific questions, published starting prices only (zero invented add-on pricing), non-PII `localStorage` draft persistence, full review/edit, and submission through `send.php`.
 - **Interactive Detaillz Studio Demo (`studio.html`, `js/studio-demo.js`)** — 6 interactive tabs (Overview, Approvals with Undo toast, Content calendar, searchable Leads CRM, Reports layout, White-label theme contract with live WCAG contrast ratio calculator). Clearly marked as sample data / in development.

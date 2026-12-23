@@ -201,6 +201,7 @@ export function layout({
   bodyClass = '',
   headExtra = '',
   scripts = [],
+  styles = [],
   showMobileBar = true,
   robots = '',
   ogType = 'website',
@@ -233,7 +234,7 @@ ${headExtra}
 <link rel="stylesheet" href="${base}css/site.css">
 <link rel="stylesheet" href="${base}css/features.css">
 <link rel="stylesheet" href="${base}css/pulse-theme.css">
-<script>document.documentElement.classList.add('js')</script>
+${styles.map(s => `<link rel="stylesheet" href="${base}${s}">\n`).join('')}<script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">${JSON.stringify(schemas.length === 1 ? schemas[0] : schemas)}</script>
 </head>
 <body${bodyClass ? ` class="${bodyClass}"` : ''}>

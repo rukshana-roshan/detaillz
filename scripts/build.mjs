@@ -39,42 +39,34 @@ function serviceVisual(s, base = '') {
 // 1. HOMEPAGE (index.html)
 // =========================================================================
 const buildIndex = () => {
+  // Scroll opening: the full stop is a tile from the Detaillz symbol; js/home.js grows it into the photo.
   const hero = `
-<section class="hero hero-fullbleed" aria-labelledby="hero-title">
-  <div class="hero-bg-carousel" id="hero-carousel" role="region" aria-roledescription="carousel" aria-label="Detaillz digital studio photography showcase">
-    <div class="hero-gallery-viewport">
-      <div class="hero-gallery-track" id="hero-gallery-track">
-        <figure class="hero-slide">
-          <img src="img/hero/hero-strategy.jpg" alt="Two digital studio leads collaborating over a laptop in a calm modern studio" width="1200" height="900" fetchpriority="high">
-        </figure>
-        <figure class="hero-slide">
-          <img src="img/hero/hero-branding.jpg" alt="Brand designer reviewing clean colour swatches and printed layout mockups" width="1200" height="900" loading="eager" decoding="async">
-        </figure>
-        <figure class="hero-slide">
-          <img src="img/hero/hero-founder.jpg" alt="Small business owner reviewing digital operations calmly on a laptop" width="1200" height="900" loading="eager" decoding="async">
-        </figure>
-        <figure class="hero-slide">
-          <img src="img/hero/hero-engineering.jpg" alt="Software strategist working on connected web and AI workflows in a navy studio" width="1200" height="900" loading="eager" decoding="async">
-        </figure>
-      </div>
+<section class="open" id="open" aria-labelledby="hero-title">
+  <div class="open-stage">
+    <div class="open-title">
+      <h1 class="display" id="hero-title"><span class="open-l1">Every detail,</span> <span class="open-l2">handled<span class="open-dot"><span class="sr">.</span></span></span></h1>
+      <p class="open-hint" aria-hidden="true">Scroll to open <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m5 12 7 7 7-7"/></svg></p>
     </div>
-  </div>
-  <div class="hero-scrim" aria-hidden="true"></div>
-  <div class="hero-orb" aria-hidden="true"></div>
-  <div class="wrap hero-foreground">
-    <div class="hero-copy">
-      <h1 class="display" id="hero-title">Every detail,<br><em>handled.</em></h1>
-      <p class="lead">We build and run your website, brand and content, so you can focus on running your business.</p>
-      <div class="btns">
-        <a class="btn lg" href="contact.html">Get a free estimate ${ICONS.arrow}</a>
-        <a class="btn second lg" href="studio.html">Explore the tools</a>
+    <div class="open-media">
+      <img src="img/hero/hero-strategy.jpg" alt="Two digital studio leads collaborating over a laptop in a calm modern studio" width="1152" height="864" fetchpriority="high">
+      <div class="open-scrim"></div>
+      <div class="open-veil"></div>
+    </div>
+    <div class="wrap open-copy">
+      <div class="open-copy-in">
+        <p class="open-lead">We build and run your website, brand and content.</p>
+        <p class="lead">So you can focus on running your business.</p>
+        <div class="btns">
+          <a class="btn lg" href="contact.html">Get a free estimate ${ICONS.arrow}</a>
+          <a class="btn second lg" href="studio.html">Explore the tools</a>
+        </div>
       </div>
     </div>
   </div>
 </section>`;
 
   const pulseImpact = `
-<section class="pulse-impact" aria-labelledby="h-impact">
+<section class="pulse-impact" id="impact" aria-labelledby="h-impact">
   <div class="wrap">
     <div class="pulse-sec-head" data-r>
       <h2 id="h-impact">how we work in principle</h2>
@@ -139,10 +131,10 @@ const buildIndex = () => {
   const spotlightSlugs = ['websites', 'ecommerce', 'branding', 'seo', 'automation', 'artificial-intelligence'];
   const spotlightList = spotlightSlugs.map(slug => SERVICES.find(s => s.slug === slug)).filter(Boolean);
   const spotlight = `
-<section class="sec" id="capabilities" aria-labelledby="h-cap">
-  <div class="wrap">
+<section class="sec tour" id="capabilities" aria-labelledby="h-cap">
+  <div class="wrap tour-stage">
     <div class="head" data-r>
-      <div><p class="label">Core capabilities</p><h2 id="h-cap">Built as one connected system</h2><p class="lead">Select a capability to preview deliverables, starting prices and how it fits into your business.</p></div>
+      <div><p class="label">Core capabilities</p><h2 id="h-cap">Built as one connected system</h2></div>
       <div class="side"><a class="more" href="services.html">Browse all 12 services ${ICONS.arrow}</a></div>
     </div>
     <div class="cap-spot" id="cap-spotlight" data-r>
@@ -165,7 +157,7 @@ const buildIndex = () => {
                 <h3>${esc(s.name)}</h3>
                 <span class="badge">${esc(s.priceLabel)}</span>
               </div>
-              <p class="lead" style="font-size:17px">${esc(s.desc)}</p>
+              <p class="lead">${esc(s.desc)}</p>
               <ul class="cap-delivs">${s.deliverables.slice(0, 4).map(d => `<li>${ICONS.check}<span>${esc(d)}</span></li>`).join('')}</ul>
               <div class="cap-panel-foot">
                 <a class="more" href="services/${s.slug}.html">View full service ${ICONS.arrow}</a>
@@ -173,19 +165,6 @@ const buildIndex = () => {
               </div>
             </div>
           </div>`).join('')}
-      </div>
-    </div>
-
-    <div class="engage-grid" data-r>
-      <div class="engage-card">
-        <div class="e-top"><h3>Fixed one-off scope</h3><span class="badge">From $800</span></div>
-        <p>Ideal for a defined launch — a new website, online store, brand kit, local SEO boost, automation setup or AI assistant — quoted in writing before we start.</p>
-        <a class="more" href="pricing.html#packages">Compare one-off packages ${ICONS.arrow}</a>
-      </div>
-      <div class="engage-card" style="background:var(--ink);border-color:var(--line-dark);color:var(--body-dark)">
-        <div class="e-top"><h3 style="color:#fff">Monthly growth partner</h3><span class="badge amber diamond">From $500/mo</span></div>
-        <p>One calm team keeping your website, SEO, design, content and workflows moving every month. No contract, no setup fee, and 15% off yearly billing.</p>
-        <a class="more" style="color:var(--mint)" href="pricing.html#plans">Compare monthly plans ${ICONS.arrow}</a>
       </div>
     </div>
   </div>
@@ -227,7 +206,7 @@ const buildIndex = () => {
   </div>
 </section>`;
 
-  const servicesBento = `
+  const servicesDirectory = `
 <section class="sec paper" id="services-overview" aria-labelledby="h-svcs">
   <div class="wrap">
     <div class="head" data-r>
@@ -235,39 +214,26 @@ const buildIndex = () => {
       <div class="side"><a class="btn second" href="build.html">Build your project ${ICONS.arrow}</a></div>
     </div>
 
-    ${SERVICE_GROUPS.map(g => {
-      const list = SERVICES.filter(s => s.group === g.id);
-      const gridCls = g.id === 'build' ? 'bento-build' : g.id === 'found' ? 'bento-build' : 'trio';
-      const spans = g.id === 'build'
-        ? ['bento-span-7', 'bento-span-5', 'bento-span-4', 'bento-span-4', 'bento-span-4']
-        : g.id === 'found'
-          ? ['bento-span-6', 'bento-span-6', 'bento-span-7', 'bento-span-5']
-          : ['', '', ''];
-      return `<div class="svc-group-block" data-r>
-        <div class="svc-group-head">
-          <div><h3>${esc(g.title)}</h3><p class="muted small">${esc(g.desc)}</p></div>
-          <a class="more" href="services.html#${g.id}">Explore ${esc(g.title)} ${ICONS.arrow}</a>
-        </div>
-        <div class="${gridCls}">
-          ${list.map((s, idx) => `
-            <article class="svc-card tilt ${spans[idx] || ''}">
-              ${serviceVisual(s)}
-              <div class="svc-body">
-                <div class="svc-top">
-                  <h4>${esc(s.shortName)}</h4>
-                  <span class="svc-price">${esc(s.priceLabel)}</span>
-                </div>
-                <p class="svc-benefit">${esc(s.benefit)}</p>
-                <p>${esc(s.desc)}</p>
-                <div class="svc-actions">
-                  <a class="more" href="services/${s.slug}.html">View service ${ICONS.arrow}</a>
-                  <a class="btn sm second" href="build.html?service=${s.slug}">Estimate</a>
-                </div>
-              </div>
-            </article>`).join('')}
-        </div>
-      </div>`;
-    }).join('')}
+    <div class="dir" data-r>
+      ${SERVICE_GROUPS.map(g => `<div class="dir-col">
+        <h3><a href="services.html#${g.id}">${esc(g.title)}</a></h3>
+        <p>${esc(g.desc)}</p>
+        <ul>${SERVICES.filter(x => x.group === g.id).map(x => `<li><a href="services/${x.slug}.html"><span>${esc(x.shortName)}</span><span class="dir-price">${esc(x.priceLabel)}</span></a></li>`).join('')}</ul>
+      </div>`).join('')}
+    </div>
+
+    <div class="engage-grid" data-r>
+      <div class="engage-card">
+        <div class="e-top"><h3>Fixed one-off scope</h3><span class="badge">From $800</span></div>
+        <p>Ideal for a defined launch — a new website, online store, brand kit, local SEO boost, automation setup or AI assistant — quoted in writing before we start.</p>
+        <a class="more" href="pricing.html#packages">Compare one-off packages ${ICONS.arrow}</a>
+      </div>
+      <div class="engage-card is-dark">
+        <div class="e-top"><h3>Monthly growth partner</h3><span class="badge amber diamond">From $500/mo</span></div>
+        <p>One calm team keeping your website, SEO, design, content and workflows moving every month. No contract, no setup fee, and 15% off yearly billing.</p>
+        <a class="more" href="pricing.html#plans">Compare monthly plans ${ICONS.arrow}</a>
+      </div>
+    </div>
   </div>
 </section>`;
 
@@ -331,7 +297,7 @@ const buildIndex = () => {
       <div>
         <p class="label">Portfolio projects</p>
         <h2 id="h-pf">Built projects &amp; live demos</h2>
-        <p class="lead">Real web, e-commerce, full-stack and AI studio projects from Rukshana’s portfolio — auto-scrolling smoothly. Hover any card to pause and inspect.</p>
+        <p class="lead">Web, e-commerce, full-stack and AI projects from Rukshana’s portfolio. Hover to pause, then open any of them live.</p>
       </div>
     </div>
   </div>
@@ -536,7 +502,7 @@ const buildIndex = () => {
 </section>`;
 
   const pricing = `
-<section class="sec paper" aria-labelledby="h-pricing">
+<section class="sec paper" id="pricing" aria-labelledby="h-pricing">
   <div class="wrap">
     <div class="head" data-r>
       <div><p class="label">Pricing</p><h2 id="h-pricing">Hire the whole team by the month</h2><p class="lead">No contract, no setup fee. All prices in USD. One-off packages start at $800.</p></div>
@@ -565,7 +531,7 @@ const buildIndex = () => {
   ];
 
   const faq = `
-<section class="sec" aria-labelledby="h-faq">
+<section class="sec" id="faq" aria-labelledby="h-faq">
   <div class="wrap faq">
     <div data-r><p class="label">FAQ</p><h2 id="h-faq">Questions, answered</h2><p>Still unsure? Email <a href="mailto:${SITE.email}">${SITE.email}</a> or use our <a href="build.html">project configurator</a>.</p></div>
     <div class="qa" data-r>${homeFaqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
@@ -578,15 +544,30 @@ const buildIndex = () => {
     mainEntity: homeFaqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } }))
   };
 
+  const jump = `
+<details class="jump" id="jump">
+  <summary>Jump to</summary>
+  <nav aria-label="Sections on this page">
+    <a href="#impact">How we work</a>
+    <a href="#portfolio-carousel">Built projects</a>
+    <a href="#capabilities">Core capabilities</a>
+    <a href="#services-overview">All 12 services</a>
+    <a href="#pulse-case-switcher">Concept work</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+</details>`;
+
   write('index.html', layout({
     title: 'Detaillz | Every detail, handled.',
     description: 'Detaillz is an AI-first digital studio that builds and runs your website, brand and content. Clear written pricing, one person who answers, and you own what we build.',
     canonical: `${SITE.domain}/`,
     current: 'home',
     schemas: [orgSchema(), { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: SITE.domain }, faqSchema],
-    headExtra: `<link rel="preload" href="img/tiles-1400.webp" as="image" imagesrcset="img/tiles-1400.webp 1400w, img/tiles-2400.webp 2400w" imagesizes="100vw">`,
-    scripts: ['js/hero.js'],
-    content: hero + portfolioCarousel + pulseImpact + pulseBrandBand + spotlight + journey + servicesBento + pulseCases + pulsePillars + studioPreview + pricing + pulseInsights + faq + ctaBand('')
+    headExtra: `<link rel="preload" href="img/hero/hero-strategy.jpg" as="image">`,
+    styles: ['css/home.css'],
+    scripts: ['js/home.js'],
+    content: hero + pulseImpact + pulseBrandBand + portfolioCarousel + spotlight + servicesDirectory + journey + pulseCases + pulsePillars + studioPreview + pricing + pulseInsights + faq + ctaBand('') + jump
   }));
 };
 

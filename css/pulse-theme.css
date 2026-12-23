@@ -773,3 +773,6 @@ footer.ink .legal a { font-size: 13px; color: var(--body-dark); }
   header.top .logo img { height: 24px; }
   .pulse-brand-copy .btns .btn { width: 100%; }
 }
+
+/* Solid header: headings no longer show through behind the logo while scrolling */
+header.top, header.top.stuck { background: var(--white); backdrop-filter: none; }

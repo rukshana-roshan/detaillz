@@ -20,11 +20,12 @@
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="preload" href="fonts/heading.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/tiles-1400.webp" as="image" imagesrcset="img/tiles-1400.webp 1400w, img/tiles-2400.webp 2400w" imagesizes="100vw">
+<link rel="preload" href="img/hero/hero-strategy.jpg" as="image">
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/features.css">
 <link rel="stylesheet" href="css/pulse-theme.css">
+<link rel="stylesheet" href="css/home.css">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Organization","name":"Detaillz","url":"https://www.detaillz.com","logo":"https://www.detaillz.com/brand/detaillz-symbol.svg","slogan":"Every detail, handled.","email":"hello@detaillz.com","description":"Detaillz is an AI-first digital studio offering websites, brand identity, content and social growth. Autonomous tools do the repetitive work, people approve what matters, and clients can take ownership at any time."},{"@context":"https://schema.org","@type":"WebSite","name":"Detaillz","url":"https://www.detaillz.com"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How quickly will you reply?","acceptedAnswer":{"@type":"Answer","text":"Within one business day. A real person reads every estimate request."}},{"@type":"Question","name":"What will my project cost?","acceptedAnswer":{"@type":"Answer","text":"Monthly plans start at $500. One-off packages start at $800. We agree the exact price in writing before work starts."}},{"@type":"Question","name":"Do I own the website and files?","acceptedAnswer":{"@type":"Answer","text":"Yes. Once paid in full, you own the final deliverables. Third-party tools and font licences keep their own terms."}},{"@type":"Question","name":"Can I update the website myself?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every website package includes training and handover so your team can edit content directly."}},{"@type":"Question","name":"Can I change or cancel my plan?","acceptedAnswer":{"@type":"Answer","text":"Yes. Upgrade, downgrade or cancel any time; changes take effect from your next billing period."}},{"@type":"Question","name":"Do you guarantee rankings or sales?","acceptedAnswer":{"@type":"Answer","text":"No one honestly can. Search and marketing depend on many factors outside anyone’s control. We commit to quality execution and honest reporting."}}]}]</script>
 </head>
@@ -106,34 +107,61 @@
 </div>
 <main id="main">
 
-<section class="hero hero-fullbleed" aria-labelledby="hero-title">
-  <div class="hero-bg-carousel" id="hero-carousel" role="region" aria-roledescription="carousel" aria-label="Detaillz digital studio photography showcase">
-    <div class="hero-gallery-viewport">
-      <div class="hero-gallery-track" id="hero-gallery-track">
-        <figure class="hero-slide">
-          <img src="img/hero/hero-strategy.jpg" alt="Two digital studio leads collaborating over a laptop in a calm modern studio" width="1200" height="900" fetchpriority="high">
-        </figure>
-        <figure class="hero-slide">
-          <img src="img/hero/hero-branding.jpg" alt="Brand designer reviewing clean colour swatches and printed layout mockups" width="1200" height="900" loading="eager" decoding="async">
-        </figure>
-        <figure class="hero-slide">
-          <img src="img/hero/hero-founder.jpg" alt="Small business owner reviewing digital operations calmly on a laptop" width="1200" height="900" loading="eager" decoding="async">
-        </figure>
-        <figure class="hero-slide">
-          <img src="img/hero/hero-engineering.jpg" alt="Software strategist working on connected web and AI workflows in a navy studio" width="1200" height="900" loading="eager" decoding="async">
-        </figure>
+<section class="open" id="open" aria-labelledby="hero-title">
+  <div class="open-stage">
+    <div class="open-title">
+      <h1 class="display" id="hero-title"><span class="open-l1">Every detail,</span> <span class="open-l2">handled<span class="open-dot"><span class="sr">.</span></span></span></h1>
+      <p class="open-hint" aria-hidden="true">Scroll to open <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m5 12 7 7 7-7"/></svg></p>
+    </div>
+    <div class="open-media">
+      <img src="img/hero/hero-strategy.jpg" alt="Two digital studio leads collaborating over a laptop in a calm modern studio" width="1152" height="864" fetchpriority="high">
+      <div class="open-scrim"></div>
+      <div class="open-veil"></div>
+    </div>
+    <div class="wrap open-copy">
+      <div class="open-copy-in">
+        <p class="open-lead">We build and run your website, brand and content.</p>
+        <p class="lead">So you can focus on running your business.</p>
+        <div class="btns">
+          <a class="btn lg" href="contact.html">Get a free estimate <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+          <a class="btn second lg" href="studio.html">Explore the tools</a>
+        </div>
       </div>
     </div>
   </div>
-  <div class="hero-scrim" aria-hidden="true"></div>
-  <div class="hero-orb" aria-hidden="true"></div>
-  <div class="wrap hero-foreground">
-    <div class="hero-copy">
-      <h1 class="display" id="hero-title">Every detail,<br><em>handled.</em></h1>
-      <p class="lead">We build and run your website, brand and content, so you can focus on running your business.</p>
+</section>
+<section class="pulse-impact" id="impact" aria-labelledby="h-impact">
+  <div class="wrap">
+    <div class="pulse-sec-head" data-r>
+      <h2 id="h-impact">how we work in principle</h2>
+      <a class="btn" href="about.html">about us</a>
+    </div>
+    <div class="pulse-stats" data-r>
+      <div class="pulse-stat"><strong>clear</strong><span>written pricing first</span></div>
+      <div class="pulse-stat"><strong>direct</strong><span>one person answers</span></div>
+      <div class="pulse-stat"><strong>owned</strong><span>you keep what we build</span></div>
+      <div class="pulse-stat"><strong>12</strong><span>integrated services</span></div>
+    </div>
+  </div>
+</section>
+<section class="pulse-brand-band" aria-labelledby="h-brand-band">
+  <div class="wrap pulse-brand-grid">
+    <div class="pulse-brand-copy" data-r>
+      <p class="label" style="color:var(--mint);margin-bottom:10px">The Detaillz Ecosystem</p>
+      <h2 id="h-brand-band">One connected studio.</h2>
+      <p>Your website, brand, content, automation and AI assistants — designed as one calm system instead of disconnected freelancers and guessing games.</p>
       <div class="btns">
-        <a class="btn lg" href="contact.html">Get a free estimate <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-        <a class="btn second lg" href="studio.html">Explore the tools</a>
+        <a class="btn lg" href="studio.html">Explore the tools <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        <a class="btn second lg" href="build.html">Build your project</a>
+      </div>
+    </div>
+    <div class="dtz-mosaic-wrap" data-r aria-hidden="true">
+      <div class="dtz-mosaic">
+        <div class="dtz-mosaic-cell"><img src="img/services/websites.jpg" alt="" width="400" height="300" loading="lazy"></div>
+        <div class="dtz-mosaic-cell"><img src="img/services/branding.jpg" alt="" width="400" height="300" loading="lazy"></div>
+        <div class="dtz-mosaic-cell"><img src="img/services/ecommerce.jpg" alt="" width="400" height="300" loading="lazy"></div>
+        <div class="dtz-mosaic-cell"><img src="img/services/seo.jpg" alt="" width="400" height="300" loading="lazy"></div>
+        <span class="dtz-mosaic-centre"></span>
       </div>
     </div>
   </div>
@@ -144,7 +172,7 @@
       <div>
         <p class="label">Portfolio projects</p>
         <h2 id="h-pf">Built projects &amp; live demos</h2>
-        <p class="lead">Real web, e-commerce, full-stack and AI studio projects from Rukshana’s portfolio — auto-scrolling smoothly. Hover any card to pause and inspect.</p>
+        <p class="lead">Web, e-commerce, full-stack and AI projects from Rukshana’s portfolio. Hover to pause, then open any of them live.</p>
       </div>
     </div>
   </div>
@@ -395,46 +423,10 @@
     </div>
   </div>
 </section>
-<section class="pulse-impact" aria-labelledby="h-impact">
-  <div class="wrap">
-    <div class="pulse-sec-head" data-r>
-      <h2 id="h-impact">how we work in principle</h2>
-      <a class="btn" href="about.html">about us</a>
-    </div>
-    <div class="pulse-stats" data-r>
-      <div class="pulse-stat"><strong>clear</strong><span>written pricing first</span></div>
-      <div class="pulse-stat"><strong>direct</strong><span>one person answers</span></div>
-      <div class="pulse-stat"><strong>owned</strong><span>you keep what we build</span></div>
-      <div class="pulse-stat"><strong>12</strong><span>integrated services</span></div>
-    </div>
-  </div>
-</section>
-<section class="pulse-brand-band" aria-labelledby="h-brand-band">
-  <div class="wrap pulse-brand-grid">
-    <div class="pulse-brand-copy" data-r>
-      <p class="label" style="color:var(--mint);margin-bottom:10px">The Detaillz Ecosystem</p>
-      <h2 id="h-brand-band">One connected studio.</h2>
-      <p>Your website, brand, content, automation and AI assistants — designed as one calm system instead of disconnected freelancers and guessing games.</p>
-      <div class="btns">
-        <a class="btn lg" href="studio.html">Explore the tools <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-        <a class="btn second lg" href="build.html">Build your project</a>
-      </div>
-    </div>
-    <div class="dtz-mosaic-wrap" data-r aria-hidden="true">
-      <div class="dtz-mosaic">
-        <div class="dtz-mosaic-cell"><img src="img/services/websites.jpg" alt="" width="400" height="300" loading="lazy"></div>
-        <div class="dtz-mosaic-cell"><img src="img/services/branding.jpg" alt="" width="400" height="300" loading="lazy"></div>
-        <div class="dtz-mosaic-cell"><img src="img/services/ecommerce.jpg" alt="" width="400" height="300" loading="lazy"></div>
-        <div class="dtz-mosaic-cell"><img src="img/services/seo.jpg" alt="" width="400" height="300" loading="lazy"></div>
-        <span class="dtz-mosaic-centre"></span>
-      </div>
-    </div>
-  </div>
-</section>
-<section class="sec" id="capabilities" aria-labelledby="h-cap">
-  <div class="wrap">
+<section class="sec tour" id="capabilities" aria-labelledby="h-cap">
+  <div class="wrap tour-stage">
     <div class="head" data-r>
-      <div><p class="label">Core capabilities</p><h2 id="h-cap">Built as one connected system</h2><p class="lead">Select a capability to preview deliverables, starting prices and how it fits into your business.</p></div>
+      <div><p class="label">Core capabilities</p><h2 id="h-cap">Built as one connected system</h2></div>
       <div class="side"><a class="more" href="services.html">Browse all 12 services <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
     </div>
     <div class="cap-spot" id="cap-spotlight" data-r>
@@ -482,7 +474,7 @@
                 <h3>Website design and development</h3>
                 <span class="badge">From $1,500</span>
               </div>
-              <p class="lead" style="font-size:17px">A fast, good-looking website built around one clear next step, with full handover so you can edit it yourself.</p>
+              <p class="lead">A fast, good-looking website built around one clear next step, with full handover so you can edit it yourself.</p>
               <ul class="cap-delivs"><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Custom responsive design, up to 7 pages (Launch website package)</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Contact, enquiry or booking forms connected to your inbox</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Basic technical SEO, metadata and analytics setup</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Handover walkthrough and editing guide</span></li></ul>
               <div class="cap-panel-foot">
                 <a class="more" href="services/websites.html">View full service <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
@@ -499,7 +491,7 @@
                 <h3>E-commerce development</h3>
                 <span class="badge">From $3,500</span>
               </div>
-              <p class="lead" style="font-size:17px">Online stores set up with clean product pages, trusted payment gateways, shipping rules and order notifications.</p>
+              <p class="lead">Online stores set up with clean product pages, trusted payment gateways, shipping rules and order notifications.</p>
               <ul class="cap-delivs"><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Custom store design and responsive setup</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Payment gateway and shipping configuration</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Up to 50 products uploaded and formatted</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Automated order notification emails</span></li></ul>
               <div class="cap-panel-foot">
                 <a class="more" href="services/ecommerce.html">View full service <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
@@ -516,7 +508,7 @@
                 <h3>Graphic design and branding</h3>
                 <span class="badge">From $900</span>
               </div>
-              <p class="lead" style="font-size:17px">A clear visual identity—logo, colour palette, typography, social graphics and stationery—packaged so your team uses it effortlessly.</p>
+              <p class="lead">A clear visual identity—logo, colour palette, typography, social graphics and stationery—packaged so your team uses it effortlessly.</p>
               <ul class="cap-delivs"><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Logo design with light, dark and single-colour variants</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Colour palette and typography guide</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Social media profile graphics</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Business card design</span></li></ul>
               <div class="cap-panel-foot">
                 <a class="more" href="services/branding.html">View full service <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
@@ -533,7 +525,7 @@
                 <h3>Search engine optimisation (SEO)</h3>
                 <span class="badge">From $800</span>
               </div>
-              <p class="lead" style="font-size:17px">Practical local and on-page SEO focused on clear pages, Google Business Profile and honest monthly tracking.</p>
+              <p class="lead">Practical local and on-page SEO focused on clear pages, Google Business Profile and honest monthly tracking.</p>
               <ul class="cap-delivs"><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Full SEO audit and prioritised action plan</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Google Business Profile setup and optimisation</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Local directory listing review and alignment</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>On-page metadata and heading fixes for key pages</span></li></ul>
               <div class="cap-panel-foot">
                 <a class="more" href="services/seo.html">View full service <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
@@ -550,7 +542,7 @@
                 <h3>Business automation</h3>
                 <span class="badge">From $1,200</span>
               </div>
-              <p class="lead" style="font-size:17px">Connect your website forms, CRM, email and notifications so enquiries are filed, answered and followed up automatically.</p>
+              <p class="lead">Connect your website forms, CRM, email and notifications so enquiries are filed, answered and followed up automatically.</p>
               <ul class="cap-delivs"><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Process review identifying highest-impact tasks</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Up to 3 automated workflows built and tested</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Integration between your existing tools</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Workflow documentation and team training</span></li></ul>
               <div class="cap-panel-foot">
                 <a class="more" href="services/automation.html">View full service <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
@@ -567,7 +559,7 @@
                 <h3>Artificial intelligence</h3>
                 <span class="badge">From $1,800</span>
               </div>
-              <p class="lead" style="font-size:17px">Practical AI chat assistants trained strictly on your business information to handle common queries and pass leads to your team.</p>
+              <p class="lead">Practical AI chat assistants trained strictly on your business information to handle common queries and pass leads to your team.</p>
               <ul class="cap-delivs"><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Structured knowledge base built from your content</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Embedded website chat widget</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Lead capture routing to email or CRM</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Testing, tuning and 30 days of post-launch support</span></li></ul>
               <div class="cap-panel-foot">
                 <a class="more" href="services/artificial-intelligence.html">View full service <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
@@ -577,6 +569,30 @@
           </div>
       </div>
     </div>
+  </div>
+</section>
+<section class="sec paper" id="services-overview" aria-labelledby="h-svcs">
+  <div class="wrap">
+    <div class="head" data-r>
+      <div><p class="label">Services</p><h2 id="h-svcs">Twelve services, one calm team</h2><p class="lead">Clear outcomes without technical jargon. Start with one service or combine several inside our project configurator.</p></div>
+      <div class="side"><a class="btn second" href="build.html">Build your project <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
+    </div>
+
+    <div class="dir" data-r>
+      <div class="dir-col">
+        <h3><a href="services.html#build">Build it</a></h3>
+        <p>Your website, online store or app, plus the hosting and domain it runs on.</p>
+        <ul><li><a href="services/websites.html"><span>Websites</span><span class="dir-price">From $1,500</span></a></li><li><a href="services/ecommerce.html"><span>Online stores</span><span class="dir-price">From $3,500</span></a></li><li><a href="services/mobile-apps.html"><span>Mobile apps</span><span class="dir-price">Custom quotation</span></a></li><li><a href="services/web-hosting.html"><span>Web hosting</span><span class="dir-price">In plans or custom</span></a></li><li><a href="services/domains.html"><span>Domains</span><span class="dir-price">Custom quotation</span></a></li></ul>
+      </div><div class="dir-col">
+        <h3><a href="services.html#found">Get found</a></h3>
+        <p>The search, marketing, branding and media work that brings customers to you.</p>
+        <ul><li><a href="services/seo.html"><span>SEO</span><span class="dir-price">From $800</span></a></li><li><a href="services/digital-marketing.html"><span>Digital marketing</span><span class="dir-price">From $1,200/mo plan</span></a></li><li><a href="services/branding.html"><span>Branding</span><span class="dir-price">From $900</span></a></li><li><a href="services/media-production.html"><span>Media production</span><span class="dir-price">Custom quotation</span></a></li></ul>
+      </div><div class="dir-col">
+        <h3><a href="services.html#smooth">Run smoother</a></h3>
+        <p>Automation, practical AI assistants and clear advice on technology choices.</p>
+        <ul><li><a href="services/automation.html"><span>Automation</span><span class="dir-price">From $1,200</span></a></li><li><a href="services/artificial-intelligence.html"><span>AI assistants</span><span class="dir-price">From $1,800</span></a></li><li><a href="services/tech-consulting.html"><span>Tech consulting</span><span class="dir-price">Custom quotation</span></a></li></ul>
+      </div>
+    </div>
 
     <div class="engage-grid" data-r>
       <div class="engage-card">
@@ -584,10 +600,10 @@
         <p>Ideal for a defined launch — a new website, online store, brand kit, local SEO boost, automation setup or AI assistant — quoted in writing before we start.</p>
         <a class="more" href="pricing.html#packages">Compare one-off packages <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
       </div>
-      <div class="engage-card" style="background:var(--ink);border-color:var(--line-dark);color:var(--body-dark)">
-        <div class="e-top"><h3 style="color:#fff">Monthly growth partner</h3><span class="badge amber diamond">From $500/mo</span></div>
+      <div class="engage-card is-dark">
+        <div class="e-top"><h3>Monthly growth partner</h3><span class="badge amber diamond">From $500/mo</span></div>
         <p>One calm team keeping your website, SEO, design, content and workflows moving every month. No contract, no setup fee, and 15% off yearly billing.</p>
-        <a class="more" style="color:var(--mint)" href="pricing.html#plans">Compare monthly plans <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        <a class="more" href="pricing.html#plans">Compare monthly plans <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
       </div>
     </div>
   </div>
@@ -624,220 +640,6 @@
         </div>
       </div>
     </div>
-  </div>
-</section>
-<section class="sec paper" id="services-overview" aria-labelledby="h-svcs">
-  <div class="wrap">
-    <div class="head" data-r>
-      <div><p class="label">Services</p><h2 id="h-svcs">Twelve services, one calm team</h2><p class="lead">Clear outcomes without technical jargon. Start with one service or combine several inside our project configurator.</p></div>
-      <div class="side"><a class="btn second" href="build.html">Build your project <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
-    </div>
-
-    <div class="svc-group-block" data-r>
-        <div class="svc-group-head">
-          <div><h3>Build it</h3><p class="muted small">Your website, online store or app, plus the hosting and domain it runs on.</p></div>
-          <a class="more" href="services.html#build">Explore Build it <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-        </div>
-        <div class="bento-build">
-          
-            <article class="svc-card tilt bento-span-7">
-              <div class="svc-vis"><img src="img/services/websites.jpg" alt="Web designer and client reviewing a responsive website layout together on a desktop monitor and laptop" loading="lazy" width="800" height="600"></div>
-              <div class="svc-body">
-                <div class="svc-top">
-                  <h4>Websites</h4>
-                  <span class="svc-price">From $1,500</span>
-                </div>
-                <p class="svc-benefit">Turn more visitors into real enquiries</p>
-                <p>A fast, good-looking website built around one clear next step, with full handover so you can edit it yourself.</p>
-                <div class="svc-actions">
-                  <a class="more" href="services/websites.html">View service <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-                  <a class="btn sm second" href="build.html?service=websites">Estimate</a>
-                </div>
-              </div>
-            </article>
-            <article class="svc-card tilt bento-span-5">
-              <div class="svc-vis"><img src="img/services/ecommerce.jpg" alt="Boutique store owner packing an online order beside a laptop storefront in natural daylight" loading="lazy" width="800" height="600"></div>
-              <div class="svc-body">
-                <div class="svc-top">
-                  <h4>Online stores</h4>
-                  <span class="svc-price">From $3,500</span>
-                </div>
-                <p class="svc-benefit">Sell smoothly on desktop and phone</p>
-                <p>Online stores set up with clean product pages, trusted payment gateways, shipping rules and order notifications.</p>
-                <div class="svc-actions">
-                  <a class="more" href="services/ecommerce.html">View service <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-                  <a class="btn sm second" href="build.html?service=ecommerce">Estimate</a>
-                </div>
-              </div>
-            </article>
-            <article class="svc-card tilt bento-span-4">
-              <div class="svc-vis"><img src="img/services/mobile-apps.jpg" alt="Hands holding a sleek modern smartphone displaying a clean mobile app interface" loading="lazy" width="800" height="600"></div>
-              <div class="svc-body">
-                <div class="svc-top">
-                  <h4>Mobile apps</h4>
-                  <span class="svc-price">Custom quotation</span>
-                </div>
-                <p class="svc-benefit">Put your service in your customer’s pocket</p>
-                <p>Focused iOS and Android apps designed for customer booking, loyalty, ordering or smoother internal team operations.</p>
-                <div class="svc-actions">
-                  <a class="more" href="services/mobile-apps.html">View service <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-                  <a class="btn sm second" href="build.html?service=mobile-apps">Estimate</a>
-                </div>
-              </div>
-            </article>
-            <article class="svc-card tilt bento-span-4">
-              <div class="svc-vis"><img src="img/services/web-hosting.jpg" alt="Modern symmetrical deep-navy cloud server corridor representing reliable managed hosting" loading="lazy" width="800" height="600"></div>
-              <div class="svc-body">
-                <div class="svc-top">
-                  <h4>Web hosting</h4>
-                  <span class="svc-price">In plans or custom</span>
-                </div>
-                <p class="svc-benefit">Stay online, fast and backed up</p>
-                <p>Reliable, SSL-secured hosting with routine updates and real human support when something needs attention.</p>
-                <div class="svc-actions">
-                  <a class="more" href="services/web-hosting.html">View service <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-                  <a class="btn sm second" href="build.html?service=web-hosting">Estimate</a>
-                </div>
-              </div>
-            </article>
-            <article class="svc-card tilt bento-span-4">
-              <div class="svc-vis"><img src="img/services/domains.jpg" alt="Entrepreneur typing cleanly at a sunlit oak desk to register and manage a brand domain name" loading="lazy" width="800" height="600"></div>
-              <div class="svc-body">
-                <div class="svc-top">
-                  <h4>Domains</h4>
-                  <span class="svc-price">Custom quotation</span>
-                </div>
-                <p class="svc-benefit">Own your name cleanly from day one</p>
-                <p>Help choosing, registering and configuring the right domain name so your website and business email work seamlessly.</p>
-                <div class="svc-actions">
-                  <a class="more" href="services/domains.html">View service <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-                  <a class="btn sm second" href="build.html?service=domains">Estimate</a>
-                </div>
-              </div>
-            </article>
-        </div>
-      </div><div class="svc-group-block" data-r>
-        <div class="svc-group-head">
-          <div><h3>Get found</h3><p class="muted small">The search, marketing, branding and media work that brings customers to you.</p></div>
-          <a class="more" href="services.html#found">Explore Get found <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-        </div>
-        <div class="bento-build">
-          
-            <article class="svc-card tilt bento-span-6">
-              <div class="svc-vis"><img src="img/services/seo.jpg" alt="Neighbourhood bakery owner greeting a customer using a local map pin on a smartphone" loading="lazy" width="800" height="600"></div>
-              <div class="svc-body">
-                <div class="svc-top">
-                  <h4>SEO</h4>
-                  <span class="svc-price">From $800</span>
-                </div>
-                <p class="svc-benefit">Show up for the searches that matter</p>
-                <p>Practical local and on-page SEO focused on clear pages, Google Business Profile and honest monthly tracking.</p>
-                <div class="svc-actions">
-                  <a class="more" href="services/seo.html">View service <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-                  <a class="btn sm second" href="build.html?service=seo">Estimate</a>
-                </div>
-              </div>
-            </article>
-            <article class="svc-card tilt bento-span-6">
-              <div class="svc-vis"><img src="img/hero/hero-strategy.jpg" alt="Two digital marketing strategists planning campaigns and content together on a laptop" loading="lazy" width="800" height="600"></div>
-              <div class="svc-body">
-                <div class="svc-top">
-                  <h4>Digital marketing</h4>
-                  <span class="svc-price">From $1,200/mo plan</span>
-                </div>
-                <p class="svc-benefit">Stay visible where your customers scroll</p>
-                <p>Consistent social media content, email newsletters and targeted campaigns designed to bring steady, qualified enquiries.</p>
-                <div class="svc-actions">
-                  <a class="more" href="services/digital-marketing.html">View service <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-                  <a class="btn sm second" href="build.html?service=digital-marketing">Estimate</a>
-                </div>
-              </div>
-            </article>
-            <article class="svc-card tilt bento-span-7">
-              <div class="svc-vis"><img src="img/services/branding.jpg" alt="Tactile deep-navy, white, lilac and amber brand stationery and colour swatches on stone" loading="lazy" width="800" height="600"></div>
-              <div class="svc-body">
-                <div class="svc-top">
-                  <h4>Branding</h4>
-                  <span class="svc-price">From $900</span>
-                </div>
-                <p class="svc-benefit">Look cohesive everywhere customers meet you</p>
-                <p>A clear visual identity—logo, colour palette, typography, social graphics and stationery—packaged so your team uses it effortlessly.</p>
-                <div class="svc-actions">
-                  <a class="more" href="services/branding.html">View service <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-                  <a class="btn sm second" href="build.html?service=branding">Estimate</a>
-                </div>
-              </div>
-            </article>
-            <article class="svc-card tilt bento-span-5">
-              <div class="svc-vis"><img src="img/hero/hero-branding.jpg" alt="Creative director reviewing visual layouts and media assets in natural studio daylight" loading="lazy" width="800" height="600"></div>
-              <div class="svc-body">
-                <div class="svc-top">
-                  <h4>Media production</h4>
-                  <span class="svc-price">Custom quotation</span>
-                </div>
-                <p class="svc-benefit">Show your work clearly in seconds</p>
-                <p>Clean visual assets, short-form videos, edited clips and audio pieces shaped for your website, social channels and ads.</p>
-                <div class="svc-actions">
-                  <a class="more" href="services/media-production.html">View service <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-                  <a class="btn sm second" href="build.html?service=media-production">Estimate</a>
-                </div>
-              </div>
-            </article>
-        </div>
-      </div><div class="svc-group-block" data-r>
-        <div class="svc-group-head">
-          <div><h3>Run smoother</h3><p class="muted small">Automation, practical AI assistants and clear advice on technology choices.</p></div>
-          <a class="more" href="services.html#smooth">Explore Run smoother <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-        </div>
-        <div class="trio">
-          
-            <article class="svc-card tilt ">
-              <div class="svc-vis is-contain"><img src="img/automation-setup.webp" alt="Laptop showing a connected new enquiry workflow diagram" loading="lazy" width="800" height="600"></div>
-              <div class="svc-body">
-                <div class="svc-top">
-                  <h4>Automation</h4>
-                  <span class="svc-price">From $1,200</span>
-                </div>
-                <p class="svc-benefit">Stop doing the same admin twice</p>
-                <p>Connect your website forms, CRM, email and notifications so enquiries are filed, answered and followed up automatically.</p>
-                <div class="svc-actions">
-                  <a class="more" href="services/automation.html">View service <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-                  <a class="btn sm second" href="build.html?service=automation">Estimate</a>
-                </div>
-              </div>
-            </article>
-            <article class="svc-card tilt ">
-              <div class="svc-vis"><img src="img/services/artificial-intelligence.jpg" alt="Business owner helping a customer beside a clean AI chat assistant tablet displaying muted lilac bubbles" loading="lazy" width="800" height="600"></div>
-              <div class="svc-body">
-                <div class="svc-top">
-                  <h4>AI assistants</h4>
-                  <span class="svc-price">From $1,800</span>
-                </div>
-                <p class="svc-benefit">Answer customer questions day and night</p>
-                <p>Practical AI chat assistants trained strictly on your business information to handle common queries and pass leads to your team.</p>
-                <div class="svc-actions">
-                  <a class="more" href="services/artificial-intelligence.html">View service <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-                  <a class="btn sm second" href="build.html?service=artificial-intelligence">Estimate</a>
-                </div>
-              </div>
-            </article>
-            <article class="svc-card tilt ">
-              <div class="svc-vis"><img src="img/hero/hero-engineering.jpg" alt="Senior technical advisor working calmly in a minimalist navy studio office" loading="lazy" width="800" height="600"></div>
-              <div class="svc-body">
-                <div class="svc-top">
-                  <h4>Tech consulting</h4>
-                  <span class="svc-price">Custom quotation</span>
-                </div>
-                <p class="svc-benefit">Make confident choices before you spend</p>
-                <p>Straightforward technical guidance to help you pick the right software, audit your current stack or plan a safe AI rollout.</p>
-                <div class="svc-actions">
-                  <a class="more" href="services/tech-consulting.html">View service <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-                  <a class="btn sm second" href="build.html?service=tech-consulting">Estimate</a>
-                </div>
-              </div>
-            </article>
-        </div>
-      </div>
   </div>
 </section>
 <section aria-labelledby="h-work" id="pulse-case-switcher">
@@ -942,7 +744,7 @@
     </div>
   </div>
 </section>
-<section class="sec paper" aria-labelledby="h-pricing">
+<section class="sec paper" id="pricing" aria-labelledby="h-pricing">
   <div class="wrap">
     <div class="head" data-r>
       <div><p class="label">Pricing</p><h2 id="h-pricing">Hire the whole team by the month</h2><p class="lead">No contract, no setup fee. All prices in USD. One-off packages start at $800.</p></div>
@@ -1033,7 +835,7 @@
     </div>
   </div>
 </section>
-<section class="sec" aria-labelledby="h-faq">
+<section class="sec" id="faq" aria-labelledby="h-faq">
   <div class="wrap faq">
     <div data-r><p class="label">FAQ</p><h2 id="h-faq">Questions, answered</h2><p>Still unsure? Email <a href="mailto:hello@detaillz.com">hello@detaillz.com</a> or use our <a href="build.html">project configurator</a>.</p></div>
     <div class="qa" data-r><details><summary>How quickly will you reply?</summary><p>Within one business day. A real person reads every estimate request.</p></details><details><summary>What will my project cost?</summary><p>Monthly plans start at $500. One-off packages start at $800. We agree the exact price in writing before work starts.</p></details><details><summary>Do I own the website and files?</summary><p>Yes. Once paid in full, you own the final deliverables. Third-party tools and font licences keep their own terms.</p></details><details><summary>Can I update the website myself?</summary><p>Yes. Every website package includes training and handover so your team can edit content directly.</p></details><details><summary>Can I change or cancel my plan?</summary><p>Yes. Upgrade, downgrade or cancel any time; changes take effect from your next billing period.</p></details><details><summary>Do you guarantee rankings or sales?</summary><p>No one honestly can. Search and marketing depend on many factors outside anyone’s control. We commit to quality execution and honest reporting.</p></details></div>
@@ -1047,6 +849,18 @@
     </div>
   </div>
 </section>
+<details class="jump" id="jump">
+  <summary>Jump to</summary>
+  <nav aria-label="Sections on this page">
+    <a href="#impact">How we work</a>
+    <a href="#portfolio-carousel">Built projects</a>
+    <a href="#capabilities">Core capabilities</a>
+    <a href="#services-overview">All 12 services</a>
+    <a href="#pulse-case-switcher">Concept work</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+</details>
 </main>
 <footer class="ink">
   <div class="wrap foot-top">
@@ -1104,6 +918,6 @@
 <div class="mobile-bar" id="mobile-bar"><a class="btn" href="contact.html">Get a free estimate <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
 <script src="js/site.js" defer></script>
 <script src="js/showcase.js" defer></script>
-<script src="js/hero.js" defer></script>
+<script src="js/home.js" defer></script>
 </body>
 </html>
