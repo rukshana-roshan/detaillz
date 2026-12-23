@@ -13,7 +13,7 @@
   const open = document.querySelector('#open');
   const updates = [];
 
-  // ---- 1. Opening: the full stop grows into the photo ----
+  // ---- 1. Opening: the logo's centre tile grows into the photo ----
   if (open && !calm) {
     const stage = open.querySelector('.open-stage');
     const media = open.querySelector('.open-media');
@@ -45,6 +45,7 @@
       // Early on, slide the photo so a face sits inside the tile, not blank wall
       const fx = (w * 0.64 - cx) * -(1 - drift), fy = (h * 0.42 - cy) * -(1 - drift);
       img.style.transform = `translate(${fx.toFixed(1)}px, ${fy.toFixed(1)}px) scale(${(1.22 - 0.22 * span(p, 0.02, 0.8)).toFixed(4)})`;
+      document.body.classList.toggle('at-logo', p < 0.5);
       hint.style.opacity = (1 - span(p, 0, 0.06)).toFixed(3);
       const c = smooth(span(p, 0.6, 0.76));
       copy.style.opacity = c.toFixed(3);
@@ -67,6 +68,12 @@
       if (!copy.classList.contains('on')) scrollTo({ top: open.offsetTop + (open.offsetHeight - stage.offsetHeight) * 0.85 - navH(), behavior: 'instant' });
     });
     document.fonts?.ready.then(() => wake(true));
+  }
+
+  // Static page: the header logo returns once the large one has scrolled away
+  if (open && calm) {
+    const title = open.querySelector('.open-logo');
+    updates.push(() => { document.body.classList.toggle('at-logo', title.getBoundingClientRect().bottom > navH()); });
   }
 
   // ---- 2. Brand band tiles close up ----
