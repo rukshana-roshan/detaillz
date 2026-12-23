@@ -44,10 +44,10 @@ function serviceVisual(s, base = '') {
 // =========================================================================
 const buildIndex = () => {
   // Decorative service names drifting past the logo. Hidden from screen readers: the real, linked list is further down.
-  // Four copies so the loop has no gap on very wide screens.
-  const driftRow = (list, cls) => {
+  // Two copies, so the loop has no gap.
+  const driftRow = list => {
     const copy = `<span class="drift-set">${list.map(x => `<span>${esc(x.shortName)}</span>`).join('')}</span>`;
-    return `<div class="drift ${cls}" aria-hidden="true"><div class="drift-track">${copy.repeat(4)}</div></div>`;
+    return `<div class="drift" aria-hidden="true"><div class="drift-track">${copy.repeat(2)}</div></div>`;
   };
   // Scroll opening: the logo builds itself around its centre tile, then js/home.js grows that tile into the photo.
   // Letter shapes are traced from the official stacked logo file.
@@ -55,8 +55,7 @@ const buildIndex = () => {
 <section class="open" id="open" aria-labelledby="hero-title">
   <div class="open-stage">
     <div class="open-title">
-      ${driftRow(SERVICES.slice(0, 6), 'drift-top')}
-      ${driftRow(SERVICES.slice(6), 'drift-bottom')}
+      ${driftRow(SERVICES)}
       <h1 id="hero-title"><span class="sr">Detaillz: </span>
         <svg class="open-logo" viewBox="210 100 785 684" aria-hidden="true">
           <defs><clipPath id="word-clip"><rect x="200" y="590" width="800" height="190"/></clipPath></defs>

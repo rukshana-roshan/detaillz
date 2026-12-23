@@ -17,8 +17,7 @@
 }
 .open-title h1 { --logo: min(76vw, 580px, 56svh); margin: 0; line-height: 0; }
 .open-logo { display: block; width: var(--logo); height: auto; overflow: visible; }
-/* Tagline set to the same width as the wordmark above it */
-.open-tag { display: block; margin-top: calc(var(--logo) * 0.07); font-size: calc(var(--logo) / 14.55); line-height: 1.2; white-space: nowrap; color: var(--ink); }
+.open-tag { display: block; margin-top: calc(var(--logo) * 0.07); font-size: max(calc(var(--logo) / 21), 14px); line-height: 1.2; white-space: nowrap; color: var(--ink); }
 .open-tag span { color: var(--indigo); }
 .open-tiles { fill: var(--indigo); }
 .open-dot, .lt { fill: var(--ink); }
@@ -30,16 +29,14 @@ header.top { transition: transform var(--dur-enter) var(--ease), opacity var(--d
 .open-hint { display: none; }
 
 /* Service names drifting past the logo: see-through, not clickable */
-.open-title { position: relative; padding-block: 110px; }
+.open-title { position: relative; padding-block: 32px 110px; }
 .drift {
-  position: absolute; left: 0; right: 0; overflow: hidden; pointer-events: none; user-select: none;
+  position: absolute; left: 0; right: 0; bottom: 24px; overflow: hidden; pointer-events: none; user-select: none;
   color: var(--indigo); opacity: 0.3;
   font-family: var(--font-head); font-size: clamp(1.25rem, min(4.2svh, 6.5vw), 2.9rem); line-height: 1.3; text-transform: uppercase; white-space: nowrap;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
 }
-.drift-top { top: 24px; }
-.drift-bottom { bottom: 24px; }
 .drift-track { display: flex; width: max-content; }
 .drift-set { display: flex; flex: none; }
 .drift-set > span { display: flex; align-items: center; }
@@ -77,13 +74,10 @@ header.top { transition: transform var(--dur-enter) var(--ease), opacity var(--d
   .js .lt-p { --flash: var(--ink); }
   .js .open-tag { animation: tag-in 700ms 2000ms var(--ease) backwards; }
   .js .drift { animation: drift-in 900ms 2300ms ease-out backwards; }
-  /* Uses the space the hidden header leaves above the stage; gone once the header is back */
-  .js .drift-top { top: calc(clamp(20px, 5.5svh, 72px) - var(--nav-h)); }
   .js .drift { transition: opacity 300ms ease, visibility 300ms; }
   .js body:not(.at-logo) .drift { opacity: 0; visibility: hidden; }
-  .js .drift-bottom { bottom: calc(28px + 24px + 2.6svh); }
-  .js .drift-track { animation: drift 52s linear infinite; will-change: transform; }
-  .js .drift-bottom .drift-track { animation-direction: reverse; }
+  .js .drift { bottom: calc(28px + 24px + 2.6svh); }
+  .js .drift-track { animation: drift 80s linear infinite; will-change: transform; }
   .js .open-hint { position: absolute; left: 0; right: 0; bottom: 28px; margin: 0; max-width: none; display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: var(--caption); }
   .js .open-media { position: absolute; inset: 0; visibility: hidden; will-change: clip-path; }
   .js .open-media img { height: 100%; transform-origin: 60% 45%; }
@@ -92,7 +86,7 @@ header.top { transition: transform var(--dur-enter) var(--ease), opacity var(--d
   .js .open-copy.on { pointer-events: auto; }
 }
 @keyframes tile-out { from { transform: translate(calc(var(--tx) * 168px), calc(var(--ty) * 168px)) scale(0.5); opacity: 0; } }
-@keyframes drift { to { transform: translateX(-25%); } }
+@keyframes drift { to { transform: translateX(-50%); } }
 @keyframes drift-in { from { opacity: 0; } }
 @keyframes tag-in { from { opacity: 0; transform: translateY(14px); } }
 @keyframes letter-in { from { transform: translateY(130px); } }
