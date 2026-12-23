@@ -17,9 +17,10 @@
   position: relative;
   isolation: isolate;
   display: grid;
-  grid-template-rows: 1fr auto;
-  min-height: max(680px, min(calc(100svh - var(--nav-h)), 900px));
-  padding-top: clamp(32px, 4.5vw, 64px);
+  grid-template-rows: 1fr;
+  align-items: center;
+  min-height: max(580px, min(calc(100svh - var(--nav-h)), 760px));
+  padding-block: clamp(32px, 4.5vw, 60px);
   background: var(--ink);
   color: var(--body-dark);
   overflow: hidden;
@@ -2433,4 +2434,58 @@ legend {
   .pf-controls { width: 100%; justify-content: flex-start; }
   .pf-card { width: 284px; }
   .pf-viewport { mask-image: none; -webkit-mask-image: none; }
+}
+
+/* Light editorial theme for Portfolio Carousel directly beneath Hero */
+.pf-light {
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+}
+.pf-light .pf-btn {
+  border-color: var(--line);
+  background: var(--paper);
+  color: var(--ink);
+}
+.pf-light .pf-btn:hover {
+  background: var(--lilac-100);
+  border-color: var(--indigo);
+  color: var(--indigo-700);
+}
+.pf-light .pf-card {
+  background: var(--white);
+  border-color: var(--line);
+  box-shadow: var(--lift-1);
+}
+.pf-light .pf-card:hover {
+  border-color: var(--indigo);
+  box-shadow: var(--lift-2);
+}
+.pf-light .pf-media {
+  background: var(--paper);
+  border-bottom-color: var(--line);
+}
+.pf-light .pf-cat {
+  background: var(--lilac-100);
+  color: var(--mint-700);
+  border-color: var(--lilac-200);
+}
+.pf-light .pf-body h3 { color: var(--ink); }
+.pf-light .pf-body p { color: var(--body); }
+.pf-light .pf-tags span {
+  color: var(--caption);
+  border-color: var(--line);
+  background: var(--paper);
+}
+.pf-light .pf-links { border-top-color: var(--line); }
+.pf-light .pf-links .more { color: var(--indigo-700) !important; }
+.pf-light .pf-links .more:hover { color: var(--ink) !important; }
+.pf-light .pf-repo {
+  color: var(--ink) !important;
+  border-color: var(--line);
+  background: var(--white);
+}
+.pf-light .pf-repo:hover {
+  border-color: var(--indigo);
+  color: var(--indigo-700) !important;
+  background: var(--lilac-100);
 }

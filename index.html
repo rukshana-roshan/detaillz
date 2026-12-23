@@ -123,7 +123,6 @@
         <a class="btn lg" href="contact.html">Get a free estimate <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
         <a class="btn second lg" href="studio.html">Explore the tools</a>
       </div>
-      <p class="hero-sublink">Want to combine services first? <a href="build.html">Try the project configurator →</a></p>
     </div>
 
     <div class="eco-wrap">
@@ -171,52 +170,275 @@
           </div>
         </button>
       </div>
-
-      <div class="eco-bar" role="group" aria-label="Highlight an ecosystem layer">
-        <button type="button" class="eco-pill" data-eco-pick="website" aria-pressed="false">Website</button>
-        <button type="button" class="eco-pill" data-eco-pick="mobile" aria-pressed="false">Mobile</button>
-        <button type="button" class="eco-pill" data-eco-pick="social" aria-pressed="false">Social</button>
-        <button type="button" class="eco-pill" data-eco-pick="crm" aria-pressed="false">CRM / Studio</button>
-        <button type="button" class="eco-pill" data-eco-pick="ai" aria-pressed="false">AI Assistant</button>
-      </div>
-      <p class="eco-caption" id="eco-caption" aria-live="polite">Select any part of the ecosystem to see how everything connects.</p>
-    </div>
-  </div>
-
-  <div class="wrap hero-foot">
-    <p><span class="label">Price</span>Clear pricing before work starts</p>
-    <p><span class="label">People</span>One person who answers</p>
-    <p><span class="label">Ownership</span>You own what we build</p>
-    <div class="end">
-      <span>Concept designs · sample data</span>
-      <button class="play" type="button" aria-label="Pause hero motion">
-        <svg class="pa" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z"/></svg>
-        <svg class="pl" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg>
-      </button>
     </div>
   </div>
 </section>
-<div class="ticker-band" id="promise-ticker" aria-label="Detaillz core standards">
-  <div class="wrap ticker-wrap">
-    <div class="ticker-viewport">
-      <div class="ticker-track">
-        <span>Written pricing before work starts</span>
-        <span>One person who answers</span>
-        <span>You own what we build</span>
-        <span>Human approval on AI</span>
-        <span>12 integrated services</span>
-        <span>No hidden setup fees</span>
-        <span>Written pricing before work starts</span>
-        <span>One person who answers</span>
-        <span>You own what we build</span>
-        <span>Human approval on AI</span>
-        <span>12 integrated services</span>
-        <span>No hidden setup fees</span>
+<section class="sec pf-sec pf-light" id="portfolio-carousel" aria-labelledby="h-pf">
+  <div class="wrap">
+    <div class="head" data-r>
+      <div>
+        <p class="label">Portfolio projects</p>
+        <h2 id="h-pf">Built projects &amp; live demos</h2>
+        <p class="lead">Real web, e-commerce, full-stack and AI studio projects from Rukshana’s portfolio — auto-scrolling smoothly. Hover any card or press Pause to inspect.</p>
+      </div>
+      <div class="side pf-controls">
+        <button type="button" class="pf-btn" data-pf-prev aria-label="Previous project">←</button>
+        <button type="button" class="pf-btn pf-play" data-pf-toggle aria-pressed="false" aria-label="Pause automatic carousel">Pause</button>
+        <button type="button" class="pf-btn" data-pf-next aria-label="Next project">→</button>
       </div>
     </div>
-    <button type="button" class="ticker-ctrl" data-ticker-toggle aria-pressed="false" aria-label="Pause banner motion">Pause</button>
   </div>
-</div>
+  <div class="pf-viewport" id="pf-viewport" aria-label="Automatic horizontal project carousel">
+    <div class="pf-track" id="pf-track">
+      
+    <article class="pf-card">
+      <a class="pf-media" href="https://lanka-ease.netlify.app" target="_blank" rel="noopener noreferrer" aria-label="Open LankaEase live demo">
+        <img src="img/portfolio/lanka-ease-platform.jpg" alt="LankaEase Sri Lankan local services platform architecture and workflow" width="640" height="360" loading="eager" decoding="async">
+      </a>
+      <div class="pf-body">
+        <span class="pf-cat">Full-Stack Platform</span>
+        <h3>LankaEase</h3>
+        <p>On-demand local services platform connecting households with verified trades, real-time GPS tracking, 3 languages and QR invoicing.</p>
+        <div class="pf-tags"><span>React</span><span>TypeScript</span><span>Spring Boot</span><span>Supabase</span></div>
+        <div class="pf-links">
+          <a class="more" href="https://lanka-ease.netlify.app" target="_blank" rel="noopener noreferrer">View live ↗</a>
+          
+        </div>
+      </div>
+    </article>
+    <article class="pf-card">
+      <a class="pf-media" href="https://hospital-booking-system-goki.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Open Anaverse Healthcare live demo">
+        <img src="img/portfolio/anaverse-healthcare.jpg" alt="Anaverse Healthcare hospital website and appointment booking interface" width="640" height="360" loading="eager" decoding="async">
+      </a>
+      <div class="pf-body">
+        <span class="pf-cat">Full-Stack &amp; Booking</span>
+        <h3>Anaverse Healthcare</h3>
+        <p>Hospital website and live appointment booking platform with PayHere card payments, role dashboards and double-booking protection.</p>
+        <div class="pf-tags"><span>React</span><span>Spring Boot</span><span>PostgreSQL</span><span>Docker</span></div>
+        <div class="pf-links">
+          <a class="more" href="https://hospital-booking-system-goki.vercel.app" target="_blank" rel="noopener noreferrer">View live ↗</a>
+          <a class="pf-repo" href="https://github.com/rukshana-roshan/hospital-booking-system" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+    </article>
+    <article class="pf-card">
+      <a class="pf-media" href="https://homemartshop.infinityfree.io/" target="_blank" rel="noopener noreferrer" aria-label="Open HomeMart live demo">
+        <img src="img/portfolio/homemart-woocommerce.jpg" alt="HomeMart custom WooCommerce store shown on desktop and mobile" width="640" height="360" loading="eager" decoding="async">
+      </a>
+      <div class="pf-body">
+        <span class="pf-cat">WooCommerce Store</span>
+        <h3>HomeMart</h3>
+        <p>Custom WooCommerce theme and PHP plugin for home &amp; kitchen retail with AJAX slide-out cart, REST live search and 25-district checkout.</p>
+        <div class="pf-tags"><span>WooCommerce</span><span>WordPress</span><span>PHP</span><span>REST API</span></div>
+        <div class="pf-links">
+          <a class="more" href="https://homemartshop.infinityfree.io/" target="_blank" rel="noopener noreferrer">View live ↗</a>
+          <a class="pf-repo" href="https://github.com/rukshana-roshan/homemart-woocommerce" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+    </article>
+    <article class="pf-card">
+      <a class="pf-media" href="https://rukshana-roshan.github.io/Abaya-shop-website/" target="_blank" rel="noopener noreferrer" aria-label="Open Dar Al Haya live demo">
+        <img src="img/portfolio/dar-al-haya-showcase.jpg" alt="Dar Al Haya luxury modest fashion boutique website on laptop and mobile" width="640" height="360" loading="eager" decoding="async">
+      </a>
+      <div class="pf-body">
+        <span class="pf-cat">Luxury Boutique Web</span>
+        <h3>Dar Al Haya</h3>
+        <p>Seven-page luxury abaya boutique website built for an Australian client with AUD pricing, lightbox gallery and WhatsApp enquiries.</p>
+        <div class="pf-tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Responsive</span></div>
+        <div class="pf-links">
+          <a class="more" href="https://rukshana-roshan.github.io/Abaya-shop-website/" target="_blank" rel="noopener noreferrer">View live ↗</a>
+          <a class="pf-repo" href="https://github.com/rukshana-roshan/Abaya-shop-website" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+    </article>
+    <article class="pf-card">
+      <a class="pf-media" href="https://rukshana-roshan.github.io/coffee-shop/" target="_blank" rel="noopener noreferrer" aria-label="Open NOIR &amp; AURA live demo">
+        <img src="img/portfolio/coffee-shop-showcase.jpg" alt="NOIR and AURA specialty coffee atelier website screenshot" width="640" height="360" loading="eager" decoding="async">
+      </a>
+      <div class="pf-body">
+        <span class="pf-cat">Interactive Brand Web</span>
+        <h3>NOIR &amp; AURA</h3>
+        <p>Cinematic specialty-coffee experience featuring a live drink customizer, thermal roast simulator, brew lab and Web Audio soundscape.</p>
+        <div class="pf-tags"><span>HTML5</span><span>CSS3</span><span>Canvas</span><span>Web Audio API</span></div>
+        <div class="pf-links">
+          <a class="more" href="https://rukshana-roshan.github.io/coffee-shop/" target="_blank" rel="noopener noreferrer">View live ↗</a>
+          <a class="pf-repo" href="https://github.com/rukshana-roshan/coffee-shop" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+    </article>
+    <article class="pf-card">
+      <a class="pf-media" href="https://homemart.space/" target="_blank" rel="noopener noreferrer" aria-label="Open Ceylon Brew House live demo">
+        <img src="img/portfolio/ceylon-brew-house-wordpress.jpg" alt="Ceylon Brew House WordPress tea café website home page" width="640" height="360" loading="eager" decoding="async">
+      </a>
+      <div class="pf-body">
+        <span class="pf-cat">WordPress Café Site</span>
+        <h3>Ceylon Brew House</h3>
+        <p>Six-page calm WordPress &amp; Elementor café website showcasing Ceylon tea menus, gift packs, table reservations and WhatsApp chat.</p>
+        <div class="pf-tags"><span>WordPress</span><span>Elementor</span><span>Astra</span><span>Responsive</span></div>
+        <div class="pf-links">
+          <a class="more" href="https://homemart.space/" target="_blank" rel="noopener noreferrer">View live ↗</a>
+          
+        </div>
+      </div>
+    </article>
+    <article class="pf-card">
+      <a class="pf-media" href="https://rukshana-roshan.github.io/nexa-Ai-studio-website/" target="_blank" rel="noopener noreferrer" aria-label="Open Nexa AI Studio live demo">
+        <img src="img/portfolio/nexa-Ai-website.jpg" alt="Nexa AI Studio website screenshot" width="640" height="360" loading="eager" decoding="async">
+      </a>
+      <div class="pf-body">
+        <span class="pf-cat">AI Business Website</span>
+        <h3>Nexa AI Studio</h3>
+        <p>AI-focused digital studio site crafted with engaging animations, structured service highlights and conversion-focused CTAs.</p>
+        <div class="pf-tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Bootstrap</span></div>
+        <div class="pf-links">
+          <a class="more" href="https://rukshana-roshan.github.io/nexa-Ai-studio-website/" target="_blank" rel="noopener noreferrer">View live ↗</a>
+          <a class="pf-repo" href="https://github.com/rukshana-roshan/nexa-Ai-studio-website" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+    </article>
+    <article class="pf-card">
+      <a class="pf-media" href="https://rukshana-roshan.github.io/digital-studio-website/" target="_blank" rel="noopener noreferrer" aria-label="Open Digital Studio live demo">
+        <img src="img/portfolio/digital-studio-website.jpg" alt="Digital Studio agency website screenshot" width="640" height="360" loading="eager" decoding="async">
+      </a>
+      <div class="pf-body">
+        <span class="pf-cat">Agency Website</span>
+        <h3>Digital Studio</h3>
+        <p>Professional agency showcase highlighting digital services, company overview, case studies and creative portfolio structure.</p>
+        <div class="pf-tags"><span>HTML5</span><span>CSS3</span><span>Bootstrap</span><span>Responsive</span></div>
+        <div class="pf-links">
+          <a class="more" href="https://rukshana-roshan.github.io/digital-studio-website/" target="_blank" rel="noopener noreferrer">View live ↗</a>
+          <a class="pf-repo" href="https://github.com/rukshana-roshan/digital-studio-website" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+    </article>
+      
+    <article class="pf-card">
+      <a class="pf-media" href="https://lanka-ease.netlify.app" target="_blank" rel="noopener noreferrer" aria-label="Open LankaEase live demo">
+        <img src="img/portfolio/lanka-ease-platform.jpg" alt="LankaEase Sri Lankan local services platform architecture and workflow" width="640" height="360" loading="eager" decoding="async">
+      </a>
+      <div class="pf-body">
+        <span class="pf-cat">Full-Stack Platform</span>
+        <h3>LankaEase</h3>
+        <p>On-demand local services platform connecting households with verified trades, real-time GPS tracking, 3 languages and QR invoicing.</p>
+        <div class="pf-tags"><span>React</span><span>TypeScript</span><span>Spring Boot</span><span>Supabase</span></div>
+        <div class="pf-links">
+          <a class="more" href="https://lanka-ease.netlify.app" target="_blank" rel="noopener noreferrer">View live ↗</a>
+          
+        </div>
+      </div>
+    </article>
+    <article class="pf-card">
+      <a class="pf-media" href="https://hospital-booking-system-goki.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Open Anaverse Healthcare live demo">
+        <img src="img/portfolio/anaverse-healthcare.jpg" alt="Anaverse Healthcare hospital website and appointment booking interface" width="640" height="360" loading="eager" decoding="async">
+      </a>
+      <div class="pf-body">
+        <span class="pf-cat">Full-Stack &amp; Booking</span>
+        <h3>Anaverse Healthcare</h3>
+        <p>Hospital website and live appointment booking platform with PayHere card payments, role dashboards and double-booking protection.</p>
+        <div class="pf-tags"><span>React</span><span>Spring Boot</span><span>PostgreSQL</span><span>Docker</span></div>
+        <div class="pf-links">
+          <a class="more" href="https://hospital-booking-system-goki.vercel.app" target="_blank" rel="noopener noreferrer">View live ↗</a>
+          <a class="pf-repo" href="https://github.com/rukshana-roshan/hospital-booking-system" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+    </article>
+    <article class="pf-card">
+      <a class="pf-media" href="https://homemartshop.infinityfree.io/" target="_blank" rel="noopener noreferrer" aria-label="Open HomeMart live demo">
+        <img src="img/portfolio/homemart-woocommerce.jpg" alt="HomeMart custom WooCommerce store shown on desktop and mobile" width="640" height="360" loading="eager" decoding="async">
+      </a>
+      <div class="pf-body">
+        <span class="pf-cat">WooCommerce Store</span>
+        <h3>HomeMart</h3>
+        <p>Custom WooCommerce theme and PHP plugin for home &amp; kitchen retail with AJAX slide-out cart, REST live search and 25-district checkout.</p>
+        <div class="pf-tags"><span>WooCommerce</span><span>WordPress</span><span>PHP</span><span>REST API</span></div>
+        <div class="pf-links">
+          <a class="more" href="https://homemartshop.infinityfree.io/" target="_blank" rel="noopener noreferrer">View live ↗</a>
+          <a class="pf-repo" href="https://github.com/rukshana-roshan/homemart-woocommerce" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+    </article>
+    <article class="pf-card">
+      <a class="pf-media" href="https://rukshana-roshan.github.io/Abaya-shop-website/" target="_blank" rel="noopener noreferrer" aria-label="Open Dar Al Haya live demo">
+        <img src="img/portfolio/dar-al-haya-showcase.jpg" alt="Dar Al Haya luxury modest fashion boutique website on laptop and mobile" width="640" height="360" loading="eager" decoding="async">
+      </a>
+      <div class="pf-body">
+        <span class="pf-cat">Luxury Boutique Web</span>
+        <h3>Dar Al Haya</h3>
+        <p>Seven-page luxury abaya boutique website built for an Australian client with AUD pricing, lightbox gallery and WhatsApp enquiries.</p>
+        <div class="pf-tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Responsive</span></div>
+        <div class="pf-links">
+          <a class="more" href="https://rukshana-roshan.github.io/Abaya-shop-website/" target="_blank" rel="noopener noreferrer">View live ↗</a>
+          <a class="pf-repo" href="https://github.com/rukshana-roshan/Abaya-shop-website" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+    </article>
+    <article class="pf-card">
+      <a class="pf-media" href="https://rukshana-roshan.github.io/coffee-shop/" target="_blank" rel="noopener noreferrer" aria-label="Open NOIR &amp; AURA live demo">
+        <img src="img/portfolio/coffee-shop-showcase.jpg" alt="NOIR and AURA specialty coffee atelier website screenshot" width="640" height="360" loading="eager" decoding="async">
+      </a>
+      <div class="pf-body">
+        <span class="pf-cat">Interactive Brand Web</span>
+        <h3>NOIR &amp; AURA</h3>
+        <p>Cinematic specialty-coffee experience featuring a live drink customizer, thermal roast simulator, brew lab and Web Audio soundscape.</p>
+        <div class="pf-tags"><span>HTML5</span><span>CSS3</span><span>Canvas</span><span>Web Audio API</span></div>
+        <div class="pf-links">
+          <a class="more" href="https://rukshana-roshan.github.io/coffee-shop/" target="_blank" rel="noopener noreferrer">View live ↗</a>
+          <a class="pf-repo" href="https://github.com/rukshana-roshan/coffee-shop" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+    </article>
+    <article class="pf-card">
+      <a class="pf-media" href="https://homemart.space/" target="_blank" rel="noopener noreferrer" aria-label="Open Ceylon Brew House live demo">
+        <img src="img/portfolio/ceylon-brew-house-wordpress.jpg" alt="Ceylon Brew House WordPress tea café website home page" width="640" height="360" loading="eager" decoding="async">
+      </a>
+      <div class="pf-body">
+        <span class="pf-cat">WordPress Café Site</span>
+        <h3>Ceylon Brew House</h3>
+        <p>Six-page calm WordPress &amp; Elementor café website showcasing Ceylon tea menus, gift packs, table reservations and WhatsApp chat.</p>
+        <div class="pf-tags"><span>WordPress</span><span>Elementor</span><span>Astra</span><span>Responsive</span></div>
+        <div class="pf-links">
+          <a class="more" href="https://homemart.space/" target="_blank" rel="noopener noreferrer">View live ↗</a>
+          
+        </div>
+      </div>
+    </article>
+    <article class="pf-card">
+      <a class="pf-media" href="https://rukshana-roshan.github.io/nexa-Ai-studio-website/" target="_blank" rel="noopener noreferrer" aria-label="Open Nexa AI Studio live demo">
+        <img src="img/portfolio/nexa-Ai-website.jpg" alt="Nexa AI Studio website screenshot" width="640" height="360" loading="eager" decoding="async">
+      </a>
+      <div class="pf-body">
+        <span class="pf-cat">AI Business Website</span>
+        <h3>Nexa AI Studio</h3>
+        <p>AI-focused digital studio site crafted with engaging animations, structured service highlights and conversion-focused CTAs.</p>
+        <div class="pf-tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Bootstrap</span></div>
+        <div class="pf-links">
+          <a class="more" href="https://rukshana-roshan.github.io/nexa-Ai-studio-website/" target="_blank" rel="noopener noreferrer">View live ↗</a>
+          <a class="pf-repo" href="https://github.com/rukshana-roshan/nexa-Ai-studio-website" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+    </article>
+    <article class="pf-card">
+      <a class="pf-media" href="https://rukshana-roshan.github.io/digital-studio-website/" target="_blank" rel="noopener noreferrer" aria-label="Open Digital Studio live demo">
+        <img src="img/portfolio/digital-studio-website.jpg" alt="Digital Studio agency website screenshot" width="640" height="360" loading="eager" decoding="async">
+      </a>
+      <div class="pf-body">
+        <span class="pf-cat">Agency Website</span>
+        <h3>Digital Studio</h3>
+        <p>Professional agency showcase highlighting digital services, company overview, case studies and creative portfolio structure.</p>
+        <div class="pf-tags"><span>HTML5</span><span>CSS3</span><span>Bootstrap</span><span>Responsive</span></div>
+        <div class="pf-links">
+          <a class="more" href="https://rukshana-roshan.github.io/digital-studio-website/" target="_blank" rel="noopener noreferrer">View live ↗</a>
+          <a class="pf-repo" href="https://github.com/rukshana-roshan/digital-studio-website" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+    </article>
+    </div>
+  </div>
+  <div class="wrap pf-foot">
+    <p class="small muted">Showing 8 web, e-commerce, full-stack &amp; AI projects. Interactive demos and sample builds are clearly linked.</p>
+    <a class="more" href="https://rukshana-roshan.github.io/portfolio-rukshana/" target="_blank" rel="noopener noreferrer">Open full portfolio <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+  </div>
+</section>
 <section class="sec paper" aria-labelledby="h-paths">
   <div class="wrap">
     <div class="head" data-r>
@@ -680,272 +902,6 @@
             </article>
         </div>
       </div>
-  </div>
-</section>
-<section class="sec ink arch-grid pf-sec" id="portfolio-carousel" aria-labelledby="h-pf">
-  <div class="wrap">
-    <div class="head" data-r>
-      <div>
-        <p class="label">Portfolio projects</p>
-        <h2 id="h-pf">Built projects &amp; live demos</h2>
-        <p class="lead">Real web, e-commerce, full-stack and AI studio projects from Rukshana’s portfolio — auto-scrolling smoothly. Hover any card or press Pause to inspect.</p>
-      </div>
-      <div class="side pf-controls">
-        <button type="button" class="pf-btn" data-pf-prev aria-label="Previous project">←</button>
-        <button type="button" class="pf-btn pf-play" data-pf-toggle aria-pressed="false" aria-label="Pause automatic carousel">Pause</button>
-        <button type="button" class="pf-btn" data-pf-next aria-label="Next project">→</button>
-      </div>
-    </div>
-  </div>
-  <div class="pf-viewport" id="pf-viewport" aria-label="Automatic horizontal project carousel">
-    <div class="pf-track" id="pf-track">
-      
-    <article class="pf-card">
-      <a class="pf-media" href="https://lanka-ease.netlify.app" target="_blank" rel="noopener noreferrer" aria-label="Open LankaEase live demo">
-        <img src="img/portfolio/lanka-ease-platform.jpg" alt="LankaEase Sri Lankan local services platform architecture and workflow" width="640" height="360" loading="eager" decoding="async">
-      </a>
-      <div class="pf-body">
-        <span class="pf-cat">Full-Stack Platform</span>
-        <h3>LankaEase</h3>
-        <p>On-demand local services platform connecting households with verified trades, real-time GPS tracking, 3 languages and QR invoicing.</p>
-        <div class="pf-tags"><span>React</span><span>TypeScript</span><span>Spring Boot</span><span>Supabase</span></div>
-        <div class="pf-links">
-          <a class="more" href="https://lanka-ease.netlify.app" target="_blank" rel="noopener noreferrer">View live ↗</a>
-          
-        </div>
-      </div>
-    </article>
-    <article class="pf-card">
-      <a class="pf-media" href="https://hospital-booking-system-goki.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Open Anaverse Healthcare live demo">
-        <img src="img/portfolio/anaverse-healthcare.jpg" alt="Anaverse Healthcare hospital website and appointment booking interface" width="640" height="360" loading="eager" decoding="async">
-      </a>
-      <div class="pf-body">
-        <span class="pf-cat">Full-Stack &amp; Booking</span>
-        <h3>Anaverse Healthcare</h3>
-        <p>Hospital website and live appointment booking platform with PayHere card payments, role dashboards and double-booking protection.</p>
-        <div class="pf-tags"><span>React</span><span>Spring Boot</span><span>PostgreSQL</span><span>Docker</span></div>
-        <div class="pf-links">
-          <a class="more" href="https://hospital-booking-system-goki.vercel.app" target="_blank" rel="noopener noreferrer">View live ↗</a>
-          <a class="pf-repo" href="https://github.com/rukshana-roshan/hospital-booking-system" target="_blank" rel="noopener noreferrer">GitHub</a>
-        </div>
-      </div>
-    </article>
-    <article class="pf-card">
-      <a class="pf-media" href="https://homemartshop.infinityfree.io/" target="_blank" rel="noopener noreferrer" aria-label="Open HomeMart live demo">
-        <img src="img/portfolio/homemart-woocommerce.jpg" alt="HomeMart custom WooCommerce store shown on desktop and mobile" width="640" height="360" loading="eager" decoding="async">
-      </a>
-      <div class="pf-body">
-        <span class="pf-cat">WooCommerce Store</span>
-        <h3>HomeMart</h3>
-        <p>Custom WooCommerce theme and PHP plugin for home &amp; kitchen retail with AJAX slide-out cart, REST live search and 25-district checkout.</p>
-        <div class="pf-tags"><span>WooCommerce</span><span>WordPress</span><span>PHP</span><span>REST API</span></div>
-        <div class="pf-links">
-          <a class="more" href="https://homemartshop.infinityfree.io/" target="_blank" rel="noopener noreferrer">View live ↗</a>
-          <a class="pf-repo" href="https://github.com/rukshana-roshan/homemart-woocommerce" target="_blank" rel="noopener noreferrer">GitHub</a>
-        </div>
-      </div>
-    </article>
-    <article class="pf-card">
-      <a class="pf-media" href="https://rukshana-roshan.github.io/Abaya-shop-website/" target="_blank" rel="noopener noreferrer" aria-label="Open Dar Al Haya live demo">
-        <img src="img/portfolio/dar-al-haya-showcase.jpg" alt="Dar Al Haya luxury modest fashion boutique website on laptop and mobile" width="640" height="360" loading="eager" decoding="async">
-      </a>
-      <div class="pf-body">
-        <span class="pf-cat">Luxury Boutique Web</span>
-        <h3>Dar Al Haya</h3>
-        <p>Seven-page luxury abaya boutique website built for an Australian client with AUD pricing, lightbox gallery and WhatsApp enquiries.</p>
-        <div class="pf-tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Responsive</span></div>
-        <div class="pf-links">
-          <a class="more" href="https://rukshana-roshan.github.io/Abaya-shop-website/" target="_blank" rel="noopener noreferrer">View live ↗</a>
-          <a class="pf-repo" href="https://github.com/rukshana-roshan/Abaya-shop-website" target="_blank" rel="noopener noreferrer">GitHub</a>
-        </div>
-      </div>
-    </article>
-    <article class="pf-card">
-      <a class="pf-media" href="https://rukshana-roshan.github.io/coffee-shop/" target="_blank" rel="noopener noreferrer" aria-label="Open NOIR &amp; AURA live demo">
-        <img src="img/portfolio/coffee-shop-showcase.jpg" alt="NOIR and AURA specialty coffee atelier website screenshot" width="640" height="360" loading="eager" decoding="async">
-      </a>
-      <div class="pf-body">
-        <span class="pf-cat">Interactive Brand Web</span>
-        <h3>NOIR &amp; AURA</h3>
-        <p>Cinematic specialty-coffee experience featuring a live drink customizer, thermal roast simulator, brew lab and Web Audio soundscape.</p>
-        <div class="pf-tags"><span>HTML5</span><span>CSS3</span><span>Canvas</span><span>Web Audio API</span></div>
-        <div class="pf-links">
-          <a class="more" href="https://rukshana-roshan.github.io/coffee-shop/" target="_blank" rel="noopener noreferrer">View live ↗</a>
-          <a class="pf-repo" href="https://github.com/rukshana-roshan/coffee-shop" target="_blank" rel="noopener noreferrer">GitHub</a>
-        </div>
-      </div>
-    </article>
-    <article class="pf-card">
-      <a class="pf-media" href="https://homemart.space/" target="_blank" rel="noopener noreferrer" aria-label="Open Ceylon Brew House live demo">
-        <img src="img/portfolio/ceylon-brew-house-wordpress.jpg" alt="Ceylon Brew House WordPress tea café website home page" width="640" height="360" loading="eager" decoding="async">
-      </a>
-      <div class="pf-body">
-        <span class="pf-cat">WordPress Café Site</span>
-        <h3>Ceylon Brew House</h3>
-        <p>Six-page calm WordPress &amp; Elementor café website showcasing Ceylon tea menus, gift packs, table reservations and WhatsApp chat.</p>
-        <div class="pf-tags"><span>WordPress</span><span>Elementor</span><span>Astra</span><span>Responsive</span></div>
-        <div class="pf-links">
-          <a class="more" href="https://homemart.space/" target="_blank" rel="noopener noreferrer">View live ↗</a>
-          
-        </div>
-      </div>
-    </article>
-    <article class="pf-card">
-      <a class="pf-media" href="https://rukshana-roshan.github.io/nexa-Ai-studio-website/" target="_blank" rel="noopener noreferrer" aria-label="Open Nexa AI Studio live demo">
-        <img src="img/portfolio/nexa-Ai-website.jpg" alt="Nexa AI Studio website screenshot" width="640" height="360" loading="eager" decoding="async">
-      </a>
-      <div class="pf-body">
-        <span class="pf-cat">AI Business Website</span>
-        <h3>Nexa AI Studio</h3>
-        <p>AI-focused digital studio site crafted with engaging animations, structured service highlights and conversion-focused CTAs.</p>
-        <div class="pf-tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Bootstrap</span></div>
-        <div class="pf-links">
-          <a class="more" href="https://rukshana-roshan.github.io/nexa-Ai-studio-website/" target="_blank" rel="noopener noreferrer">View live ↗</a>
-          <a class="pf-repo" href="https://github.com/rukshana-roshan/nexa-Ai-studio-website" target="_blank" rel="noopener noreferrer">GitHub</a>
-        </div>
-      </div>
-    </article>
-    <article class="pf-card">
-      <a class="pf-media" href="https://rukshana-roshan.github.io/digital-studio-website/" target="_blank" rel="noopener noreferrer" aria-label="Open Digital Studio live demo">
-        <img src="img/portfolio/digital-studio-website.jpg" alt="Digital Studio agency website screenshot" width="640" height="360" loading="eager" decoding="async">
-      </a>
-      <div class="pf-body">
-        <span class="pf-cat">Agency Website</span>
-        <h3>Digital Studio</h3>
-        <p>Professional agency showcase highlighting digital services, company overview, case studies and creative portfolio structure.</p>
-        <div class="pf-tags"><span>HTML5</span><span>CSS3</span><span>Bootstrap</span><span>Responsive</span></div>
-        <div class="pf-links">
-          <a class="more" href="https://rukshana-roshan.github.io/digital-studio-website/" target="_blank" rel="noopener noreferrer">View live ↗</a>
-          <a class="pf-repo" href="https://github.com/rukshana-roshan/digital-studio-website" target="_blank" rel="noopener noreferrer">GitHub</a>
-        </div>
-      </div>
-    </article>
-      
-    <article class="pf-card">
-      <a class="pf-media" href="https://lanka-ease.netlify.app" target="_blank" rel="noopener noreferrer" aria-label="Open LankaEase live demo">
-        <img src="img/portfolio/lanka-ease-platform.jpg" alt="LankaEase Sri Lankan local services platform architecture and workflow" width="640" height="360" loading="eager" decoding="async">
-      </a>
-      <div class="pf-body">
-        <span class="pf-cat">Full-Stack Platform</span>
-        <h3>LankaEase</h3>
-        <p>On-demand local services platform connecting households with verified trades, real-time GPS tracking, 3 languages and QR invoicing.</p>
-        <div class="pf-tags"><span>React</span><span>TypeScript</span><span>Spring Boot</span><span>Supabase</span></div>
-        <div class="pf-links">
-          <a class="more" href="https://lanka-ease.netlify.app" target="_blank" rel="noopener noreferrer">View live ↗</a>
-          
-        </div>
-      </div>
-    </article>
-    <article class="pf-card">
-      <a class="pf-media" href="https://hospital-booking-system-goki.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Open Anaverse Healthcare live demo">
-        <img src="img/portfolio/anaverse-healthcare.jpg" alt="Anaverse Healthcare hospital website and appointment booking interface" width="640" height="360" loading="eager" decoding="async">
-      </a>
-      <div class="pf-body">
-        <span class="pf-cat">Full-Stack &amp; Booking</span>
-        <h3>Anaverse Healthcare</h3>
-        <p>Hospital website and live appointment booking platform with PayHere card payments, role dashboards and double-booking protection.</p>
-        <div class="pf-tags"><span>React</span><span>Spring Boot</span><span>PostgreSQL</span><span>Docker</span></div>
-        <div class="pf-links">
-          <a class="more" href="https://hospital-booking-system-goki.vercel.app" target="_blank" rel="noopener noreferrer">View live ↗</a>
-          <a class="pf-repo" href="https://github.com/rukshana-roshan/hospital-booking-system" target="_blank" rel="noopener noreferrer">GitHub</a>
-        </div>
-      </div>
-    </article>
-    <article class="pf-card">
-      <a class="pf-media" href="https://homemartshop.infinityfree.io/" target="_blank" rel="noopener noreferrer" aria-label="Open HomeMart live demo">
-        <img src="img/portfolio/homemart-woocommerce.jpg" alt="HomeMart custom WooCommerce store shown on desktop and mobile" width="640" height="360" loading="eager" decoding="async">
-      </a>
-      <div class="pf-body">
-        <span class="pf-cat">WooCommerce Store</span>
-        <h3>HomeMart</h3>
-        <p>Custom WooCommerce theme and PHP plugin for home &amp; kitchen retail with AJAX slide-out cart, REST live search and 25-district checkout.</p>
-        <div class="pf-tags"><span>WooCommerce</span><span>WordPress</span><span>PHP</span><span>REST API</span></div>
-        <div class="pf-links">
-          <a class="more" href="https://homemartshop.infinityfree.io/" target="_blank" rel="noopener noreferrer">View live ↗</a>
-          <a class="pf-repo" href="https://github.com/rukshana-roshan/homemart-woocommerce" target="_blank" rel="noopener noreferrer">GitHub</a>
-        </div>
-      </div>
-    </article>
-    <article class="pf-card">
-      <a class="pf-media" href="https://rukshana-roshan.github.io/Abaya-shop-website/" target="_blank" rel="noopener noreferrer" aria-label="Open Dar Al Haya live demo">
-        <img src="img/portfolio/dar-al-haya-showcase.jpg" alt="Dar Al Haya luxury modest fashion boutique website on laptop and mobile" width="640" height="360" loading="eager" decoding="async">
-      </a>
-      <div class="pf-body">
-        <span class="pf-cat">Luxury Boutique Web</span>
-        <h3>Dar Al Haya</h3>
-        <p>Seven-page luxury abaya boutique website built for an Australian client with AUD pricing, lightbox gallery and WhatsApp enquiries.</p>
-        <div class="pf-tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Responsive</span></div>
-        <div class="pf-links">
-          <a class="more" href="https://rukshana-roshan.github.io/Abaya-shop-website/" target="_blank" rel="noopener noreferrer">View live ↗</a>
-          <a class="pf-repo" href="https://github.com/rukshana-roshan/Abaya-shop-website" target="_blank" rel="noopener noreferrer">GitHub</a>
-        </div>
-      </div>
-    </article>
-    <article class="pf-card">
-      <a class="pf-media" href="https://rukshana-roshan.github.io/coffee-shop/" target="_blank" rel="noopener noreferrer" aria-label="Open NOIR &amp; AURA live demo">
-        <img src="img/portfolio/coffee-shop-showcase.jpg" alt="NOIR and AURA specialty coffee atelier website screenshot" width="640" height="360" loading="eager" decoding="async">
-      </a>
-      <div class="pf-body">
-        <span class="pf-cat">Interactive Brand Web</span>
-        <h3>NOIR &amp; AURA</h3>
-        <p>Cinematic specialty-coffee experience featuring a live drink customizer, thermal roast simulator, brew lab and Web Audio soundscape.</p>
-        <div class="pf-tags"><span>HTML5</span><span>CSS3</span><span>Canvas</span><span>Web Audio API</span></div>
-        <div class="pf-links">
-          <a class="more" href="https://rukshana-roshan.github.io/coffee-shop/" target="_blank" rel="noopener noreferrer">View live ↗</a>
-          <a class="pf-repo" href="https://github.com/rukshana-roshan/coffee-shop" target="_blank" rel="noopener noreferrer">GitHub</a>
-        </div>
-      </div>
-    </article>
-    <article class="pf-card">
-      <a class="pf-media" href="https://homemart.space/" target="_blank" rel="noopener noreferrer" aria-label="Open Ceylon Brew House live demo">
-        <img src="img/portfolio/ceylon-brew-house-wordpress.jpg" alt="Ceylon Brew House WordPress tea café website home page" width="640" height="360" loading="eager" decoding="async">
-      </a>
-      <div class="pf-body">
-        <span class="pf-cat">WordPress Café Site</span>
-        <h3>Ceylon Brew House</h3>
-        <p>Six-page calm WordPress &amp; Elementor café website showcasing Ceylon tea menus, gift packs, table reservations and WhatsApp chat.</p>
-        <div class="pf-tags"><span>WordPress</span><span>Elementor</span><span>Astra</span><span>Responsive</span></div>
-        <div class="pf-links">
-          <a class="more" href="https://homemart.space/" target="_blank" rel="noopener noreferrer">View live ↗</a>
-          
-        </div>
-      </div>
-    </article>
-    <article class="pf-card">
-      <a class="pf-media" href="https://rukshana-roshan.github.io/nexa-Ai-studio-website/" target="_blank" rel="noopener noreferrer" aria-label="Open Nexa AI Studio live demo">
-        <img src="img/portfolio/nexa-Ai-website.jpg" alt="Nexa AI Studio website screenshot" width="640" height="360" loading="eager" decoding="async">
-      </a>
-      <div class="pf-body">
-        <span class="pf-cat">AI Business Website</span>
-        <h3>Nexa AI Studio</h3>
-        <p>AI-focused digital studio site crafted with engaging animations, structured service highlights and conversion-focused CTAs.</p>
-        <div class="pf-tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Bootstrap</span></div>
-        <div class="pf-links">
-          <a class="more" href="https://rukshana-roshan.github.io/nexa-Ai-studio-website/" target="_blank" rel="noopener noreferrer">View live ↗</a>
-          <a class="pf-repo" href="https://github.com/rukshana-roshan/nexa-Ai-studio-website" target="_blank" rel="noopener noreferrer">GitHub</a>
-        </div>
-      </div>
-    </article>
-    <article class="pf-card">
-      <a class="pf-media" href="https://rukshana-roshan.github.io/digital-studio-website/" target="_blank" rel="noopener noreferrer" aria-label="Open Digital Studio live demo">
-        <img src="img/portfolio/digital-studio-website.jpg" alt="Digital Studio agency website screenshot" width="640" height="360" loading="eager" decoding="async">
-      </a>
-      <div class="pf-body">
-        <span class="pf-cat">Agency Website</span>
-        <h3>Digital Studio</h3>
-        <p>Professional agency showcase highlighting digital services, company overview, case studies and creative portfolio structure.</p>
-        <div class="pf-tags"><span>HTML5</span><span>CSS3</span><span>Bootstrap</span><span>Responsive</span></div>
-        <div class="pf-links">
-          <a class="more" href="https://rukshana-roshan.github.io/digital-studio-website/" target="_blank" rel="noopener noreferrer">View live ↗</a>
-          <a class="pf-repo" href="https://github.com/rukshana-roshan/digital-studio-website" target="_blank" rel="noopener noreferrer">GitHub</a>
-        </div>
-      </div>
-    </article>
-    </div>
-  </div>
-  <div class="wrap pf-foot">
-    <p class="small muted">Showing 8 web, e-commerce, full-stack &amp; AI projects. Interactive demos and sample builds are clearly linked.</p>
-    <a class="more" style="color:var(--mint)" href="https://rukshana-roshan.github.io/portfolio-rukshana/" target="_blank" rel="noopener noreferrer">Open full portfolio <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
   </div>
 </section>
 <section class="sec" aria-labelledby="h-work">

@@ -98,7 +98,6 @@ const buildIndex = () => {
         <a class="btn lg" href="contact.html">Get a free estimate ${ICONS.arrow}</a>
         <a class="btn second lg" href="studio.html">Explore the tools</a>
       </div>
-      <p class="hero-sublink">Want to combine services first? <a href="build.html">Try the project configurator →</a></p>
     </div>
 
     <div class="eco-wrap">
@@ -146,28 +145,6 @@ const buildIndex = () => {
           </div>
         </button>
       </div>
-
-      <div class="eco-bar" role="group" aria-label="Highlight an ecosystem layer">
-        <button type="button" class="eco-pill" data-eco-pick="website" aria-pressed="false">Website</button>
-        <button type="button" class="eco-pill" data-eco-pick="mobile" aria-pressed="false">Mobile</button>
-        <button type="button" class="eco-pill" data-eco-pick="social" aria-pressed="false">Social</button>
-        <button type="button" class="eco-pill" data-eco-pick="crm" aria-pressed="false">CRM / Studio</button>
-        <button type="button" class="eco-pill" data-eco-pick="ai" aria-pressed="false">AI Assistant</button>
-      </div>
-      <p class="eco-caption" id="eco-caption" aria-live="polite">Select any part of the ecosystem to see how everything connects.</p>
-    </div>
-  </div>
-
-  <div class="wrap hero-foot">
-    <p><span class="label">Price</span>Clear pricing before work starts</p>
-    <p><span class="label">People</span>One person who answers</p>
-    <p><span class="label">Ownership</span>You own what we build</p>
-    <div class="end">
-      <span>Concept designs · sample data</span>
-      <button class="play" type="button" aria-label="Pause hero motion">
-        <svg class="pa" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z"/></svg>
-        <svg class="pl" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg>
-      </button>
     </div>
   </div>
 </section>`;
@@ -384,7 +361,7 @@ const buildIndex = () => {
     </article>`;
 
   const portfolioCarousel = `
-<section class="sec ink arch-grid pf-sec" id="portfolio-carousel" aria-labelledby="h-pf">
+<section class="sec pf-sec pf-light" id="portfolio-carousel" aria-labelledby="h-pf">
   <div class="wrap">
     <div class="head" data-r>
       <div>
@@ -407,7 +384,7 @@ const buildIndex = () => {
   </div>
   <div class="wrap pf-foot">
     <p class="small muted">Showing 8 web, e-commerce, full-stack &amp; AI projects. Interactive demos and sample builds are clearly linked.</p>
-    <a class="more" style="color:var(--mint)" href="https://rukshana-roshan.github.io/portfolio-rukshana/" target="_blank" rel="noopener noreferrer">Open full portfolio ${ICONS.arrow}</a>
+    <a class="more" href="https://rukshana-roshan.github.io/portfolio-rukshana/" target="_blank" rel="noopener noreferrer">Open full portfolio ${ICONS.arrow}</a>
   </div>
 </section>`;
 
@@ -557,7 +534,7 @@ const buildIndex = () => {
     schemas: [orgSchema(), { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: SITE.domain }, faqSchema],
     headExtra: `<link rel="preload" href="img/tiles-1400.webp" as="image" imagesrcset="img/tiles-1400.webp 1400w, img/tiles-2400.webp 2400w" imagesizes="100vw">`,
     scripts: ['js/hero.js'],
-    content: hero + ticker + paths + spotlight + journey + servicesBento + portfolioCarousel + workPreview + featuredCase + studioPreview + trust + pricing + faq + ctaBand('')
+    content: hero + portfolioCarousel + paths + spotlight + journey + servicesBento + workPreview + featuredCase + studioPreview + trust + pricing + faq + ctaBand('')
   }));
 };
 

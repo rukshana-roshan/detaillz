@@ -162,10 +162,9 @@ try {
   await goto('index.html');
   await shot('home-desktop-hero.png', false);
 
-  // Test Ecosystem node click
-  await evalJs(`document.querySelector('[data-eco-pick="ai"]').click()`);
-  const ecoCap = await evalJs(`document.querySelector('#eco-caption').textContent`);
-  ok('Hero ecosystem node selector', ecoCap.includes('AI chat assistant'), ecoCap);
+  // Verify removed items stay removed
+  const removedGone = await evalJs(`!document.querySelector('.hero-sublink') && !document.querySelector('.eco-bar') && !document.querySelector('.hero-foot') && !document.querySelector('#promise-ticker')`);
+  ok('Removed marked hero sublink, pills, hero footer & ticker', removedGone);
 
   // Test Mega-menu open & Escape
   await evalJs(`document.querySelector('[data-mega-trigger]').click()`);
@@ -195,9 +194,8 @@ try {
   ok('Interactive Growth Journey switches to stage 03', jTitle.includes('Make it easy'), jTitle);
   await shot('home-v2-journey.png', false);
 
-  await evalJs(`document.querySelector('[data-ticker-toggle]').click()`);
-  const tickerPaused = await evalJs(`document.querySelector('#promise-ticker').classList.contains('is-paused')`);
-  ok('Promise ticker Pause button works', tickerPaused);
+  const pfOrder = await evalJs(`document.querySelector('.hero').nextElementSibling.id === 'portfolio-carousel'`);
+  ok('Portfolio carousel sits directly under hero section', pfOrder);
 
   await evalJs(`document.querySelector('#portfolio-carousel').scrollIntoView({ block: 'start' })`);
   await new Promise(r => setTimeout(r, 900));
