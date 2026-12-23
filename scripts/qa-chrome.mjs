@@ -162,6 +162,18 @@ try {
   await goto('index.html');
   await shot('home-desktop-hero.png', false);
 
+  // Verify hero human photo auto side carousel
+  const heroImgsOk = await evalJs(`[...document.querySelectorAll('#hero-carousel img')].every(i => i.complete && i.naturalWidth > 0)`);
+  ok('Hero human photo carousel images loaded cleanly', heroImgsOk);
+  await evalJs(`document.querySelector('[data-hero-next]').click()`);
+  await new Promise(r => setTimeout(r, 400));
+  const heroTx = await evalJs(`document.querySelector('#hero-gallery-track').style.transform`);
+  ok('Hero photo carousel slides horizontally', heroTx === 'translate3d(-100%, 0px, 0px)' || heroTx === 'translate3d(-100%, 0, 0)', heroTx);
+  await shot('home-v4-hero-slide2.png', false);
+  await evalJs(`document.querySelector('[data-hero-toggle]').click()`);
+  const heroPaused = await evalJs(`document.querySelector('[data-hero-toggle]').getAttribute('aria-pressed') === 'true'`);
+  ok('Hero photo carousel Pause button works', heroPaused);
+
   // Verify removed items stay removed
   const removedGone = await evalJs(`!document.querySelector('.hero-sublink') && !document.querySelector('.eco-bar') && !document.querySelector('.hero-foot') && !document.querySelector('#promise-ticker')`);
   ok('Removed marked hero sublink, pills, hero footer & ticker', removedGone);

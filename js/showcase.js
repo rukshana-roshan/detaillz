@@ -211,3 +211,69 @@
       requestAnimationFrame(tick);
     }
   }
+
+  // ---- 6. Hero Editorial Photography Auto Side Carousel ----
+  {
+    const root = document.querySelector('#hero-carousel');
+    const track = document.querySelector('#hero-gallery-track');
+    if (root && track) {
+      const slides = [...track.querySelectorAll('.hero-slide')];
+      const dots = [...root.querySelectorAll('[data-hero-dot]')];
+      const prevBtn = root.querySelector('[data-hero-prev]');
+      const nextBtn = root.querySelector('[data-hero-next]');
+      const toggleBtn = root.querySelector('[data-hero-toggle]');
+      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const INTERVAL = 4600;
+      let idx = 0;
+      let paused = calm;
+      let hovering = false;
+      let timer = 0;
+      let startX = null;
+
+      const show = nextIdx => {
+        idx = (nextIdx + slides.length) % slides.length;
+        track.style.transform = `translate3d(${-idx * 100}%, 0, 0)`;
+        dots.forEach((d, i) => d.setAttribute('aria-selected', String(i === idx)));
+      };
+
+      const syncBtn = () => {
+        if (!toggleBtn) return;
+        toggleBtn.setAttribute('aria-pressed', String(paused));
+        toggleBtn.setAttribute('aria-label', paused ? 'Play hero slideshow' : 'Pause hero slideshow');
+        toggleBtn.textContent = paused ? 'Play' : 'Pause';
+      };
+
+      const schedule = () => {
+        clearInterval(timer);
+        if (paused) return;
+        timer = setInterval(() => {
+          if (!hovering && !document.hidden) show(idx + 1);
+        }, INTERVAL);
+      };
+
+      dots.forEach(d => d.addEventListener('click', () => { show(Number(d.dataset.heroDot)); schedule(); }));
+      prevBtn?.addEventListener('click', () => { show(idx - 1); schedule(); });
+      nextBtn?.addEventListener('click', () => { show(idx + 1); schedule(); });
+      toggleBtn?.addEventListener('click', () => { paused = !paused; syncBtn(); schedule(); });
+
+      root.addEventListener('pointerenter', () => { hovering = true; });
+      root.addEventListener('pointerleave', () => { hovering = false; });
+      root.addEventListener('focusin', () => { hovering = true; });
+      root.addEventListener('focusout', () => { hovering = false; });
+
+      // Mobile touch swipe
+      root.addEventListener('touchstart', e => { startX = e.touches[0].clientX; hovering = true; }, { passive: true });
+      root.addEventListener('touchend', e => {
+        if (startX !== null) {
+          const dx = startX - e.changedTouches[0].clientX;
+          if (Math.abs(dx) > 40) { show(idx + (dx > 0 ? 1 : -1)); schedule(); }
+          startX = null;
+        }
+        hovering = false;
+      }, { passive: true });
+
+      show(0);
+      syncBtn();
+      schedule();
+    }
+  }

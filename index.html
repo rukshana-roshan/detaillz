@@ -111,7 +111,7 @@
       <img src="img/tiles-2400.webp" srcset="img/tiles-1400.webp 1400w, img/tiles-2400.webp 2400w" sizes="100vw" alt="" width="2400" height="1306" fetchpriority="high">
     </div>
   </div>
-  <div class="wrap hero-grid">
+  <div class="wrap hero-grid hero-grid-pro">
     <div class="hero-copy">
       <div class="hero-meta-strip">
         <span class="hero-eyebrow"><span class="pulse" aria-hidden="true"></span>AI-first digital studio</span>
@@ -125,50 +125,39 @@
       </div>
     </div>
 
-    <div class="eco-wrap">
-      <div class="eco-frame-glow" aria-hidden="true"></div>
-      <div class="eco-stage" id="eco-stage" role="group" aria-label="Interactive Detaillz Digital Ecosystem preview using concept sample interfaces">
-        <svg class="eco-wires" viewBox="0 0 660 490" preserveAspectRatio="none" aria-hidden="true">
-          <path class="flow" data-eco-wire="social-website" d="M 185 88 C 225 88, 225 120, 265 120"/>
-          <path class="flow" data-eco-wire="website-crm" d="M 415 110 C 445 110, 445 95, 470 95"/>
-          <path class="flow" data-eco-wire="mobile-website" d="M 155 340 C 195 340, 200 280, 240 280"/>
-          <path class="flow" data-eco-wire="website-ai" d="M 405 315 C 440 315, 440 355, 475 355"/>
-          <path class="flow" data-eco-wire="crm-ai" d="M 555 210 L 555 290"/>
-        </svg>
-
-        <button type="button" class="eco-node eco-social" data-eco-node="social" aria-label="Inspect Social Content preview">
-          <div class="eco-social-top"><span>Social post</span><span class="eco-social-chip">Approved</span></div>
-          <div class="eco-social-art">Your site loads fast.<br><span>Customers notice.</span></div>
-          <div class="eco-social-meta"><span>Instagram</span><span>Sample</span></div>
-        </button>
-
-        <button type="button" class="eco-node eco-desktop" data-eco-node="website" aria-label="Inspect Desktop Website preview">
-          <div class="eco-chrome"><span class="eco-dots"><i></i><i></i><i></i></span><span>oakandalder.concept</span><span class="eco-label">Concept</span></div>
-          <img src="img/scr-launch-website.webp" alt="Concept desktop website preview for Oak &amp; Alder interior design studio" width="760" height="475">
-        </button>
-
-        <button type="button" class="eco-node eco-crm" data-eco-node="crm" aria-label="Inspect Detaillz Studio CRM preview">
-          <div class="eco-crm-head"><span>Detaillz Studio</span><span class="eco-crm-sample">Sample data</span></div>
-          <div class="eco-crm-kpis">
-            <div><strong>24</strong><span>New enquiries</span></div>
-            <div><strong>3</strong><span>Workspaces</span></div>
+    <div class="hero-gallery" id="hero-carousel" role="region" aria-roledescription="carousel" aria-label="Detaillz digital studio photography showcase">
+      <div class="hero-gallery-viewport">
+        <div class="hero-gallery-track" id="hero-gallery-track">
+          <figure class="hero-slide">
+            <img src="img/hero/hero-strategy.jpg" alt="Two digital studio leads collaborating over a laptop in a calm modern studio" width="1200" height="900" fetchpriority="high">
+            <figcaption><span>01</span><strong>Web &amp; strategy</strong></figcaption>
+          </figure>
+          <figure class="hero-slide">
+            <img src="img/hero/hero-branding.jpg" alt="Brand designer reviewing clean colour swatches and printed layout mockups" width="1200" height="900" loading="eager" decoding="async">
+            <figcaption><span>02</span><strong>Brand direction</strong></figcaption>
+          </figure>
+          <figure class="hero-slide">
+            <img src="img/hero/hero-founder.jpg" alt="Small business owner reviewing digital operations calmly on a laptop" width="1200" height="900" loading="eager" decoding="async">
+            <figcaption><span>03</span><strong>Built for owners</strong></figcaption>
+          </figure>
+          <figure class="hero-slide">
+            <img src="img/hero/hero-engineering.jpg" alt="Software strategist working on connected web and AI workflows in a navy studio" width="1200" height="900" loading="eager" decoding="async">
+            <figcaption><span>04</span><strong>AI &amp; systems</strong></figcaption>
+          </figure>
+        </div>
+        <div class="hero-gallery-controls">
+          <div class="hero-dots" role="tablist" aria-label="Choose hero slide">
+            <button type="button" role="tab" class="hero-dot" data-hero-dot="0" aria-selected="true" aria-label="Slide 1: Web and strategy"></button>
+            <button type="button" role="tab" class="hero-dot" data-hero-dot="1" aria-selected="false" aria-label="Slide 2: Brand direction"></button>
+            <button type="button" role="tab" class="hero-dot" data-hero-dot="2" aria-selected="false" aria-label="Slide 3: Built for owners"></button>
+            <button type="button" role="tab" class="hero-dot" data-hero-dot="3" aria-selected="false" aria-label="Slide 4: AI and systems"></button>
           </div>
-          <div class="eco-crm-row"><b>Sara</b><span class="eco-crm-tag">Hot lead</span></div>
-          <div class="eco-crm-row"><b>Imran</b><span class="eco-crm-tag">Booked</span></div>
-        </button>
-
-        <button type="button" class="eco-node eco-mobile" data-eco-node="mobile" aria-label="Inspect Mobile Brand preview">
-          <div class="eco-mobile-bar"><span>Lumen</span><span>Concept</span></div>
-          <img src="img/screen-brand-starter.webp" alt="Concept mobile brand identity screen for Lumen lighting studio" width="310" height="671">
-        </button>
-
-        <button type="button" class="eco-node eco-ai" data-eco-node="ai" aria-label="Inspect AI Assistant preview">
-          <div class="eco-ai-head"><span class="ai-dot" aria-hidden="true"></span><span>Ask Harbour · Concept AI</span></div>
-          <div class="eco-ai-body">
-            <div class="eco-msg user">Can you move a 2-bed flat Saturday?</div>
-            <div class="eco-msg bot">Yes, morning &amp; afternoon are open. Leave your number and Sam will confirm pricing.</div>
+          <div class="hero-gal-btns">
+            <button type="button" class="hero-gal-btn" data-hero-prev aria-label="Previous slide">←</button>
+            <button type="button" class="hero-gal-btn" data-hero-toggle aria-pressed="false" aria-label="Pause hero slideshow">Pause</button>
+            <button type="button" class="hero-gal-btn" data-hero-next aria-label="Next slide">→</button>
           </div>
-        </button>
+        </div>
       </div>
     </div>
   </div>
