@@ -105,33 +105,16 @@ const buildIndex = () => {
         <div class="hero-gallery-track" id="hero-gallery-track">
           <figure class="hero-slide">
             <img src="img/hero/hero-strategy.jpg" alt="Two digital studio leads collaborating over a laptop in a calm modern studio" width="1200" height="900" fetchpriority="high">
-            <figcaption><span>01</span><strong>Web &amp; strategy</strong></figcaption>
           </figure>
           <figure class="hero-slide">
             <img src="img/hero/hero-branding.jpg" alt="Brand designer reviewing clean colour swatches and printed layout mockups" width="1200" height="900" loading="eager" decoding="async">
-            <figcaption><span>02</span><strong>Brand direction</strong></figcaption>
           </figure>
           <figure class="hero-slide">
             <img src="img/hero/hero-founder.jpg" alt="Small business owner reviewing digital operations calmly on a laptop" width="1200" height="900" loading="eager" decoding="async">
-            <figcaption><span>03</span><strong>Built for owners</strong></figcaption>
           </figure>
           <figure class="hero-slide">
             <img src="img/hero/hero-engineering.jpg" alt="Software strategist working on connected web and AI workflows in a navy studio" width="1200" height="900" loading="eager" decoding="async">
-            <figcaption><span>04</span><strong>AI &amp; systems</strong></figcaption>
           </figure>
-        </div>
-        <div class="hero-gallery-controls">
-          <div class="hero-dots" role="tablist" aria-label="Choose hero slide">
-            <button type="button" role="tab" class="hero-dot" data-hero-dot="0" aria-selected="true" aria-label="Slide 1: Web and strategy"></button>
-            <button type="button" role="tab" class="hero-dot" data-hero-dot="1" aria-selected="false" aria-label="Slide 2: Brand direction"></button>
-            <button type="button" role="tab" class="hero-dot" data-hero-dot="2" aria-selected="false" aria-label="Slide 3: Built for owners"></button>
-            <button type="button" role="tab" class="hero-dot" data-hero-dot="3" aria-selected="false" aria-label="Slide 4: AI and systems"></button>
-          </div>
-          <div class="hero-gal-btns">
-            <button type="button" class="hero-gal-btn" data-hero-prev aria-label="Previous slide">←</button>
-            <button type="button" class="hero-gal-btn" data-hero-toggle aria-pressed="false" aria-label="Pause hero slideshow">Pause</button>
-            <button type="button" class="hero-gal-btn" data-hero-next aria-label="Next slide">→</button>
-          </div>
         </div>
       </div>
     </div>

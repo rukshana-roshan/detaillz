@@ -2534,13 +2534,6 @@ legend {
   object-position: center 22%;
   display: block;
 }
-.hero-slide::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(2, 2, 60, 0) 52%, rgba(2, 2, 60, 0.78) 100%);
-  pointer-events: none;
-}
 .hero-slide figcaption {
   position: absolute;
   left: 22px;
