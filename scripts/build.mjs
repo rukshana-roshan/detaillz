@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { SITE, ICONS, SERVICE_GROUPS, SERVICES, PLANS, PACKAGES, PROJECTS, PORTFOLIO_PROJECTS, ARTICLES } from './data.mjs';
+import crypto from 'node:crypto';
 import { layout, esc, orgSchema, breadcrumbSchema, ctaBand } from './templates.mjs';
 
 const ROOT = path.resolve(process.cwd());
@@ -9,6 +10,9 @@ const write = (rel, html) => {
   fs.mkdirSync(path.dirname(full), { recursive: true });
   fs.writeFileSync(full, html, 'utf8');
 };
+
+// Version tag from the file's content, so browsers fetch a changed file straight away
+const versioned = rel => `${rel}?v=${crypto.createHash('md5').update(fs.readFileSync(path.join(ROOT, rel), 'utf8').replace(/\r\n/g, '\n')).digest('hex').slice(0, 8)}`;
 
 const checkLi = txt => `<li>${ICONS.check}<span>${esc(txt)}</span></li>`;
 
@@ -45,7 +49,7 @@ const buildIndex = () => {
 <section class="open" id="open" aria-labelledby="hero-title">
   <div class="open-stage">
     <div class="open-title">
-      <h1 id="hero-title"><span class="sr">Detaillz: every detail, handled.</span>
+      <h1 id="hero-title"><span class="sr">Detaillz: </span>
         <svg class="open-logo" viewBox="210 100 785 684" aria-hidden="true">
           <defs><clipPath id="word-clip"><rect x="200" y="590" width="800" height="190"/></clipPath></defs>
           <g class="open-tiles" transform="translate(380 105) scale(0.898)">
@@ -70,6 +74,7 @@ const buildIndex = () => {
           <path class="lt lt-p" style="--i:7" d="M937.9 778.0C895.9 778.0 888.7 778.0 888.5 777.8C888.2 777.4 888.3 756.4 888.6 755.8C888.9 755.2 889.0 755.0 895.1 748.0C895.5 747.5 897.1 745.6 898.6 743.8C900.1 742.1 901.7 740.1 902.3 739.4C903.4 738.2 905.5 735.7 909.7 730.8C911.0 729.2 913.2 726.6 914.6 725.0C916.0 723.4 917.4 721.7 917.7 721.2C918.1 720.8 919.3 719.4 920.3 718.2C923.5 714.5 923.8 714.2 926.6 710.8C928.1 709.1 929.7 707.1 930.3 706.4C931.8 704.7 934.6 701.4 937.7 697.7C939.2 695.9 940.6 694.3 940.8 694.1C941.0 693.9 942.2 692.5 943.6 690.9C944.9 689.3 946.1 688.0 946.2 687.9C946.4 687.7 946.4 687.2 946.0 687.1C945.8 687.0 933.4 687.0 918.3 687.0C894.0 686.9 890.8 686.9 890.6 686.7C890.2 686.3 890.2 659.6 890.5 659.2C890.9 658.8 986.6 658.9 987.0 659.3C987.4 659.6 987.5 680.3 987.2 681.9C987.0 682.7 986.9 682.8 981.9 688.7C977.1 694.3 974.2 697.8 971.4 701.2C964.4 709.6 964.2 709.8 959.4 715.4C958.7 716.3 956.9 718.4 955.4 720.2C953.9 721.9 951.7 724.6 950.4 726.2C949.1 727.7 946.9 730.4 945.4 732.2C943.9 733.9 942.3 735.8 941.8 736.4C941.3 737.0 940.0 738.4 939.0 739.7C937.9 740.9 935.8 743.5 934.3 745.3C932.8 747.1 931.4 748.7 931.2 748.9C930.8 749.2 930.7 749.7 931.0 749.9C931.1 750.0 943.8 750.0 959.2 750.0C987.7 750.0 987.8 750.0 988.2 750.6C988.5 751.0 988.4 777.4 988.0 777.7C987.6 778.1 989.8 778.1 937.9 778.0Z"/>
           </g>
         </svg>
+        <span class="open-tag">Every detail, <span>handled.</span></span>
       </h1>
       <p class="open-hint" aria-hidden="true">Scroll to open <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m5 12 7 7 7-7"/></svg></p>
     </div>
@@ -592,8 +597,8 @@ const buildIndex = () => {
     bodyClass: 'at-logo',
     schemas: [orgSchema(), { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: SITE.domain }, faqSchema],
     headExtra: `<link rel="preload" href="img/hero/hero-strategy.jpg" as="image">`,
-    styles: ['css/home.css'],
-    scripts: ['js/home.js'],
+    styles: [versioned('css/home.css')],
+    scripts: [versioned('js/home.js')],
     content: hero + pulseImpact + pulseBrandBand + portfolioCarousel + spotlight + servicesDirectory + journey + pulseCases + pulsePillars + studioPreview + pricing + pulseInsights + faq + ctaBand('') + jump
   }));
 };

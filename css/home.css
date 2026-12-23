@@ -15,8 +15,11 @@
   padding: 24px var(--margin);
   text-align: center;
 }
-.open-title h1 { margin: 0; line-height: 0; }
-.open-logo { display: block; width: min(76vw, 620px, 62svh); height: auto; overflow: visible; }
+.open-title h1 { --logo: min(76vw, 580px, 56svh); margin: 0; line-height: 0; }
+.open-logo { display: block; width: var(--logo); height: auto; overflow: visible; }
+/* Tagline set to the same width as the wordmark above it */
+.open-tag { display: block; margin-top: calc(var(--logo) * 0.07); font-size: calc(var(--logo) / 14.55); line-height: 1.2; white-space: nowrap; color: var(--ink); }
+.open-tag span { color: var(--indigo); }
 .open-tiles { fill: var(--indigo); }
 .open-dot, .lt { fill: var(--ink); }
 .lt-p { fill: var(--indigo); }
@@ -56,6 +59,7 @@ header.top { transition: transform var(--dur-enter) var(--ease), opacity var(--d
       letter-wave 4.2s calc(2900ms + var(--i) * 95ms) ease-in-out infinite;
   }
   .js .lt-p { --flash: var(--ink); }
+  .js .open-tag { animation: tag-in 700ms 2000ms var(--ease) backwards; }
   .js .open-hint { position: absolute; left: 0; right: 0; bottom: 28px; margin: 0; max-width: none; display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: var(--caption); }
   .js .open-media { position: absolute; inset: 0; visibility: hidden; will-change: clip-path; }
   .js .open-media img { height: 100%; transform-origin: 60% 45%; }
@@ -64,6 +68,7 @@ header.top { transition: transform var(--dur-enter) var(--ease), opacity var(--d
   .js .open-copy.on { pointer-events: auto; }
 }
 @keyframes tile-out { from { transform: translate(calc(var(--tx) * 168px), calc(var(--ty) * 168px)) scale(0.5); opacity: 0; } }
+@keyframes tag-in { from { opacity: 0; transform: translateY(14px); } }
 @keyframes letter-in { from { transform: translateY(130px); } }
 @keyframes letter-wave {
   0%, 22%, 100% { transform: none; }
