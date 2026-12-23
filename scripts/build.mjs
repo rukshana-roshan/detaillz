@@ -382,10 +382,6 @@ const buildIndex = () => {
       ${PORTFOLIO_PROJECTS.map(renderPortfolioCard).join('')}
     </div>
   </div>
-  <div class="wrap pf-foot">
-    <p class="small muted">Showing 8 web, e-commerce, full-stack &amp; AI projects. Interactive demos and sample builds are clearly linked.</p>
-    <a class="more" href="https://rukshana-roshan.github.io/portfolio-rukshana/" target="_blank" rel="noopener noreferrer">Open full portfolio ${ICONS.arrow}</a>
-  </div>
 </section>`;
 
   const workPreview = `
