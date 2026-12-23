@@ -29,50 +29,10 @@ function renderPlans(base = '') {
     </div>`).join('');
 }
 
-// ---- Shared Custom Mini Visuals for Bento Cards ----
+// ---- Shared Full-Bleed Editorial Service Photo ----
 function serviceVisual(s, base = '') {
-  if (s.slug === 'mobile-apps') {
-    return `<div class="svc-vis tint"><div class="mini-app-ui" aria-hidden="true">
-      <div class="mini-phone"><div class="mp-bar"></div><div class="mp-hero"></div><div class="mp-line"></div><div class="mp-line" style="width:72%"></div><div class="mp-btn"></div></div>
-      <div class="mini-phone" style="transform:translateY(-10px)"><div class="mp-bar" style="width:40%;background:var(--indigo)"></div><div class="mp-line"></div><div class="mp-line"></div><div class="mp-hero" style="height:34px;background:var(--ink)"></div><div class="mp-btn" style="background:var(--ok)"></div></div>
-    </div></div>`;
-  }
-  if (s.slug === 'digital-marketing') {
-    return `<div class="svc-vis tint"><div class="mini-campaign" aria-hidden="true">
-      <div class="mini-post"><span class="mp-ico">${ICONS.mega}</span><div><b>Monthly campaign plan</b><span>Social · Email · Content calendar</span></div></div>
-      <div class="mini-post"><span class="mp-ico">${ICONS.check}</span><div><b>Approved before publishing</b><span>Every post reviewed by you</span></div></div>
-      <div class="mini-post"><span class="mp-ico">${ICONS.search}</span><div><b>Plain-language reporting</b><span>Clicks, enquiries &amp; top content</span></div></div>
-    </div></div>`;
-  }
-  if (s.slug === 'media-production') {
-    return `<div class="svc-vis dark"><div class="mini-media-frame" aria-hidden="true">
-      <div class="mm-screen"><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div>
-      <div class="mm-timeline"><span></span><span></span><span></span></div>
-      <div style="display:flex;justify-content:space-between;font-size:11px;color:#CBD5E1"><span>Reel · Short · Web Hero</span><span>4K → Web</span></div>
-    </div></div>`;
-  }
-  if (s.slug === 'web-hosting' || s.slug === 'domains') {
-    return `<div class="svc-vis"><div class="mini-host-rack" aria-hidden="true">
-      ${s.slug === 'web-hosting'
-        ? `<div class="mh-row"><strong>SSL Certificate</strong><span>● Active</span></div><div class="mh-row"><strong>Routine Backups</strong><span>● Enabled</span></div><div class="mh-row"><strong>Human Support</strong><span>● Included</span></div>`
-        : `<div class="mh-row"><strong>yourbrand.com</strong><span>● Client owned</span></div><div class="mh-row"><strong>DNS &amp; Email SPF</strong><span>● Configured</span></div><div class="mh-row"><strong>HTTPS Redirect</strong><span>● Ready</span></div>`}
-    </div></div>`;
-  }
-  if (s.slug === 'automation') {
-    return `<div class="svc-vis tint"><div class="mini-workflow" aria-hidden="true">
-      <span class="mw-node accent">New enquiry</span><span class="mw-arrow">→</span>
-      <span class="mw-node">Save to CRM</span><span class="mw-arrow">→</span>
-      <span class="mw-node">Instant reply</span>
-    </div></div>`;
-  }
-  if (s.slug === 'tech-consulting') {
-    return `<div class="svc-vis"><div class="mini-campaign" aria-hidden="true">
-      <div class="mini-post"><span class="mp-ico">${ICONS.compass}</span><div><b>Stack &amp; AI review</b><span>Vendor-neutral written guidance</span></div></div>
-      <div class="mini-post"><span class="mp-ico">${ICONS.receipt}</span><div><b>Clear priority roadmap</b><span>Zero jargon · You own the plan</span></div></div>
-    </div></div>`;
-  }
-  const tall = ['websites', 'ecommerce', 'seo', 'branding', 'artificial-intelligence'].includes(s.slug);
-  return `<div class="svc-vis${tall ? ' tall' : ''}"><img src="${base}${s.img}" alt="${esc(s.imgAlt)}" loading="lazy" width="700" height="560"></div>`;
+  const isWorkflow = s.slug === 'automation';
+  return `<div class="svc-vis${isWorkflow ? ' is-contain' : ''}"><img src="${base}${s.img}" alt="${esc(s.imgAlt)}" loading="lazy" width="800" height="600"></div>`;
 }
 
 // =========================================================================
@@ -161,7 +121,7 @@ const buildIndex = () => {
       <div class="cap-stage">
         ${spotlightList.map((s, idx) => `
           <div class="cap-panel${idx === 0 ? ' is-active' : ''}" role="tabpanel" data-cap-panel="${s.slug}" ${idx === 0 ? '' : 'hidden'}>
-            <div class="cap-panel-vis${s.slug === 'media-production' ? ' dark' : ''}">
+            <div class="cap-panel-vis${s.slug === 'media-production' ? ' dark' : ''}${s.img.includes('automation-setup') ? ' is-contain' : ''}">
               <img src="${s.img}" alt="${esc(s.imgAlt)}" width="760" height="520" loading="lazy">
             </div>
             <div class="cap-panel-body">
@@ -358,7 +318,7 @@ const buildIndex = () => {
       ${PROJECTS.map(pr => `
         <li class="${pr.size}" data-r>
           <a class="shot tilt" href="work.html#case-${pr.id}">
-            <span class="pic"><img${pr.isScreen ? ' class="screen"' : ''} src="${pr.img}" alt="${esc(pr.alt)}" loading="lazy" width="900" height="720"></span>
+            <span class="pic${pr.img.includes('automation-setup') ? ' is-contain' : ''}"><img${pr.isScreen ? ' class="screen"' : ''} src="${pr.img}" alt="${esc(pr.alt)}" loading="lazy" width="900" height="720"></span>
           </a>
           <div class="cap">
             <div><h3>${esc(pr.name)}</h3><p>${esc(pr.subtitle)}</p></div>
@@ -377,7 +337,7 @@ const buildIndex = () => {
       <div class="side"><a class="more" href="work.html#case-oak">See all case studies ${ICONS.arrow}</a></div>
     </div>
     <article class="case" data-r>
-      <div class="shot"><span class="pic"><img src="img/launch-website.webp" alt="Oak &amp; Alder concept website on laptop" loading="lazy" width="900" height="700"></span></div>
+      <div class="shot"><span class="pic"><img src="img/services/websites.jpg" alt="Designer and client collaborating over a responsive website for Oak &amp; Alder" loading="lazy" width="900" height="675"></span></div>
       <div class="body">
         <span class="badge amber diamond">Concept study · Fictional interior design studio</span>
         <h3>Oak &amp; Alder: a website that books home visits</h3>
@@ -594,7 +554,7 @@ const buildServicePages = () => {
           <a class="btn second lg" href="${base}contact.html?service=${s.slug}">Quick enquiry</a>
         </div>
       </div>
-      <div class="svc-hero-vis">
+      <div class="svc-hero-vis${s.img.includes('automation-setup') ? ' is-contain' : ''}">
         <img src="${base}${s.img}" alt="${esc(s.imgAlt)}" width="800" height="640">
       </div>
     </div>
@@ -643,7 +603,7 @@ const buildServicePages = () => {
       <div class="side"><span class="badge amber diamond">Concept · Fictional business</span></div>
     </div>
     <article class="case" data-r>
-      <div class="shot"><span class="pic"><img${concept.isScreen ? ' class="screen"' : ''} src="${base}${concept.img}" alt="${esc(concept.alt)}" loading="lazy"></span></div>
+      <div class="shot"><span class="pic${concept.img.includes('automation-setup') ? ' is-contain' : ''}"><img${concept.isScreen ? ' class="screen"' : ''} src="${base}${concept.img}" alt="${esc(concept.alt)}" loading="lazy"></span></div>
       <div class="body">
         <dl>
           <div><dt>Brief</dt><dd>${esc(concept.brief)}</dd></div>
@@ -752,7 +712,7 @@ const buildWork = () => {
       ${PROJECTS.map(pr => `
         <li class="${pr.size}" data-project data-industry="${pr.industry}" data-service="${pr.services.join(',')}" data-r>
           <a class="shot tilt" href="#case-${pr.id}">
-            <span class="pic"><img${pr.isScreen ? ' class="screen"' : ''} src="${pr.img}" alt="${esc(pr.alt)}" loading="lazy"></span>
+            <span class="pic${pr.img.includes('automation-setup') ? ' is-contain' : ''}"><img${pr.isScreen ? ' class="screen"' : ''} src="${pr.img}" alt="${esc(pr.alt)}" loading="lazy"></span>
           </a>
           <div class="cap">
             <div><h3>${esc(pr.name)}</h3><p>${esc(pr.subtitle)} · ${esc(pr.industryLabel)}</p></div>
@@ -775,7 +735,7 @@ const buildWork = () => {
     </div>
     ${PROJECTS.map((pr, idx) => `
       <article class="case" id="case-${pr.id}" data-r>
-        <div class="shot"><span class="pic"><img${pr.isScreen ? ' class="screen"' : ''} src="${pr.img}" alt="${esc(pr.alt)}" loading="lazy"></span></div>
+        <div class="shot"><span class="pic${pr.img.includes('automation-setup') ? ' is-contain' : ''}"><img${pr.isScreen ? ' class="screen"' : ''} src="${pr.img}" alt="${esc(pr.alt)}" loading="lazy"></span></div>
         <div class="body">
           <div class="case-num-row">
             <span class="case-idx">0${idx + 1}</span>
@@ -986,7 +946,7 @@ const buildPricing = () => {
       ${PACKAGES.map(pk => `
         <li id="${pk.id}" data-r>
           <div class="card tilt">
-            <div class="pic"><img src="${pk.img}" alt="${esc(pk.name)} concept preview" loading="lazy"></div>
+            <div class="pic${pk.img.includes('automation-setup') ? ' is-contain' : ''}"><img src="${pk.img}" alt="${esc(pk.name)} concept preview" loading="lazy"></div>
             <div class="in">
               <h3 class="h4-size">${esc(pk.name)}</h3>
               <p class="from">${esc(pk.price)}</p>
@@ -1140,7 +1100,7 @@ const buildAbout = () => {
         </div>
       </div>
       <div data-r>
-        <img src="img/about.webp" alt="Interlocking tiles symbolising detail, autonomy and ownership" width="760" height="760" loading="lazy" style="border-radius:16px;border:1px solid var(--line)">
+        <img src="img/hero/hero-strategy.jpg" alt="Two Detaillz studio leads collaborating calmly over a laptop in natural daylight" width="900" height="675" loading="lazy" style="border-radius:16px;border:1px solid var(--line);width:100%;height:auto;object-fit:cover">
       </div>
     </div>
   </div>

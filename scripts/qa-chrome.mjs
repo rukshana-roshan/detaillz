@@ -232,14 +232,23 @@ try {
   await shot('home-desktop-footer.png', false);
 
   // 2. Services hub + Individual service page
+  await goto('services.html');
+  await evalJs(`window.scrollTo(0, 560)`);
+  await new Promise(r => setTimeout(r, 350));
+  await shot('services-hub-desktop.png', false);
   await goto('services/websites.html');
   await shot('service-websites-desktop.png', false);
   const svcH1 = await evalJs(`document.querySelector('h1').textContent`);
   ok('Individual service page loads', svcH1.toLowerCase().includes('website'), svcH1);
+  await goto('services/automation.html');
+  await shot('service-automation-desktop.png', false);
 
   // 3. Work page + filters
   await goto('work.html');
   await shot('work-desktop.png', false);
+  await evalJs(`document.querySelector('.work').scrollIntoView({ block: 'start' })`);
+  await new Promise(r => setTimeout(r, 350));
+  await shot('work-desktop-grid.png', false);
   await evalJs(`document.querySelector('[data-filter-service="automation"]').click()`);
   const wCount = await evalJs(`document.querySelector('#work-count').textContent`);
   ok('Work filter updates count', wCount.includes('2 of 6'), wCount);
@@ -275,6 +284,9 @@ try {
   const pAmts = await evalJs(`[...document.querySelectorAll('.amt')].map(el => el.textContent).join(',')`);
   ok('Pricing page yearly 15% discount', pAmts === '$425,$1,020,$2,125', pAmts);
   await shot('pricing-desktop.png', false);
+  await evalJs(`document.querySelector('#packages').scrollIntoView({ block: 'start' })`);
+  await new Promise(r => setTimeout(r, 400));
+  await shot('pricing-desktop-packages.png', false);
 
   // 6. Project Configurator (all 6 steps!)
   await goto('build.html');
