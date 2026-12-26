@@ -1,4 +1,4 @@
-// Single Source of Truth for Detaillz Content, Services, Pricing, Work & Blog
+// Single Source of Truth for Detaillz Content, Services, Work & Insights (page copy lives in content.mjs)
 export const SITE = {
   name: 'Detaillz',
   tagline: 'Every detail, handled.',
@@ -9,7 +9,7 @@ export const SITE = {
   bookingUrl: 'https://detaillz.com/book/',
   ogImage: 'https://www.detaillz.com/img/brand/detaillz-open-graph-1200x630.png',
   logoSvg: 'https://www.detaillz.com/brand/detaillz-symbol.svg',
-  description: 'Detaillz is an AI-first digital studio offering websites, brand identity, content and social growth. Autonomous tools do the repetitive work, people approve what matters, and clients can take ownership at any time.'
+  description: 'Detaillz is a creative digital studio combining branding, social media management, digital marketing, creative content and web development to help ambitious businesses grow.'
 };
 
 export const ICONS = {
@@ -36,22 +36,16 @@ export const ICONS = {
   quote: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 14a2 2 0 0 0 2-2V8h-2M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2zM8 14a2 2 0 0 0 2-2V8H8"/></svg>`
 };
 
-export const SERVICE_GROUPS = [
-  { id: 'build', title: 'Build it', desc: 'Your website, online store or app, plus the hosting and domain it runs on.' },
-  { id: 'found', title: 'Get found', desc: 'The search, marketing, branding and media work that brings customers to you.' },
-  { id: 'smooth', title: 'Run smoother', desc: 'Automation, practical AI assistants and clear advice on technology choices.' }
-];
-
 export const SERVICES = [
   {
     slug: 'websites',
-    group: 'build',
-    name: 'Website design and development',
+    group: 'web',
+    seo: 'Professional Web Design & Development',
+    name: 'Web Design & Engineering',
     shortName: 'Websites',
     navDesc: 'Fast, responsive sites you can update yourself',
-    benefit: 'Turn more visitors into real enquiries',
-    desc: 'A fast, good-looking website built around one clear next step, with full handover so you can edit it yourself.',
-    priceLabel: 'From $1,500',
+    benefit: 'Beautiful experiences. Powerful functionality.',
+    desc: 'We design and develop modern digital experiences that reflect your brand and support your business objectives, whether you need a business website, an online store or a campaign landing page.',
     icon: 'globe',
     img: 'img/services/websites.jpg',
     imgAlt: 'Web designer and client reviewing a responsive website layout together on a desktop monitor and laptop',
@@ -60,22 +54,21 @@ export const SERVICES = [
     problem: 'Slow, outdated or cluttered websites make good businesses look smaller than they are—and hide the easiest way to contact you.',
     solution: 'We design and build a focused, mobile-first website around the questions customers actually ask, with fast load times and clean editing tools.',
     benefits: ['Clear hierarchy that guides visitors to enquire or book', 'Built to load fast on phones and desktop', 'Full ownership, training and editable pages after launch'],
-    deliverables: ['Custom responsive design, up to 7 pages (Launch website package)', 'Contact, enquiry or booking forms connected to your inbox', 'Basic technical SEO, metadata and analytics setup', 'Handover walkthrough and editing guide'],
+    deliverables: ['Custom responsive design, planned around the pages you need', 'Contact, enquiry or booking forms connected to your inbox', 'Basic technical SEO, metadata and analytics setup', 'Handover walkthrough and editing guide'],
     faqs: [
       { q: 'Can I update text and images myself?', a: 'Yes. We build sites you can edit and include a clear handover guide so you never depend on us for small changes.' },
-      { q: 'How long does a Launch website take?', a: 'Timeline depends on page count and content readiness. We confirm exact milestones in writing before starting.' },
+      { q: 'How long does a website take?', a: 'Timeline depends on page count and content readiness. We confirm exact milestones in writing before starting.' },
       { q: 'Do I own the website?', a: 'Yes. Once paid in full, the website and final deliverables belong to you.' }
     ]
   },
   {
     slug: 'ecommerce',
-    group: 'build',
+    group: 'web',
     name: 'E-commerce development',
     shortName: 'Online stores',
     navDesc: 'Stores that are easy to run and easy to buy from',
     benefit: 'Sell smoothly on desktop and phone',
     desc: 'Online stores set up with clean product pages, trusted payment gateways, shipping rules and order notifications.',
-    priceLabel: 'From $3,500',
     icon: 'cart',
     img: 'img/services/ecommerce.jpg',
     imgAlt: 'Boutique store owner packing an online order beside a laptop storefront in natural daylight',
@@ -88,18 +81,17 @@ export const SERVICES = [
     faqs: [
       { q: 'Can you add more than 50 products?', a: 'Yes. We quote larger catalogues clearly in writing before starting.' },
       { q: 'Which payment providers do you support?', a: 'We configure supported merchant accounts you own directly, so payments settle straight to you.' },
-      { q: 'Can you maintain the store after launch?', a: 'Yes. Growth and Scale monthly plans include ongoing e-commerce tweaks and upkeep.' }
+      { q: 'Can you maintain the store after launch?', a: 'Yes. We can agree ongoing updates and upkeep around how your store grows.' }
     ]
   },
   {
     slug: 'mobile-apps',
-    group: 'build',
+    group: 'web',
     name: 'Mobile app development',
     shortName: 'Mobile apps',
     navDesc: 'iOS and Android apps for customers or teams',
     benefit: 'Put your service in your customer’s pocket',
     desc: 'Focused iOS and Android apps designed for customer booking, loyalty, ordering or smoother internal team operations.',
-    priceLabel: 'Custom quotation',
     icon: 'phone',
     img: 'img/services/mobile-apps.jpg',
     imgAlt: 'Hands holding a sleek modern smartphone displaying a clean mobile app interface',
@@ -116,36 +108,34 @@ export const SERVICES = [
   },
   {
     slug: 'web-hosting',
-    group: 'build',
+    group: 'technology',
     name: 'Web hosting',
     shortName: 'Web hosting',
     navDesc: 'Fast, secure hosting with real support',
     benefit: 'Stay online, fast and backed up',
     desc: 'Reliable, SSL-secured hosting with routine updates and real human support when something needs attention.',
-    priceLabel: 'In plans or custom',
     icon: 'server',
     img: 'img/services/web-hosting.jpg',
     imgAlt: 'Modern symmetrical deep-navy cloud server corridor representing reliable managed hosting',
     conceptId: 'oak',
-    conceptTitle: 'Starter care & hosting setup',
+    conceptTitle: 'Hosting care and setup',
     problem: 'Cheap unmanaged hosting leads to slow pages, expired SSL certificates and no one answering when a site goes down.',
-    solution: 'We set up dependable hosting, security basics and routine upkeep—or manage it inside your monthly care plan.',
+    solution: 'We set up dependable hosting, security basics and routine upkeep—or manage it for you every month.',
     benefits: ['HTTPS encryption and basic security hardening', 'Routine backups and update monitoring', 'One point of contact instead of ticket queues'],
-    deliverables: ['Hosting configuration and DNS connection', 'SSL certificate setup and renewal check', 'Backup routine and speed baseline', 'Email support (included in Starter plan and above)'],
+    deliverables: ['Hosting configuration and DNS connection', 'SSL certificate setup and renewal check', 'Backup routine and speed baseline', 'Email support from a real person'],
     faqs: [
       { q: 'Can I keep my current domain or host?', a: 'Yes. We can work with your existing provider or help migrate smoothly with zero data loss.' },
-      { q: 'Is hosting included in monthly plans?', a: 'Yes. Starter, Growth and Scale plans all include hosting and domain management.' }
+      { q: 'Can you look after hosting every month?', a: 'Yes. Hosting and domain management can be part of your ongoing support.' }
     ]
   },
   {
     slug: 'domains',
-    group: 'build',
+    group: 'technology',
     name: 'Domain registration',
     shortName: 'Domains',
     navDesc: 'Find, register and connect the right domain',
     benefit: 'Own your name cleanly from day one',
     desc: 'Help choosing, registering and configuring the right domain name so your website and business email work seamlessly.',
-    priceLabel: 'Custom quotation',
     icon: 'at',
     img: 'img/services/domains.jpg',
     imgAlt: 'Entrepreneur typing cleanly at a sunlit oak desk to register and manage a brand domain name',
@@ -162,13 +152,12 @@ export const SERVICES = [
   },
   {
     slug: 'seo',
-    group: 'found',
+    group: 'marketing',
     name: 'Search engine optimisation (SEO)',
     shortName: 'SEO',
     navDesc: 'Be found when nearby customers search',
     benefit: 'Show up for the searches that matter',
     desc: 'Practical local and on-page SEO focused on clear pages, Google Business Profile and honest monthly tracking.',
-    priceLabel: 'From $800',
     icon: 'search',
     img: 'img/services/seo.jpg',
     imgAlt: 'Neighbourhood bakery owner greeting a customer using a local map pin on a smartphone',
@@ -185,36 +174,36 @@ export const SERVICES = [
   },
   {
     slug: 'digital-marketing',
-    group: 'found',
-    name: 'Digital marketing',
+    group: 'marketing',
+    seo: 'Digital Marketing & Business Growth Solutions',
+    name: 'Digital Marketing & Growth',
     shortName: 'Digital marketing',
     navDesc: 'Campaigns, social content and email',
-    benefit: 'Stay visible where your customers scroll',
-    desc: 'Consistent social media content, email newsletters and targeted campaigns designed to bring steady, qualified enquiries.',
-    priceLabel: 'From $1,200/mo plan',
+    benefit: 'Reach the right people. Make a meaningful impact.',
+    desc: 'We develop marketing campaigns around your business goals, combining audience insights, creative storytelling and performance-focused strategies.',
     icon: 'mega',
-    img: 'img/hero/hero-strategy.jpg',
-    imgAlt: 'Two digital marketing strategists planning campaigns and content together on a laptop',
+    img: 'img/services/seo.jpg',
+    imgAlt: 'Bakery owner greeting a customer who found the shop on his phone',
     conceptId: 'crumb',
     conceptTitle: 'Consistent content & campaign flow',
     problem: 'Posting sporadically eats up your evenings without building momentum or bringing measurable enquiries.',
     solution: 'We plan, design and schedule cohesive campaigns and newsletters—with human approval before anything goes live.',
     benefits: ['Cohesive presence across key channels', 'Clear monthly review of what actually drove clicks', 'Zero spammy hype or vanity-metric fluff'],
-    deliverables: ['Content plan aligned to your business goals', 'Social posts, captions and visual design', 'Monthly email newsletter (Growth plan+)', 'Paid ads management available on the Scale plan'],
+    deliverables: ['Content plan aligned to your business goals', 'Social posts, captions and visual design', 'Email campaigns and newsletters', 'Paid advertising management'],
     faqs: [
-      { q: 'Are paid ads included in every plan?', a: 'Paid ads management is included on the Scale monthly plan ($2,500/mo), or quoted separately as a custom scope. Ad spend is paid directly to the ad platform.' },
-      { q: 'Do I approve posts before they publish?', a: 'Yes. You approve content before it goes live unless you choose an automated publishing rule.' }
+      { q: 'Is advertising spend included?', a: 'No. Advertising spend is paid directly to the platform from your own account. Our management is quoted separately, in writing.' },
+      { q: 'Do I approve posts before they publish?', a: 'Yes. Nothing goes live under your name until you have approved it.' }
     ]
   },
   {
     slug: 'branding',
-    group: 'found',
-    name: 'Graphic design and branding',
+    group: 'brand',
+    seo: 'Brand Identity & Creative Design Services',
+    name: 'Brand Studio',
     shortName: 'Branding',
     navDesc: 'Logos, colours, type and brand assets',
-    benefit: 'Look cohesive everywhere customers meet you',
-    desc: 'A clear visual identity—logo, colour palette, typography, social graphics and stationery—packaged so your team uses it effortlessly.',
-    priceLabel: 'From $900',
+    benefit: 'Be recognised. Be remembered.',
+    desc: 'We create distinctive brand identities that communicate who you are, what you stand for and why customers should choose you.',
     icon: 'palette',
     img: 'img/services/branding.jpg',
     imgAlt: 'Tactile deep-navy, white, lilac and amber brand stationery and colour swatches on stone',
@@ -231,13 +220,13 @@ export const SERVICES = [
   },
   {
     slug: 'media-production',
-    group: 'found',
-    name: 'Media production',
+    group: 'content',
+    seo: 'Creative Content, Video & Product Visuals',
+    name: 'Creative Content Production',
     shortName: 'Media production',
     navDesc: 'Video, audio and visual brand assets',
-    benefit: 'Show your work clearly in seconds',
-    desc: 'Clean visual assets, short-form videos, edited clips and audio pieces shaped for your website, social channels and ads.',
-    priceLabel: 'Custom quotation',
+    benefit: 'Content that stops the scroll.',
+    desc: 'We transform ideas into compelling visual experiences: promotional graphics, product visuals, carousels, short-form videos and motion creatives, each designed with purpose.',
     icon: 'film',
     img: 'img/hero/hero-branding.jpg',
     imgAlt: 'Creative director reviewing visual layouts and media assets in natural studio daylight',
@@ -249,18 +238,17 @@ export const SERVICES = [
     deliverables: ['Creative brief and shot/format list', 'Edited short-form video, audio or graphic sequences', 'Web-optimised export sizes', 'Usage-ready files handed over on completion'],
     faqs: [
       { q: 'Can you edit footage our team records?', a: 'Yes. We can turn raw product clips or walkthroughs into crisp, captioned social videos.' },
-      { q: 'How is media production priced?', a: 'Quoted per project or bundled into ongoing monthly content tasks.' }
+      { q: 'How do you price content production?', a: 'Quoted per project or bundled into ongoing monthly content tasks.' }
     ]
   },
   {
     slug: 'automation',
-    group: 'smooth',
+    group: 'technology',
     name: 'Business automation',
     shortName: 'Automation',
     navDesc: 'CRM, follow-ups and workflow automation',
     benefit: 'Stop doing the same admin twice',
     desc: 'Connect your website forms, CRM, email and notifications so enquiries are filed, answered and followed up automatically.',
-    priceLabel: 'From $1,200',
     icon: 'workflow',
     img: 'img/automation-setup.webp',
     imgAlt: 'Laptop showing a connected new enquiry workflow diagram',
@@ -277,13 +265,12 @@ export const SERVICES = [
   },
   {
     slug: 'artificial-intelligence',
-    group: 'smooth',
+    group: 'technology',
     name: 'Artificial intelligence',
     shortName: 'AI assistants',
     navDesc: 'Chat assistants and smarter workflows',
     benefit: 'Answer customer questions day and night',
     desc: 'Practical AI chat assistants trained strictly on your business information to handle common queries and pass leads to your team.',
-    priceLabel: 'From $1,800',
     icon: 'bot',
     img: 'img/services/artificial-intelligence.jpg',
     imgAlt: 'Business owner helping a customer beside a clean AI chat assistant tablet displaying muted lilac bubbles',
@@ -300,13 +287,12 @@ export const SERVICES = [
   },
   {
     slug: 'tech-consulting',
-    group: 'smooth',
+    group: 'strategy',
     name: 'Tech consulting',
     shortName: 'Tech consulting',
     navDesc: 'Plain-English advice on technology choices',
     benefit: 'Make confident choices before you spend',
     desc: 'Straightforward technical guidance to help you pick the right software, audit your current stack or plan a safe AI rollout.',
-    priceLabel: 'Custom quotation',
     icon: 'compass',
     img: 'img/hero/hero-engineering.jpg',
     imgAlt: 'Senior technical advisor working calmly in a minimalist navy studio office',
@@ -319,114 +305,75 @@ export const SERVICES = [
     faqs: [
       { q: 'Do I have to build with Detaillz after consulting?', a: 'No. You own the written recommendations and can implement them with any team you choose.' }
     ]
-  }
-];
-
-export const PLANS = [
+  },
   {
-    id: 'starter',
-    name: 'Starter',
-    monthly: 500,
-    featured: false,
-    tagline: 'Keeps your site healthy and current.',
-    features: [
-      'Website care and updates',
-      'Hosting and domain management',
-      'Basic SEO upkeep',
-      '2 design tasks a month',
-      'Basic graphic design and branding',
-      'Email support'
+    slug: 'social-media',
+    group: 'social',
+    added: true, // not one of the 12 names on the homepage opening
+    seo: 'Social Media Management & Content Creation',
+    name: 'Social Media Management',
+    shortName: 'Social media',
+    navDesc: 'Planning, posts and publishing',
+    benefit: 'Stay visible. Stay relevant.',
+    desc: 'Build meaningful connections with your audience through consistent, engaging and strategically planned social media content.',
+    icon: 'mega',
+    img: 'img/services/mobile-apps.jpg',
+    imgAlt: 'Hands holding a phone showing a tidy feed of image tiles',
+    problem: 'Posting whenever there is a spare moment leaves gaps, mixed messages and a feed that does not look like your business.',
+    solution: 'From content planning to publishing and performance insights, we help your brand maintain a professional and engaging presence across relevant platforms.',
+    benefits: ['A steady presence without the evening scramble', 'One recognisable look and tone of voice', 'Clear insight into what your audience responds to'],
+    deliverables: ['Monthly content strategy and calendar', 'Strategic content writing', 'Post, carousel and story design', 'Publishing on the platforms you use', 'Plain-language performance insights'],
+    faqs: [
+      { q: 'Which platforms do you manage?', a: 'The ones your customers actually use. We agree the right mix with you before we begin.' },
+      { q: 'Do we approve posts first?', a: 'Yes. Nothing goes live under your name until you have approved it.' },
+      { q: 'Can you follow our existing brand guidelines?', a: 'Yes. We can work within your guidelines or help you refresh them.' }
     ]
   },
   {
-    id: 'growth',
-    name: 'Growth',
-    monthly: 1200,
-    featured: true,
-    tagline: 'Everything in Starter, plus:',
-    features: [
-      'Social media management',
-      'Monthly SEO improvements',
-      '6 design and content tasks a month',
-      'E-commerce or booking tweaks',
-      'Monthly newsletter',
-      'Full graphic design and branding',
-      'Priority support'
+    slug: 'strategy',
+    group: 'strategy',
+    added: true,
+    seo: 'Digital Strategy & Market Intelligence',
+    name: 'Strategy & Market Intelligence',
+    shortName: 'Strategy',
+    navDesc: 'Research, positioning and planning',
+    benefit: 'Better insights. Smarter decisions.',
+    desc: 'Understand your market, discover opportunities and position your brand with confidence.',
+    icon: 'compass',
+    img: 'img/tablet.webp',
+    imgAlt: 'Hands reviewing market charts on a tablet over a purple desk',
+    conceptId: 'crumb',
+    problem: 'Without a clear view of the market, it is easy to copy competitors, spread a budget thin and hope something works.',
+    solution: 'We combine market research, competitor insights and strategic planning to help your business communicate more effectively and stand apart from the competition.',
+    benefits: ['Know where you stand before you spend', 'A position your competitors cannot easily copy', 'Priorities your whole team can follow'],
+    deliverables: ['Market and audience research', 'Competitor insights', 'Brand positioning and key messages', 'A prioritised digital plan', 'A walkthrough with your team'],
+    faqs: [
+      { q: 'Do we have to carry out the plan with you?', a: 'No. The written plan is yours to use with any team you choose.' },
+      { q: 'What do you need from us to begin?', a: 'A conversation about your business, your customers and what you want to achieve.' }
     ]
   },
   {
-    id: 'scale',
-    name: 'Scale',
-    monthly: 2500,
-    featured: false,
-    tagline: 'Everything in Growth, plus:',
-    features: [
-      'Paid ads management',
-      'Automation and AI workflows',
-      'Unlimited task requests, one at a time',
-      'Monthly strategy call',
-      'Dedicated account manager',
-      'Advanced and local SEO',
-      'Email campaigns and automation',
-      'Priority and phone support'
+    slug: 'technology-support',
+    group: 'technology',
+    added: true,
+    seo: 'Technology Solutions & Ongoing Digital Support',
+    name: 'Technology & Digital Support',
+    shortName: 'Technology support',
+    navDesc: 'Care, hosting and time-saving tools',
+    benefit: 'Technology that works for your business.',
+    desc: 'Simplify your digital journey with practical technology solutions and ongoing support.',
+    icon: 'server',
+    img: 'img/services/web-hosting.jpg',
+    imgAlt: 'Symmetrical navy server corridor lit by white strip lights',
+    conceptId: 'workflow',
+    problem: 'Websites, domains, email and everyday tools often sit with different providers, so small problems take days to solve.',
+    solution: 'We help businesses maintain, improve and adapt their digital presence as their needs evolve, with one team looking after the details.',
+    benefits: ['One team to ask when something needs attention', 'Less repeated admin for your staff', 'A digital presence that keeps up with your business'],
+    deliverables: ['Website care, updates and backups', 'Hosting and domain management', 'Automated enquiry handling and follow-ups', 'Customer chat assistants', 'Ongoing support from a real person'],
+    faqs: [
+      { q: 'Can you support a website you did not build?', a: 'Usually, yes. We review it first and tell you plainly what is possible.' },
+      { q: 'Can we keep our current hosting provider?', a: 'Yes. We can work with your existing provider or help you move.' }
     ]
-  }
-];
-
-export const PACKAGES = [
-  {
-    id: 'launch-website',
-    serviceSlug: 'websites',
-    name: 'Launch website',
-    price: 'From $1,500',
-    img: 'img/services/websites.jpg',
-    desc: 'A complete website for your business, ready to take enquiries from day one.',
-    bullets: ['Custom responsive design, up to 7 pages', 'Contact and enquiry forms', 'Basic SEO and analytics', 'Training and handover']
-  },
-  {
-    id: 'online-store',
-    serviceSlug: 'ecommerce',
-    name: 'Online store',
-    price: 'From $3,500',
-    img: 'img/services/ecommerce.jpg',
-    desc: 'A shop that is set up, stocked and ready to sell, with your team trained to run it.',
-    bullets: ['Store design and setup', 'Payment and shipping setup', 'Up to 50 products added', 'Order notification emails', 'Training and handover']
-  },
-  {
-    id: 'local-seo-boost',
-    serviceSlug: 'seo',
-    name: 'Local SEO boost',
-    price: 'From $800',
-    img: 'img/services/seo.jpg',
-    desc: 'Show up when people nearby search for what you do.',
-    bullets: ['SEO audit', 'Google Business Profile setup', 'Local listings', 'On-page fixes for key pages', 'Action plan']
-  },
-  {
-    id: 'brand-starter',
-    serviceSlug: 'branding',
-    name: 'Brand starter',
-    price: 'From $900',
-    img: 'img/services/branding.jpg',
-    desc: 'One clear look for your business, from the logo to the business card.',
-    bullets: ['Logo design', 'Colour and font guide', 'Social profile graphics', 'Business card design', 'Source files']
-  },
-  {
-    id: 'automation-setup',
-    serviceSlug: 'automation',
-    name: 'Automation setup',
-    price: 'From $1,200',
-    img: 'img/automation-setup.webp',
-    desc: 'Hand repeat jobs to tools that never forget, and keep the decisions for yourself.',
-    bullets: ['Process review', 'Up to 3 automated workflows', 'Tool integration', 'Documentation', 'Team training']
-  },
-  {
-    id: 'ai-chat-assistant',
-    serviceSlug: 'artificial-intelligence',
-    name: 'AI chat assistant',
-    price: 'From $1,800',
-    img: 'img/services/artificial-intelligence.jpg',
-    desc: 'An assistant that answers customers around the clock, using your own business knowledge.',
-    bullets: ['Knowledge base built from your content', 'Website chat widget', 'Lead capture to email or CRM', 'Testing and tuning', '30 days of support']
   }
 ];
 

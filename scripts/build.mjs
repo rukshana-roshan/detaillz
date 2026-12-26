@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { SITE, ICONS, SERVICE_GROUPS, SERVICES, PLANS, PACKAGES, PROJECTS, PORTFOLIO_PROJECTS, ARTICLES } from './data.mjs';
+import { SITE, ICONS, SERVICES, PROJECTS, PORTFOLIO_PROJECTS, ARTICLES } from './data.mjs';
+import { EXPERTISE, WHY, PROCESS, SOLUTIONS, FAQS, STANDARDS } from './content.mjs';
 import crypto from 'node:crypto';
 import { layout, esc, orgSchema, breadcrumbSchema, ctaBand } from './templates.mjs';
 
@@ -16,28 +17,73 @@ const versioned = rel => `${rel}?v=${crypto.createHash('md5').update(fs.readFile
 
 const checkLi = txt => `<li>${ICONS.check}<span>${esc(txt)}</span></li>`;
 
-// ---- Shared Plan Cards Builder ----
-function renderPlans(base = '') {
-  return PLANS.map(p => `
-    <div class="card tilt${p.featured ? ' pick' : ''}">
-      <div class="row1">
-        <h3>${esc(p.name)}</h3>
-        ${p.featured ? '<span class="badge amber diamond">Most popular</span>' : ''}
-      </div>
-      <p class="amt" data-month="${p.monthly}">$${p.monthly.toLocaleString('en-US')}</p>
-      <p class="per">per month</p>
-      <p class="save-note" aria-live="polite"></p>
-      <p class="desc">${esc(p.tagline)}</p>
-      <ul>${p.features.map(checkLi).join('')}</ul>
-      <a class="btn${p.featured ? '' : ' second'}" href="${base}contact.html?plan=${p.id}">Start with ${esc(p.name)}${p.featured ? ' ' + ICONS.arrow : ''}</a>
-    </div>`).join('');
-}
+const area = id => EXPERTISE.find(e => e.id === id);
+const service = slug => SERVICES.find(x => x.slug === slug);
 
-// ---- Shared Full-Bleed Editorial Service Photo ----
-function serviceVisual(s, base = '') {
-  const isWorkflow = s.slug === 'automation';
-  return `<div class="svc-vis${isWorkflow ? ' is-contain' : ''}"><img src="${base}${s.img}" alt="${esc(s.imgAlt)}" loading="lazy" width="800" height="600"></div>`;
-}
+const crumbs = (...trail) => ({
+  html: (base = '') => `<p class="crumbs"><a href="${base}index.html">Home</a> ${trail.map(([n, u]) => `<span aria-hidden="true">/</span> ${u ? `<a href="${base}${u}">${esc(n)}</a>` : esc(n)}`).join(' ')}</p>`
+});
+
+const faqSchemaFor = list => ({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: list.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } }))
+});
+
+const faqSection = (list, heading = 'Questions, answered', id = 'faq') => `
+<section class="sec" id="${id}" aria-labelledby="h-${id}">
+  <div class="wrap faq">
+    <div data-r><h2 id="h-${id}">${esc(heading)}</h2><p>Something else on your mind? Email <a href="mailto:${SITE.email}">${SITE.email}</a>.</p></div>
+    <div class="qa" data-r>${list.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
+  </div>
+</section>`;
+
+// Photo shown through the Detaillz symbol, with the centre tile left solid
+const symbolPhoto = (src, alt, base = '') => `<div class="sym-photo" data-r><img src="${base}${src}" alt="${esc(alt)}" width="660" height="660" loading="lazy"><span aria-hidden="true"></span></div>`;
+
+// Launch / Growth / Elevate: groupings only, every price is a proposal
+const solutionCards = (base = '', full = false) => `<div class="sol-grid" data-r>
+      ${SOLUTIONS.map(p => `<article class="sol sol-${p.id}" id="${p.id}">
+        <p class="sol-who">${esc(p.who)}</p>
+        <h3>${esc(p.name)}</h3>
+        <p class="sol-promise">${esc(p.promise)}</p>
+        ${full ? `<p>${esc(p.fit)}</p>` : ''}
+        <ul>${p.items.map(checkLi).join('')}</ul>
+        <a class="btn${p.id === 'growth' ? '' : ' second'}" href="${base}contact.html?package=${p.id}">Request a quote</a>
+      </article>`).join('')}
+    </div>`;
+
+const whySection = () => `
+<section class="sec" id="why" aria-labelledby="h-why">
+  <div class="wrap in-why">
+    <h2 id="h-why" data-r>Why Detaillz?</h2>
+    <dl data-r>${WHY.map(([t, d]) => `<div><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join('')}</dl>
+  </div>
+</section>`;
+
+// Five real steps in order; js/inside.js lights them up as the section scrolls past
+const processSection = (heading = 'From idea to impact') => `
+<section class="sec ink in-process" id="process" aria-labelledby="h-process" data-steps>
+  <div class="wrap">
+    <h2 id="h-process" data-r>${esc(heading)}</h2>
+    <ol>${PROCESS.map(p => `<li><i aria-hidden="true"></i><h3>${esc(p.name)}</h3><p>${esc(p.text)}</p></li>`).join('')}</ol>
+  </div>
+</section>`;
+
+const portfolioCard = p => `
+    <article class="pf-card">
+      <a class="pf-media" href="${esc(p.liveUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Open ${esc(p.title)} live">
+        <img src="${p.img}" alt="${esc(p.alt)}" width="640" height="360" loading="eager" decoding="async">
+      </a>
+      <div class="pf-body">
+        <span class="pf-cat">${esc(p.category)}</span>
+        <h3>${esc(p.title)}</h3>
+        <p>${esc(p.desc)}</p>
+        <div class="pf-links">
+          <a class="more" href="${esc(p.liveUrl)}" target="_blank" rel="noopener noreferrer">View live</a>
+        </div>
+      </div>
+    </article>`;
 
 // =========================================================================
 // 1. HOMEPAGE (index.html)
@@ -55,7 +101,7 @@ const buildIndex = () => {
 <section class="open" id="open" aria-labelledby="hero-title">
   <div class="open-stage">
     <div class="open-title">
-      ${driftRow(SERVICES)}
+      ${driftRow(SERVICES.filter(x => !x.added))}
       <h1 id="hero-title"><span class="sr">Detaillz: </span>
         <svg class="open-logo" viewBox="210 100 785 684" aria-hidden="true">
           <defs><clipPath id="word-clip"><rect x="200" y="590" width="800" height="190"/></clipPath></defs>
@@ -103,33 +149,29 @@ const buildIndex = () => {
   </div>
 </section>`;
 
-  const pulseImpact = `
-<section class="pulse-impact" id="impact" aria-labelledby="h-impact">
+  const intro = `
+<section class="sec in-intro" id="impact" aria-labelledby="h-impact">
   <div class="wrap">
-    <div class="pulse-sec-head" data-r>
-      <h2 id="h-impact">how we work in principle</h2>
-      <a class="btn" href="about.html">about us</a>
-    </div>
-    <div class="pulse-stats" data-r>
-      <div class="pulse-stat"><strong>clear</strong><span>written pricing first</span></div>
-      <div class="pulse-stat"><strong>direct</strong><span>one person answers</span></div>
-      <div class="pulse-stat"><strong>owned</strong><span>you keep what we build</span></div>
-      <div class="pulse-stat"><strong>12</strong><span>integrated services</span></div>
+    <h2 class="in-big" id="h-impact" data-r>Beyond ordinary.<br>Built for impact.</h2>
+    <div class="in-intro-copy" data-r>
+      <p class="lead">We are Detaillz, a creative digital studio where strategy, design and technology come together to build brands that stand out, connect with people and move businesses forward.</p>
+      <p>From your first impression to your next big milestone, we handle the details that make the difference.</p>
+      <div class="btns">
+        <a class="btn lg" href="contact.html">Start your project</a>
+        <a class="btn second lg" href="services.html">Discover our services</a>
+      </div>
     </div>
   </div>
 </section>`;
 
-  const pulseBrandBand = `
+  const brandBand = `
 <section class="pulse-brand-band" aria-labelledby="h-brand-band">
   <div class="wrap pulse-brand-grid">
     <div class="pulse-brand-copy" data-r>
-      <p class="label" style="color:var(--mint);margin-bottom:10px">The Detaillz Ecosystem</p>
-      <h2 id="h-brand-band">One connected studio.</h2>
-      <p>Your website, brand, content, automation and AI assistants — designed as one calm system instead of disconnected freelancers and guessing games.</p>
-      <div class="btns">
-        <a class="btn lg" href="studio.html">Explore the tools ${ICONS.arrow}</a>
-        <a class="btn second lg" href="build.html">Build your project</a>
-      </div>
+      <h2 id="h-brand-band">Your business deserves more than just a digital presence.</h2>
+      <p>It deserves an identity that people remember. Content that people connect with. Experiences that turn interest into action.</p>
+      <p>We bring everything together under one roof, giving you the creative direction, digital solutions and marketing support you need to grow with confidence.</p>
+      <p class="in-vow">You focus on your business. We handle the details.</p>
     </div>
     <div class="dtz-mosaic-wrap" data-r aria-hidden="true">
       <div class="dtz-mosaic">
@@ -143,334 +185,87 @@ const buildIndex = () => {
   </div>
 </section>`;
 
-  const ticker = `
-<div class="ticker-band" id="promise-ticker" aria-label="Detaillz core standards">
-  <div class="wrap ticker-wrap">
-    <div class="ticker-viewport">
-      <div class="ticker-track">
-        <span>Written pricing before work starts</span>
-        <span>One person who answers</span>
-        <span>You own what we build</span>
-        <span>Human approval on AI</span>
-        <span>12 integrated services</span>
-        <span>No hidden setup fees</span>
-        <span>Written pricing before work starts</span>
-        <span>One person who answers</span>
-        <span>You own what we build</span>
-        <span>Human approval on AI</span>
-        <span>12 integrated services</span>
-        <span>No hidden setup fees</span>
-      </div>
-    </div>
-    <button type="button" class="ticker-ctrl" data-ticker-toggle aria-pressed="false" aria-label="Pause banner motion">Pause</button>
-  </div>
-</div>`;
-
-  const spotlightSlugs = ['websites', 'ecommerce', 'branding', 'seo', 'automation', 'artificial-intelligence'];
-  const spotlightList = spotlightSlugs.map(slug => SERVICES.find(s => s.slug === slug)).filter(Boolean);
-  const spotlight = `
-<section class="sec tour" id="capabilities" aria-labelledby="h-cap">
-  <div class="wrap tour-stage">
-    <div class="head" data-r>
-      <div><p class="label">Core capabilities</p><h2 id="h-cap">Built as one connected system</h2></div>
-      <div class="side"><a class="more" href="services.html">Browse all 12 services ${ICONS.arrow}</a></div>
-    </div>
-    <div class="cap-spot" id="cap-spotlight" data-r>
-      <div class="cap-tabs" role="tablist" aria-label="Core studio capabilities">
-        ${spotlightList.map((s, idx) => `
-          <button type="button" class="cap-tab" role="tab" data-cap-tab="${s.slug}" aria-selected="${idx === 0}" tabindex="${idx === 0 ? 0 : -1}">
-            <span class="c-num">0${idx + 1}</span>
-            <span><span class="c-title">${esc(s.shortName)}</span><span class="c-sub">${esc(s.priceLabel)}</span></span>
-            ${ICONS.arrow}
-          </button>`).join('')}
-      </div>
-      <div class="cap-stage">
-        ${spotlightList.map((s, idx) => `
-          <div class="cap-panel${idx === 0 ? ' is-active' : ''}" role="tabpanel" data-cap-panel="${s.slug}" ${idx === 0 ? '' : 'hidden'}>
-            <div class="cap-panel-vis${s.slug === 'media-production' ? ' dark' : ''}${s.img.includes('automation-setup') ? ' is-contain' : ''}">
-              <img src="${s.img}" alt="${esc(s.imgAlt)}" width="760" height="520" loading="lazy">
-            </div>
-            <div class="cap-panel-body">
-              <div class="cap-panel-head">
-                <h3>${esc(s.name)}</h3>
-                <span class="badge">${esc(s.priceLabel)}</span>
-              </div>
-              <p class="lead">${esc(s.desc)}</p>
-              <ul class="cap-delivs">${s.deliverables.slice(0, 4).map(d => `<li>${ICONS.check}<span>${esc(d)}</span></li>`).join('')}</ul>
-              <div class="cap-panel-foot">
-                <a class="more" href="services/${s.slug}.html">View full service ${ICONS.arrow}</a>
-                <a class="btn sm" href="build.html?service=${s.slug}">Add to project estimate</a>
-              </div>
-            </div>
-          </div>`).join('')}
-      </div>
-    </div>
-  </div>
-</section>`;
-
-  const paths = `
-<section class="sec paper" aria-labelledby="h-paths">
+  const services = `
+<section class="sec" id="services-overview" aria-labelledby="h-svcs">
   <div class="wrap">
-    <div class="head" data-r>
-      <div><p class="label">Two paths in</p><h2 id="h-paths">Two ways to grow. One team behind you.</h2><p class="lead">Whether you want a trusted team running your digital growth or want to inspect the autonomous tools yourself.</p></div>
+    <div class="in-head" data-r>
+      <h2 id="h-svcs">What we do</h2>
+      <a class="more" href="services.html">Explore our services ${ICONS.arrow}</a>
     </div>
-    <div class="paths" data-r>
-      <div class="card path ink tilt">
-        <span class="path-tag">Path B · Business owners</span>
-        <h3>Let us run your digital growth.</h3>
-        <p>More customers, less hassle. We build and run the essentials while you approve the decisions that matter.</p>
-        <ul>
-          ${checkLi('Get a professional, fast website you own')}
-          ${checkLi('Attract more customers with local search & content')}
-          ${checkLi('Improve your brand identity consistently')}
-          ${checkLi('Automate repetitive enquiries and follow-ups')}
-          ${checkLi('Approve important decisions before anything publishes')}
-        </ul>
-        <a class="btn lg" href="contact.html">Get a free estimate ${ICONS.arrow}</a>
-      </div>
-      <div class="card path tilt">
-        <span class="path-tag">Path A · Builders and tech leads</span>
-        <h3>Explore autonomous AI tools.</h3>
-        <p>Real workflows you can inspect. Preview our upcoming workspace, Detaillz Studio, built around approval gates and ownership.</p>
-        <ul>
-          ${checkLi('Explore autonomous AI workflows and chat assistants')}
-          ${checkLi('Inspect an interactive product demonstration')}
-          ${checkLi('Discover Detaillz Studio (currently in development)')}
-          ${checkLi('Preview white-label contract & WCAG contrast logic')}
-        </ul>
-        <a class="btn second lg" href="studio.html">Explore the tools ${ICONS.arrow}</a>
-      </div>
+    <div class="bento">
+      ${EXPERTISE.map(e => `<a class="bx bx-${e.id}" href="services/${e.page}.html" data-tile>
+        <img src="${e.img}" alt="" width="1152" height="864" loading="lazy">
+        <span class="bx-body">
+          <strong class="bx-name">${esc(e.name)}</strong>
+          <span class="bx-line">${esc(e.line)}</span>
+          <span class="bx-more"><span>${e.points.slice(0, 4).map(p => `<span>${esc(p)}</span>`).join('')}</span></span>
+        </span>
+      </a>`).join('')}
     </div>
   </div>
 </section>`;
 
-  const servicesDirectory = `
-<section class="sec paper" id="services-overview" aria-labelledby="h-svcs">
-  <div class="wrap">
-    <div class="head" data-r>
-      <div><p class="label">Services</p><h2 id="h-svcs">Twelve services, one calm team</h2><p class="lead">Clear outcomes without technical jargon. Start with one service or combine several inside our project configurator.</p></div>
-      <div class="side"><a class="btn second" href="build.html">Build your project ${ICONS.arrow}</a></div>
-    </div>
-
-    <div class="dir" data-r>
-      ${SERVICE_GROUPS.map(g => `<div class="dir-col">
-        <h3><a href="services.html#${g.id}">${esc(g.title)}</a></h3>
-        <p>${esc(g.desc)}</p>
-        <ul>${SERVICES.filter(x => x.group === g.id).map(x => `<li><a href="services/${x.slug}.html"><span>${esc(x.shortName)}</span><span class="dir-price">${esc(x.priceLabel)}</span></a></li>`).join('')}</ul>
-      </div>`).join('')}
-    </div>
-
-    <div class="engage-grid" data-r>
-      <div class="engage-card">
-        <div class="e-top"><h3>Fixed one-off scope</h3><span class="badge">From $800</span></div>
-        <p>Ideal for a defined launch — a new website, online store, brand kit, local SEO boost, automation setup or AI assistant — quoted in writing before we start.</p>
-        <a class="more" href="pricing.html#packages">Compare one-off packages ${ICONS.arrow}</a>
-      </div>
-      <div class="engage-card is-dark">
-        <div class="e-top"><h3>Monthly growth partner</h3><span class="badge amber diamond">From $500/mo</span></div>
-        <p>One calm team keeping your website, SEO, design, content and workflows moving every month. No contract, no setup fee, and 15% off yearly billing.</p>
-        <a class="more" href="pricing.html#plans">Compare monthly plans ${ICONS.arrow}</a>
-      </div>
+  const human = `
+<section class="sec paper" aria-labelledby="h-human">
+  <div class="wrap in-split">
+    ${symbolPhoto('img/symbol-studio.jpg', 'Studio lead working at a laptop in a calm navy-panelled room')}
+    <div data-r>
+      <h2 id="h-human">Human creativity. Intelligent technology.</h2>
+      <p class="lead">Great work begins with understanding people.</p>
+      <p>We combine human creativity with intelligent technology to deliver thoughtful strategies, compelling visuals and efficient digital solutions.</p>
+      <p>Technology enhances our capabilities. Creativity gives our work meaning. Attention to detail brings everything together.</p>
+      <p>The result? Digital experiences designed around your business, not generic templates.</p>
+      <a class="more" href="approach.html">See how we work ${ICONS.arrow}</a>
     </div>
   </div>
 </section>`;
 
-  const journey = `
-<section class="sec ink arch-grid" aria-labelledby="h-journey">
-  <div class="wrap">
-    <div class="head" data-r>
-      <div><p class="label">Digital growth journey</p><h2 id="h-journey">Four connected stages. Fewer gaps.</h2><p class="lead">Click any stage below to see how Detaillz connects discovery, trust, conversion and retention into one system.</p></div>
-    </div>
-    <div id="journey-interactive" data-r>
-      <div class="j-stepper" role="group" aria-label="Digital growth journey stages">
-        <button type="button" class="j-step-btn is-active" data-stage-btn="1" aria-pressed="true"><span>01</span><strong>Get found</strong></button>
-        <button type="button" class="j-step-btn" data-stage-btn="2" aria-pressed="false"><span>02</span><strong>Win trust</strong></button>
-        <button type="button" class="j-step-btn" data-stage-btn="3" aria-pressed="false"><span>03</span><strong>Make it easy</strong></button>
-        <button type="button" class="j-step-btn" data-stage-btn="4" aria-pressed="false"><span>04</span><strong>Keep them</strong></button>
-      </div>
-      <div class="j-detail" id="journey-detail" aria-live="polite">
-        <div class="j-detail-top">
-          <span class="j-num">01</span>
-          <div>
-            <h3>Get found</h3>
-            <p class="lead">Help nearby and ready-to-buy customers discover your business cleanly—before they ever hear your name.</p>
-          </div>
-        </div>
-        <ul class="j-detail-grid">
-          <li>${ICONS.check}<span>Technical &amp; local SEO foundations</span></li>
-          <li>${ICONS.check}<span>Google Business Profile optimisation</span></li>
-          <li>${ICONS.check}<span>Targeted paid campaigns (Scale plan)</span></li>
-          <li>${ICONS.check}<span>Consistent listings &amp; search structure</span></li>
-        </ul>
-        <div class="j-detail-foot">
-          <a class="more" style="color:var(--mint)" href="services/seo.html">Explore SEO &amp; visibility ${ICONS.arrow}</a>
-          <a class="btn second sm" href="build.html">Configure your stack</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>`;
-
-  const renderPortfolioCard = p => `
-    <article class="pf-card">
-      <a class="pf-media" href="${esc(p.liveUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Open ${esc(p.title)} live demo">
-        <img src="${p.img}" alt="${esc(p.alt)}" width="640" height="360" loading="eager" decoding="async">
-      </a>
-      <div class="pf-body">
-        <span class="pf-cat">${esc(p.category)}</span>
-        <h3>${esc(p.title)}</h3>
-        <p>${esc(p.desc)}</p>
-        <div class="pf-tags">${p.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>
-        <div class="pf-links">
-          <a class="more" href="${esc(p.liveUrl)}" target="_blank" rel="noopener noreferrer">View live ↗</a>
-          ${p.repoUrl ? `<a class="pf-repo" href="${esc(p.repoUrl)}" target="_blank" rel="noopener noreferrer">GitHub</a>` : ''}
-        </div>
-      </div>
-    </article>`;
-
-  const portfolioCarousel = `
+  const work = `
 <section class="sec pf-sec pf-light" id="portfolio-carousel" aria-labelledby="h-pf">
   <div class="wrap">
-    <div class="head" data-r>
+    <div class="in-head" data-r>
       <div>
-        <p class="label">Portfolio projects</p>
-        <h2 id="h-pf">Built projects &amp; live demos</h2>
-        <p class="lead">Web, e-commerce, full-stack and AI projects from Rukshana’s portfolio. Hover to pause, then open any of them live.</p>
+        <h2 id="h-pf">Work that speaks for itself</h2>
+        <p class="lead">Every brand has a story. Every project has a purpose. Open any of these and explore it live.</p>
       </div>
+      <a class="more" href="work.html">Explore our portfolio ${ICONS.arrow}</a>
     </div>
   </div>
   <div class="pf-viewport" id="pf-viewport" aria-label="Automatic horizontal project carousel">
     <div class="pf-track" id="pf-track">
-      ${PORTFOLIO_PROJECTS.map(renderPortfolioCard).join('')}
-      ${PORTFOLIO_PROJECTS.map(renderPortfolioCard).join('')}
+      ${PORTFOLIO_PROJECTS.map(portfolioCard).join('')}
+      ${PORTFOLIO_PROJECTS.map(portfolioCard).join('')}
     </div>
   </div>
 </section>`;
 
-  const workPreview = `
-<section class="sec" aria-labelledby="h-work">
+  const packages = `
+<section class="sec paper" id="packages" aria-labelledby="h-packages">
   <div class="wrap">
-    <div class="head" data-r>
-      <div><p class="label">Concept work</p><h2 id="h-work">Concept work, shown honestly</h2><p class="lead">Every business shown below is fictional—created to demonstrate our design, UX and workflow standards until client projects are authorised for publication.</p></div>
-      <div class="side"><a class="more" href="work.html">Filter all concept work ${ICONS.arrow}</a></div>
+    <div class="in-head in-head-top" data-r>
+      <h2 id="h-packages">Your goals. Your business. Your solution.</h2>
+      <div>
+        <p class="lead">Whether you are launching something new, refreshing an established brand or strengthening your digital presence, we are here to support your next step.</p>
+        <p>No two businesses are the same, so every solution is shaped around your objectives, requirements and budget.</p>
+      </div>
     </div>
-    <ul class="work">
-      ${PROJECTS.map(pr => `
-        <li class="${pr.size}" data-r>
-          <a class="shot tilt" href="work.html#case-${pr.id}">
-            <span class="pic${pr.img.includes('automation-setup') ? ' is-contain' : ''}"><img${pr.isScreen ? ' class="screen"' : ''} src="${pr.img}" alt="${esc(pr.alt)}" loading="lazy" width="900" height="720"></span>
-          </a>
-          <div class="cap">
-            <div><h3>${esc(pr.name)}</h3><p>${esc(pr.subtitle)}</p></div>
-            <span class="badge amber diamond">Concept</span>
-          </div>
-        </li>`).join('')}
-    </ul>
+    ${solutionCards()}
+    <p class="sol-foot" data-r>Not sure which one fits? Tell us where you are today and where you want to go. <a href="contact.html">Request a custom proposal</a></p>
   </div>
 </section>`;
 
-  const featuredCase = `
-<section class="sec paper" aria-labelledby="h-case">
-  <div class="wrap">
-    <div class="head" data-r>
-      <div><p class="label">Concept case study</p><h2 id="h-case">How we approach a brief</h2><p class="lead">From problem to measurement strategy. Zero fabricated metrics or invented outcomes.</p></div>
-      <div class="side"><a class="more" href="work.html#case-oak">See all case studies ${ICONS.arrow}</a></div>
-    </div>
-    <article class="case" data-r>
-      <div class="shot"><span class="pic"><img src="img/services/websites.jpg" alt="Designer and client collaborating over a responsive website for Oak &amp; Alder" loading="lazy" width="900" height="675"></span></div>
-      <div class="body">
-        <span class="badge amber diamond">Concept study · Fictional interior design studio</span>
-        <h3>Oak &amp; Alder: a website that books home visits</h3>
-        <dl>
-          <div><dt>The brief</dt><dd>${esc(PROJECTS[0].brief)}</dd></div>
-          <div><dt>Our approach</dt><dd>${esc(PROJECTS[0].approach)}</dd></div>
-          <div><dt>Deliverables</dt><dd><ul>${PROJECTS[0].deliverables.map(d => `<li>${esc(d)}</li>`).join('')}</ul></dd></div>
-          <div><dt>Measurement plan</dt><dd>${esc(PROJECTS[0].measure)}</dd></div>
-        </dl>
-        <a class="btn second" href="build.html?service=websites">Configure a similar website ${ICONS.arrow}</a>
-      </div>
-    </article>
-  </div>
-</section>`;
-
-  const pulseCases = `
-<section aria-labelledby="h-work" id="pulse-case-switcher">
-  <div class="sec" style="padding-block:clamp(48px,5vw,68px) 28px">
-    <div class="wrap">
-      <div class="pulse-sec-head" style="margin-bottom:0" data-r>
-        <h2 id="h-work">concept work, shown honestly</h2>
-        <a class="btn" href="work.html">all concept work</a>
-      </div>
-    </div>
-  </div>
-  <div class="pulse-cases-band">
-    <div class="wrap">
-      <div class="pulse-case-grid" id="pulse-case-panel" role="tabpanel" aria-live="polite">
-        <div class="pulse-case-media" id="pc-media">
-          <img id="pc-img" src="${PROJECTS[0].img}" alt="${esc(PROJECTS[0].alt)}" width="900" height="675" loading="lazy">
-        </div>
-        <div class="pulse-case-copy">
-          <span class="badge dark-soft" id="pc-badge">concept study · ${esc(PROJECTS[0].industryLabel)}</span>
-          <h3 id="pc-title">${esc(PROJECTS[0].name)}: ${esc(PROJECTS[0].subtitle)}</h3>
-          <p id="pc-brief">${esc(PROJECTS[0].brief)}</p>
-          <ul id="pc-delivs">${PROJECTS[0].deliverables.slice(0, 3).map(d => `<li>${ICONS.check}<span>${esc(d)}</span></li>`).join('')}</ul>
-          <a class="btn" id="pc-link" href="work.html#case-${PROJECTS[0].id}">view full concept brief</a>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="pulse-case-selectors-wrap">
-    <div class="wrap">
-      <div class="pulse-case-selectors" role="tablist" aria-label="Switch featured concept project">
-        ${PROJECTS.map((pr, i) => `
-          <button type="button" class="pulse-case-tab" role="tab" data-case-id="${pr.id}" aria-selected="${i === 0 ? 'true' : 'false'}">
-            ${esc(pr.name)}
-            <span>${esc(pr.industryLabel)}</span>
-          </button>`).join('')}
-      </div>
-      <script type="application/json" id="pulse-cases-data">${JSON.stringify(PROJECTS.map(p => ({ id: p.id, name: p.name, subtitle: p.subtitle, industryLabel: p.industryLabel, brief: p.brief, img: p.img, alt: p.alt, isWorkflow: p.img.includes('automation-setup'), delivs: p.deliverables.slice(0, 3) })))}</script>
-    </div>
-  </div>
-</section>`;
-
-  const pulsePillars = `
-<section class="pulse-pillars" aria-label="Core studio pillars">
-  <div class="wrap pulse-pillars-grid" data-r>
-    <div class="pulse-pillar">
-      <span class="pulse-pillar-ico">${ICONS.receipt}</span>
-      <h3>clear pricing</h3>
-      <p>Written scope and price agreed before work starts — never surprise invoices.</p>
-    </div>
-    <div class="pulse-pillar">
-      <span class="pulse-pillar-ico">${ICONS.user}</span>
-      <h3>one person answers</h3>
-      <p>Talk directly to the team building your work, not a ticket queue.</p>
-    </div>
-    <div class="pulse-pillar">
-      <span class="pulse-pillar-ico">${ICONS.key}</span>
-      <h3>you own what we build</h3>
-      <p>Websites, brand files and final deliverables belong to you once paid.</p>
-    </div>
-    <div class="pulse-pillar">
-      <span class="pulse-pillar-ico">${ICONS.shield}</span>
-      <h3>human approval</h3>
-      <p>AI handles routine preparation; real people approve what goes live.</p>
-    </div>
-  </div>
-</section>`;
-
-  const pulseInsights = `
+  const insights = `
 <section class="sec" aria-labelledby="h-insights">
   <div class="wrap">
-    <div class="pulse-sec-head" data-r>
-      <h2 id="h-insights">where practical guides meet real business</h2>
-      <a class="btn" href="blog.html">all articles</a>
+    <div class="in-head" data-r>
+      <h2 id="h-insights">Insights for your business</h2>
+      <a class="more" href="blog.html">All insights ${ICONS.arrow}</a>
     </div>
     <div class="pulse-asym" data-r>
       <a class="pulse-asym-feature" href="${ARTICLES[0].slug}">
         <div class="pf-img"><img src="${ARTICLES[0].img}" alt="${esc(ARTICLES[0].alt)}" width="720" height="450" loading="lazy"></div>
         <div class="pf-txt">
-          <span class="pulse-meta">${esc(ARTICLES[0].category)} · ${esc(ARTICLES[0].readTime)}</span>
+          <span class="pulse-meta">${esc(ARTICLES[0].category)}, ${esc(ARTICLES[0].readTime)}</span>
           <h3>${esc(ARTICLES[0].title)}</h3>
           <p>${esc(ARTICLES[0].desc)}</p>
         </div>
@@ -480,7 +275,7 @@ const buildIndex = () => {
           <a class="pulse-asym-row" href="${a.slug}">
             <div class="pr-img${a.img.includes('automation-setup') ? ' is-contain' : ''}"><img src="${a.img}" alt="${esc(a.alt)}" width="400" height="300" loading="lazy"></div>
             <div>
-              <span class="pulse-meta">${esc(a.category)} · ${esc(a.readTime)}</span>
+              <span class="pulse-meta">${esc(a.category)}, ${esc(a.readTime)}</span>
               <h3>${esc(a.title)}</h3>
               <p>${esc(a.desc)}</p>
             </div>
@@ -490,123 +285,31 @@ const buildIndex = () => {
   </div>
 </section>`;
 
-  const studioPreview = `
-<section class="sec paper" aria-labelledby="h-studio">
-  <div class="wrap studio-split">
-    <div class="txt" data-r>
-      <span class="badge amber">in development · interactive demo</span>
-      <h2 id="h-studio">detaillz studio</h2>
-      <p class="lead">Business owners approve what matters, and the routine runs itself.</p>
-      <p>Explore our interactive product demonstration showing content calendars, approval workflows, lead CRM, reporting structure and white-label theme presets—clearly using sample data.</p>
-      <div class="btns">
-        <a class="btn lg" href="studio.html">open interactive demo</a>
-        <a class="btn second lg" href="contact.html#need-studio">request early access</a>
-      </div>
-    </div>
-    <div data-r>
-      <a href="studio.html" style="display:block;border-radius:4px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--lift-2)">
-        <img src="img/studio-concept-v1.png" alt="Detaillz Studio dashboard concept interface with sample data for Oak &amp; Alder, Ridgewell and Lumen Studio" width="1280" height="720" loading="lazy">
-      </a>
-      <p class="caption" style="color:var(--caption);margin-top:10px">Concept UI preview with fictional client records. Production app is in development.</p>
-    </div>
-  </div>
-</section>`;
-
-  const trust = `
-<section class="sec" aria-labelledby="h-trust">
-  <div class="wrap">
-    <div class="head" data-r>
-      <div><p class="label">Transparency first</p><h2 id="h-trust">Good work. No guesswork.</h2><p class="lead">We build trust through written pricing, clear ownership and honest communication—never fake reviews or invented statistics.</p></div>
-    </div>
-    <div class="trust-grid" data-r>
-      <div class="trust-card"><span class="icon">${ICONS.receipt}</span><h3>Clear pricing</h3><p>Written scope and price agreed before work starts. No setup fees or hidden surprises.</p></div>
-      <div class="trust-card"><span class="icon">${ICONS.user}</span><h3>One person who answers</h3><p>You talk directly to the person managing your work, not a ticket queue or call centre.</p></div>
-      <div class="trust-card"><span class="icon">${ICONS.key}</span><h3>Client ownership</h3><p>Once paid for, final deliverables belong to you. Take them over any time.</p></div>
-      <div class="trust-card"><span class="icon">${ICONS.shield}</span><h3>Human approval</h3><p>Autonomous tools handle routine prep; people approve what goes out under your name.</p></div>
-      <div class="trust-card"><span class="icon">${ICONS.ruler}</span><h3>Honest concept work</h3><p>Fictional concepts are clearly badged as Concept until real clients approve publishing.</p></div>
-      <div class="trust-card"><span class="icon">${ICONS.check}</span><h3>Clear handover &amp; support</h3><p>Every website and store ships with documentation and training so your team feels confident.</p></div>
-    </div>
-
-    <div class="card empty" data-r style="margin-top:var(--space-6);background:var(--paper)">
-      <span class="icon">${ICONS.quote}</span>
-      <div>
-        <p class="label">Client reviews</p>
-        <h3 class="h3-size">No reviews yet, and none made up</h3>
-        <p>We publish client testimonials only with real names and written permission. Until then, test how we work with a free estimate—a clear plan and written price within one business day.</p>
-        <a class="more" href="contact.html">Get a free estimate ${ICONS.arrow}</a>
-      </div>
-    </div>
-  </div>
-</section>`;
-
-  const pricing = `
-<section class="sec paper" id="pricing" aria-labelledby="h-pricing">
-  <div class="wrap">
-    <div class="head" data-r>
-      <div><p class="label">Pricing</p><h2 id="h-pricing">Hire the whole team by the month</h2><p class="lead">No contract, no setup fee. All prices in USD. One-off packages start at $800.</p></div>
-      <div class="side">
-        <div class="seg" data-billing-toggle role="group" aria-label="Billing period">
-          <button type="button" data-bill="month" aria-pressed="true">Monthly</button>
-          <button type="button" data-bill="year" aria-pressed="false">Yearly, save 15%</button>
-        </div>
-      </div>
-    </div>
-    <div class="plans" data-r>${renderPlans()}</div>
-    <div class="plans-foot">
-      <p class="muted">Prefer a single project? Compare all monthly plans and fixed starting packages.</p>
-      <a class="more" href="pricing.html">Full pricing &amp; comparison table ${ICONS.arrow}</a>
-    </div>
-  </div>
-</section>`;
-
-  const homeFaqs = [
-    ['How quickly will you reply?', 'Within one business day. A real person reads every estimate request.'],
-    ['What will my project cost?', 'Monthly plans start at $500. One-off packages start at $800. We agree the exact price in writing before work starts.'],
-    ['Do I own the website and files?', 'Yes. Once paid in full, you own the final deliverables. Third-party tools and font licences keep their own terms.'],
-    ['Can I update the website myself?', 'Yes. Every website package includes training and handover so your team can edit content directly.'],
-    ['Can I change or cancel my plan?', 'Yes. Upgrade, downgrade or cancel any time; changes take effect from your next billing period.'],
-    ['Do you guarantee rankings or sales?', 'No one honestly can. Search and marketing depend on many factors outside anyone’s control. We commit to quality execution and honest reporting.']
-  ];
-
-  const faq = `
-<section class="sec" id="faq" aria-labelledby="h-faq">
-  <div class="wrap faq">
-    <div data-r><p class="label">FAQ</p><h2 id="h-faq">Questions, answered</h2><p>Still unsure? Email <a href="mailto:${SITE.email}">${SITE.email}</a> or use our <a href="build.html">project configurator</a>.</p></div>
-    <div class="qa" data-r>${homeFaqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
-  </div>
-</section>`;
-
-  const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: homeFaqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } }))
-  };
-
   const jump = `
 <details class="jump" id="jump">
   <summary>Jump to</summary>
   <nav aria-label="Sections on this page">
-    <a href="#impact">How we work</a>
-    <a href="#portfolio-carousel">Built projects</a>
-    <a href="#capabilities">Core capabilities</a>
-    <a href="#services-overview">All 12 services</a>
-    <a href="#pulse-case-switcher">Concept work</a>
-    <a href="#pricing">Pricing</a>
+    <a href="#impact">Who we are</a>
+    <a href="#services-overview">What we do</a>
+    <a href="#why">Why Detaillz</a>
+    <a href="#process">How we work</a>
+    <a href="#portfolio-carousel">Our work</a>
+    <a href="#packages">Packages</a>
     <a href="#faq">FAQ</a>
   </nav>
 </details>`;
 
   write('index.html', layout({
-    title: 'Detaillz | Every detail, handled.',
-    description: 'Detaillz is an AI-first digital studio that builds and runs your website, brand and content. Clear written pricing, one person who answers, and you own what we build.',
+    title: 'Detaillz – Creative Digital Marketing & Technology Studio',
+    description: SITE.description,
     canonical: `${SITE.domain}/`,
     current: 'home',
     bodyClass: 'at-logo',
-    schemas: [orgSchema(), { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: SITE.domain }, faqSchema],
+    schemas: [orgSchema(), { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: SITE.domain }, faqSchemaFor(FAQS)],
     headExtra: `<link rel="preload" href="img/hero/hero-strategy.jpg" as="image">`,
     styles: [versioned('css/home.css')],
     scripts: [versioned('js/home.js')],
-    content: hero + pulseImpact + pulseBrandBand + portfolioCarousel + spotlight + servicesDirectory + journey + pulseCases + pulsePillars + studioPreview + pricing + pulseInsights + faq + ctaBand('') + jump
+    content: hero + intro + brandBand + services + human + whySection() + processSection() + work + packages + insights + faqSection(FAQS) + ctaBand('') + jump
   }));
 };
 
@@ -618,63 +321,41 @@ const buildServicesHub = () => {
 <header class="page">
   <div class="wrap">
     <div class="txt">
-      <p class="crumbs"><a href="index.html">Home</a> <span aria-hidden="true">/</span> Services</p>
-      <h1>Twelve services, one team</h1>
-      <p class="lead">Pick the single service you need today. The rest are ready when you grow—with the same person answering.</p>
+      ${crumbs(['Services']).html()}
+      <h1>Everything your brand needs, under one roof</h1>
+      <p class="lead">Seven areas of expertise and one creative partner. Choose what you need today and add more as you grow.</p>
       <div class="btns">
-        <a class="btn lg" href="build.html">Build your project ${ICONS.arrow}</a>
-        <a class="btn second lg" href="pricing.html">See pricing</a>
+        <a class="btn lg" href="contact.html">Start your project</a>
+        <a class="btn second lg" href="pricing.html">See our packages</a>
       </div>
     </div>
     <div class="scene" data-scene="layers" aria-hidden="true"></div>
   </div>
 </header>
-<section class="sec">
-  <div class="wrap">
-    ${SERVICE_GROUPS.map(g => {
-      const list = SERVICES.filter(s => s.group === g.id);
-      return `<div class="svc-group-block" id="${g.id}" data-r>
-        <div class="svc-group-head">
-          <div><h2>${esc(g.title)}</h2><p class="lead muted">${esc(g.desc)}</p></div>
+<nav class="in-index" aria-label="Services on this page"><div class="wrap">${EXPERTISE.map(e => `<a href="#${e.id}">${esc(e.name)}</a>`).join('')}</div></nav>
+<div class="xp-list">
+  ${EXPERTISE.map(e => `<section class="xp" id="${e.id}" aria-labelledby="h-${e.id}">
+    <div class="wrap">
+      <div class="xp-pic" data-tile><img src="${e.img}" alt="${esc(e.alt)}" width="1152" height="864" loading="lazy"></div>
+      <div class="xp-txt">
+        <h2 id="h-${e.id}">${esc(e.name)}</h2>
+        <p class="xp-promise">${esc(e.promise)}</p>
+        <p>${esc(e.copy)}</p>
+        <ul class="deliv-list">${e.points.map(checkLi).join('')}</ul>
+        <div class="xp-foot">
+          <a class="btn" href="services/${e.page}.html">Explore ${esc(e.name)}</a>
+          ${e.more.length ? `<p>Also here: ${e.more.map(m => `<a href="services/${m}.html">${esc(service(m).shortName)}</a>`).join(', ')}</p>` : ''}
         </div>
-        <div class="bento-build">
-          ${list.map(s => `
-            <article class="svc-card tilt bento-span-6" id="${s.slug}">
-              ${serviceVisual(s)}
-              <div class="svc-body">
-                <div class="svc-top">
-                  <h3>${esc(s.name)}</h3>
-                  <span class="svc-price">${esc(s.priceLabel)}</span>
-                </div>
-                <p class="svc-benefit">${esc(s.benefit)}</p>
-                <p>${esc(s.desc)}</p>
-                <div class="svc-actions">
-                  <a class="more" href="services/${s.slug}.html">View service details ${ICONS.arrow}</a>
-                  <a class="btn sm second" href="build.html?service=${s.slug}">Add to project</a>
-                </div>
-              </div>
-            </article>`).join('')}
-        </div>
-      </div>`;
-    }).join('')}
-  </div>
-</section>
-<section class="sec paper">
-  <div class="wrap">
-    <div class="head" data-r><div><p class="label">How projects run</p><h2>Four clear steps from brief to handover</h2></div></div>
-    <ol class="flow" data-r>
-      <li><span class="n">1</span><h3 class="h4-size">Discovery</h3><p>We learn your goals and agree exact scope, timeline and price in writing.</p></li>
-      <li><span class="n">2</span><h3 class="h4-size">Production</h3><p>We design and build with calm check-ins so there are no late surprises.</p></li>
-      <li><span class="n">3</span><h3 class="h4-size">Delivery</h3><p>You review and approve. We launch and train you to run everything yourself.</p></li>
-      <li><span class="n">4</span><h3 class="h4-size">Support</h3><p>Stay on a monthly plan or reach out whenever your business needs an update.</p></li>
-    </ol>
-  </div>
-</section>
+      </div>
+    </div>
+  </section>`).join('')}
+</div>
+${processSection()}
 ${ctaBand('')}`;
 
   write('services.html', layout({
-    title: 'Services | Detaillz',
-    description: 'Explore all 12 Detaillz services across Build it, Get found and Run smoother—websites, e-commerce, apps, hosting, domains, SEO, marketing, branding, media, automation, AI and consulting.',
+    title: 'Our Services: Branding, Social Media, Marketing & Web | Detaillz',
+    description: 'Brand identity, social media management, creative content, digital marketing, web design, strategy and ongoing digital support from one creative studio.',
     canonical: `${SITE.domain}/services.html`,
     current: 'services',
     schemas: [orgSchema(), breadcrumbSchema([{ name: 'Home', url: SITE.domain + '/' }, { name: 'Services', url: SITE.domain + '/services.html' }])],
@@ -684,27 +365,31 @@ ${ctaBand('')}`;
 };
 
 // =========================================================================
-// 3. ALL 12 INDIVIDUAL SERVICE PAGES (services/<slug>.html)
+// 3. INDIVIDUAL SERVICE PAGES (services/<slug>.html)
 // =========================================================================
 const buildServicePages = () => {
   for (const s of SERVICES) {
     const base = '../';
-    const grp = SERVICE_GROUPS.find(g => g.id === s.group);
-    const concept = PROJECTS.find(p => p.id === s.conceptId) || PROJECTS[0];
-    const related = SERVICES.filter(x => x.group === s.group && x.slug !== s.slug).slice(0, 3);
+    const e = area(s.group);
+    const isMain = e.page === s.slug;
+    const concept = PROJECTS.find(p => p.id === s.conceptId && p.services.includes(s.slug));
+    const live = s.slug === 'websites' ? ['lanka-ease', 'anaverse', 'dar-al-haya'] : s.slug === 'ecommerce' ? ['homemart'] : [];
+    const liveProjects = live.map(id => PORTFOLIO_PROJECTS.find(p => p.id === id));
+    // Same area first, then the neighbouring areas
+    const related = [...new Set([e.page, ...e.more, ...EXPERTISE.map(x => x.page)])].filter(x => x !== s.slug).slice(0, 3).map(service);
 
     const content = `
 <header class="page">
   <div class="wrap" style="display:block;min-height:0">
     <div class="svc-hero-grid">
       <div class="txt">
-        <p class="crumbs"><a href="${base}index.html">Home</a> <span aria-hidden="true">/</span> <a href="${base}services.html">Services</a> <span aria-hidden="true">/</span> ${esc(grp.title)}</p>
-        <span class="badge dark-soft">${esc(s.priceLabel)}</span>
+        ${(isMain ? crumbs(['Services', 'services.html'], [s.name]) : crumbs(['Services', 'services.html'], [e.name, `services/${e.page}.html`], [s.shortName])).html(base)}
         <h1>${esc(s.name)}</h1>
+        <p class="svc-promise">${esc(s.benefit)}</p>
         <p class="lead">${esc(s.desc)}</p>
         <div class="btns">
-          <a class="btn lg" href="${base}build.html?service=${s.slug}">Estimate this service ${ICONS.arrow}</a>
-          <a class="btn second lg" href="${base}contact.html?service=${s.slug}">Quick enquiry</a>
+          <a class="btn lg" href="${base}contact.html?service=${s.slug}">Start your project</a>
+          <a class="btn second lg" href="${base}work.html">Explore our work</a>
         </div>
       </div>
       <div class="svc-hero-vis${s.img.includes('automation-setup') ? ' is-contain' : ''}">
@@ -714,82 +399,67 @@ const buildServicePages = () => {
   </div>
 </header>
 
-<section class="sec">
-  <div class="wrap">
-    <div class="two-col" data-r>
-      <div class="card">
-        <p class="label">The challenge</p>
-        <h2 class="h3-size" style="margin-block:10px">What holds most businesses back</h2>
-        <p>${esc(s.problem)}</p>
-      </div>
-      <div class="card" style="background:var(--ink);color:var(--body-dark);border-color:var(--line-dark)">
-        <p class="label" style="color:var(--mint)">Our solution</p>
-        <h2 class="h3-size" style="margin-block:10px;color:#fff">${esc(s.benefit)}</h2>
-        <p>${esc(s.solution)}</p>
-      </div>
+<section class="sec" aria-labelledby="h-need">
+  <div class="wrap in-pair">
+    <h2 id="h-need" data-r>Why it matters</h2>
+    <div data-r>
+      <p class="lead">${esc(s.problem)}</p>
+      <p>${esc(s.solution)}</p>
     </div>
   </div>
 </section>
 
-<section class="sec paper">
-  <div class="wrap">
-    <div class="two-col" data-r>
+<section class="sec paper" aria-labelledby="h-get">
+  <div class="wrap in-pair">
+    <div data-r>
+      <h2 id="h-get">What you get</h2>
+      <p>Your exact scope, timeline and price are agreed in writing before any work begins.</p>
+    </div>
+    <div class="in-get" data-r>
+      <ul class="deliv-list">${s.deliverables.map(checkLi).join('')}</ul>
       <div>
-        <p class="label">Business benefits</p>
-        <h2 class="h3-size" style="margin:8px 0 18px">Why teams choose Detaillz</h2>
-        <ul class="deliv-list">${s.benefits.map(b => `<li>${ICONS.check}<span>${esc(b)}</span></li>`).join('')}</ul>
-      </div>
-      <div>
-        <p class="label">Deliverables</p>
-        <h2 class="h3-size" style="margin:8px 0 18px">What is included in scope</h2>
-        <ul class="deliv-list">${s.deliverables.map(d => `<li>${ICONS.check}<span>${esc(d)}</span></li>`).join('')}</ul>
-        <p class="small muted" style="margin-top:14px">Starting price: <strong>${esc(s.priceLabel)}</strong> (USD). Exact scope and price are always agreed in writing before work begins.</p>
+        <h3 class="h4-size">What that means for you</h3>
+        <ul class="in-plain">${s.benefits.map(b => `<li>${esc(b)}</li>`).join('')}</ul>
       </div>
     </div>
   </div>
 </section>
-
-<section class="sec">
+${liveProjects.length ? `
+<section class="sec" aria-labelledby="h-live">
   <div class="wrap">
-    <div class="head" data-r>
-      <div><p class="label">Related concept project</p><h2>${esc(concept.name)}</h2><p class="lead">${esc(concept.subtitle)}</p></div>
-      <div class="side"><span class="badge amber diamond">Concept · Fictional business</span></div>
-    </div>
+    <div class="in-head" data-r><h2 id="h-live">See it live</h2><a class="more" href="${base}work.html">Explore our portfolio ${ICONS.arrow}</a></div>
+    <div class="in-live pf-light" data-r>${liveProjects.map(p => portfolioCard({ ...p, img: base + p.img })).join('')}</div>
+  </div>
+</section>` : concept ? `
+<section class="sec" aria-labelledby="h-concept">
+  <div class="wrap">
+    <div class="in-head" data-r><h2 id="h-concept">How we would approach it</h2><span class="badge amber">Concept for a fictional business</span></div>
     <article class="case" data-r>
       <div class="shot"><span class="pic${concept.img.includes('automation-setup') ? ' is-contain' : ''}"><img${concept.isScreen ? ' class="screen"' : ''} src="${base}${concept.img}" alt="${esc(concept.alt)}" loading="lazy"></span></div>
       <div class="body">
+        <h3>${esc(concept.name)}: ${esc(concept.subtitle)}</h3>
         <dl>
           <div><dt>Brief</dt><dd>${esc(concept.brief)}</dd></div>
           <div><dt>Approach</dt><dd>${esc(concept.approach)}</dd></div>
           <div><dt>How we measure</dt><dd>${esc(concept.measure)}</dd></div>
         </dl>
-        <a class="btn second" href="${base}work.html#case-${concept.id}">View full concept brief ${ICONS.arrow}</a>
+        <a class="btn second" href="${base}work.html#case-${concept.id}">View the full concept</a>
       </div>
     </article>
   </div>
-</section>
+</section>` : ''}
+${processSection()}
+${faqSection(s.faqs.map(f => [f.q, f.a]), 'Common questions')}
 
-<section class="sec paper">
-  <div class="wrap faq">
-    <div data-r><p class="label">Service FAQ</p><h2 class="h3-size">Common questions</h2></div>
-    <div class="qa" data-r>${s.faqs.map(f => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('')}</div>
-  </div>
-</section>
-
-<section class="sec">
+<section class="sec paper" aria-labelledby="h-rel">
   <div class="wrap">
-    <div class="head" data-r><div><p class="label">Explore more</p><h2 class="h3-size">Related ${esc(grp.title.toLowerCase())} services</h2></div></div>
-    <div class="trio" data-r>
-      ${related.map(r => `<div class="card hoverable" style="display:grid;gap:10px;align-content:start">
-        <span class="icon">${ICONS[r.icon]}</span>
-        <h3 class="h4-size">${esc(r.shortName)}</h3>
-        <p class="small">${esc(r.desc)}</p>
-        <a class="more" href="${r.slug}.html">View service ${ICONS.arrow}</a>
-      </div>`).join('')}
+    <h2 class="h3-size" id="h-rel" data-r style="margin-bottom:24px">Works well with</h2>
+    <div class="in-rel" data-r>
+      ${related.map(r => `<a href="${r.slug}.html"><img src="${base}${r.img}" alt="" width="400" height="300" loading="lazy"><strong>${esc(r.name)}</strong><span>${esc(r.benefit)}</span></a>`).join('')}
     </div>
   </div>
 </section>
-${ctaBand(base, `Ready to scope ${s.shortName.toLowerCase()}?`)}`;
+${ctaBand(base)}`;
 
     const serviceSchema = {
       '@context': 'https://schema.org',
@@ -801,7 +471,7 @@ ${ctaBand(base, `Ready to scope ${s.shortName.toLowerCase()}?`)}`;
     };
 
     write(`services/${s.slug}.html`, layout({
-      title: `${s.name} | Detaillz`,
+      title: `${s.seo || s.name} | Detaillz`,
       description: s.desc,
       canonical: `${SITE.domain}/services/${s.slug}.html`,
       base,
@@ -828,16 +498,29 @@ const buildWork = () => {
 <header class="page">
   <div class="wrap">
     <div class="txt">
-      <p class="crumbs"><a href="index.html">Home</a> <span aria-hidden="true">/</span> Work</p>
-      <h1>Concept work, shown honestly</h1>
-      <p class="lead">Every project here is a fictional concept built to show how we design, write, structure and measure real briefs. We never disguise concepts as client results.</p>
+      <p class="crumbs"><a href="index.html">Home</a> <span aria-hidden="true">/</span> Our work</p>
+      <h1>Work that speaks for itself</h1>
+      <p class="lead">Every brand has a story. Every project has a purpose. Explore how strategy, creativity and technology come together in distinctive digital experiences.</p>
     </div>
     <div class="scene" data-scene="screens" data-images="img/scr-launch-website.webp,img/scr-online-store.webp,img/scr-ai-chat-assistant.webp" aria-hidden="true"></div>
   </div>
 </header>
 
-<section class="sec">
+<section class="sec" id="live" aria-labelledby="h-live">
   <div class="wrap">
+    <h2 id="h-live" data-r style="margin-bottom:32px">Built and live</h2>
+    <div class="in-cinema">
+      ${PORTFOLIO_PROJECTS.map(p => `<a class="cin" href="${esc(p.liveUrl)}" target="_blank" rel="noopener noreferrer">
+        <img data-tile src="${p.img}" alt="${esc(p.alt)}" width="1280" height="720" loading="lazy">
+        <span class="cin-txt"><strong>${esc(p.title)}</strong><span>${esc(p.category)}</span><span class="cin-desc">${esc(p.desc)}</span></span>
+      </a>`).join('')}
+    </div>
+  </div>
+</section>
+
+<section class="sec paper" aria-labelledby="h-concepts">
+  <div class="wrap">
+    <div class="in-head" data-r><div><h2 id="h-concepts">Concept studies</h2><p class="lead">Fictional businesses we created to show how we think through a brief. They are not client projects.</p></div></div>
     <div class="filter-bar" role="region" aria-label="Filter concept projects">
       <div class="filter-group">
         <span class="filter-label">Industry:</span>
@@ -881,10 +564,10 @@ const buildWork = () => {
   </div>
 </section>
 
-<section class="sec paper" id="cases-t">
+<section class="sec" id="cases-t">
   <div class="wrap">
     <div class="head" data-r>
-      <div><p class="label">Full concept briefs</p><h2>Challenge, solution &amp; measurement</h2><p class="lead">No revenue, traffic or conversion percentages are claimed because every business below is fictional.</p></div>
+      <div><h2>The concepts in detail</h2><p class="lead">The brief, our approach and how we would measure success.</p></div>
     </div>
     ${PROJECTS.map((pr, idx) => `
       <article class="case" id="case-${pr.id}" data-r>
@@ -903,19 +586,19 @@ const buildWork = () => {
             <div><dt>Deliverables</dt><dd><ul>${pr.deliverables.map(d => `<li>${esc(d)}</li>`).join('')}</ul></dd></div>
             <div><dt>Measurement strategy</dt><dd>${esc(pr.measure)}</dd></div>
           </dl>
-          <a class="btn second" href="build.html?service=${pr.services[0]}">Estimate a project like this ${ICONS.arrow}</a>
+          <a class="btn second" href="contact.html?service=${pr.services[0]}">Start a project like this</a>
         </div>
       </article>`).join('')}
   </div>
 </section>
-${ctaBand('', 'Have a real brief of your own? Tell us about it.')}`;
+${ctaBand('')}`;
 
   write('work.html', layout({
-    title: 'Work & concept case studies | Detaillz',
-    description: 'Explore all six Detaillz concept projects—Oak & Alder, Lumen, Harbour Movers, Corner Crumb Bakery, Ridgewell and Enquiry Workflow—honestly labelled with no fake metrics.',
+    title: 'Our Work: Websites, Stores & Digital Experiences | Detaillz',
+    description: 'Explore live websites, online stores and platforms from Detaillz, plus concept studies that show how we approach a brief.',
     canonical: `${SITE.domain}/work.html`,
     current: 'work',
-    schemas: [orgSchema(), breadcrumbSchema([{ name: 'Home', url: SITE.domain + '/' }, { name: 'Work', url: SITE.domain + '/work.html' }])],
+    schemas: [orgSchema(), breadcrumbSchema([{ name: 'Home', url: SITE.domain + '/' }, { name: 'Our work', url: SITE.domain + '/work.html' }])],
     scripts: ['js/scene.js', 'js/work.js'],
     content
   }));
@@ -1010,8 +693,7 @@ const buildStudio = () => {
     title: 'Detaillz Studio (Interactive Demo) | Detaillz',
     description: 'Explore an interactive demo of Detaillz Studio—our upcoming AI-first social media operations workspace with approvals, content calendar, CRM and white-label presets.',
     canonical: `${SITE.domain}/studio.html`,
-    current: 'studio',
-    robots: 'index, follow',
+    robots: 'noindex, follow',
     schemas: [orgSchema(), breadcrumbSchema([{ name: 'Home', url: SITE.domain + '/' }, { name: 'Studio', url: SITE.domain + '/studio.html' }])],
     scripts: ['js/studio-demo.js'],
     content
@@ -1019,119 +701,50 @@ const buildStudio = () => {
 };
 
 // =========================================================================
-// 6. PRICING (pricing.html)
+// 6. PACKAGES (pricing.html keeps its address so old links still work)
 // =========================================================================
-const buildPricing = () => {
-  const pricingFaqs = [
-    ['Can I change or cancel my plan?', 'Yes. Upgrade, downgrade or cancel any time. Changes take effect from your next billing period.'],
-    ['Are there setup fees or hidden charges?', 'No. Anything outside your monthly plan is quoted in writing first and only starts after you approve.'],
-    ['How does the 15% yearly discount work?', 'Choosing yearly billing reduces the monthly rate by 15%: Starter $425/mo ($5,100/yr), Growth $1,020/mo ($12,240/yr), Scale $2,125/mo ($25,500/yr).'],
-    ['What is not included in monthly plans?', 'Paid ad spend paid to Google/Meta, paid third-party software licences, custom font licences (such as Varien commercial licensing) and large one-off builds are quoted separately.'],
-    ['What counts as a task?', 'One clearly defined piece of work, such as updating a page, designing a set of social graphics or fixing a form.']
-  ];
-
+const buildPackages = () => {
   const content = `
 <header class="page">
   <div class="wrap">
     <div class="txt">
-      <p class="crumbs"><a href="index.html">Home</a> <span aria-hidden="true">/</span> Pricing</p>
-      <h1>Know the price before we start</h1>
-      <p class="lead">Hire the whole team by the month, or choose a fixed starting package. All prices in US dollars, agreed in writing before work begins.</p>
-      <div class="btns">
-        <a class="btn lg" href="build.html">Build your project ${ICONS.arrow}</a>
-        <a class="btn second lg" href="#packages">One-off packages</a>
-      </div>
+      ${crumbs(['Packages']).html()}
+      <h1>A solution shaped around you</h1>
+      <p class="lead">No two businesses are the same. Start with the package closest to where you are, and we will tailor it to your objectives, requirements and budget.</p>
+      <div class="btns"><a class="btn lg" href="contact.html">Request a custom proposal</a></div>
     </div>
     <div class="scene" data-scene="towers" aria-hidden="true"></div>
   </div>
 </header>
-
-<section class="sec paper" id="plans">
+<section class="sec paper" id="packages" aria-labelledby="h-packages">
   <div class="wrap">
-    <div class="head" data-r>
-      <div><p class="label">Monthly plans</p><h2>Hire the whole team by the month</h2><p class="lead">No contract and no setup fee. Toggle yearly billing to save 15%.</p></div>
-      <div class="side">
-        <div class="seg" data-billing-toggle role="group" aria-label="Billing period">
-          <button type="button" data-bill="month" aria-pressed="true">Monthly</button>
-          <button type="button" data-bill="year" aria-pressed="false">Yearly, save 15%</button>
-        </div>
-      </div>
-    </div>
-    <div class="plans" data-r>${renderPlans()}</div>
-    <div class="plans-foot">
-      <p class="small muted">Third-party ad spend, domain renewals and paid software licences are billed directly to your accounts.</p>
-      <a class="more" href="${SITE.catalogueUrl}">Browse the task catalogue ${ICONS.arrow}</a>
-    </div>
+    <h2 id="h-packages" data-r style="margin-bottom:32px">Where is your business today?</h2>
+    ${solutionCards('', true)}
   </div>
 </section>
-
-<section class="sec">
+<section class="sec" aria-labelledby="h-areas">
   <div class="wrap">
-    <div class="head" data-r><div><p class="label">Compare plans</p><h2>Side-by-side plan inclusions</h2></div></div>
-    <div class="compare-wrap" data-r>
-      <table class="compare-tbl">
-        <thead><tr><th>Feature</th><th>Starter ($500/mo)</th><th class="feat">Growth ($1,200/mo)</th><th>Scale ($2,500/mo)</th></tr></thead>
-        <tbody>
-          <tr><td>Website care &amp; updates</td><td class="yes">✓ Included</td><td class="feat yes">✓ Included</td><td class="yes">✓ Included</td></tr>
-          <tr><td>Hosting &amp; domain management</td><td class="yes">✓ Included</td><td class="feat yes">✓ Included</td><td class="yes">✓ Included</td></tr>
-          <tr><td>Design &amp; content tasks</td><td>2 / month</td><td class="feat">6 / month</td><td>Unlimited (1 active at a time)</td></tr>
-          <tr><td>SEO</td><td>Basic upkeep</td><td class="feat">Monthly improvements</td><td>Advanced &amp; local SEO</td></tr>
-          <tr><td>Branding &amp; graphic design</td><td>Basic</td><td class="feat">Full</td><td>Full</td></tr>
-          <tr><td>Social media management</td><td class="no">—</td><td class="feat yes">✓ Included</td><td class="yes">✓ Included</td></tr>
-          <tr><td>E-commerce or booking tweaks</td><td class="no">—</td><td class="feat yes">✓ Included</td><td class="yes">✓ Included</td></tr>
-          <tr><td>Email newsletter / campaigns</td><td class="no">—</td><td class="feat">Monthly newsletter</td><td>Campaigns &amp; automation</td></tr>
-          <tr><td>Paid ads management (excl. ad spend)</td><td class="no">—</td><td class="feat no">—</td><td class="yes">✓ Included</td></tr>
-          <tr><td>Automation &amp; AI workflows</td><td class="no">—</td><td class="feat no">—</td><td class="yes">✓ Included</td></tr>
-          <tr><td>Strategy call &amp; dedicated manager</td><td class="no">—</td><td class="feat no">—</td><td class="yes">✓ Monthly call + manager</td></tr>
-          <tr><td>Support level</td><td>Email</td><td class="feat">Priority</td><td>Priority &amp; phone</td></tr>
-        </tbody>
-      </table>
+    <div class="in-head" data-r><div><h2 id="h-areas">What each package draws on</h2><p class="lead">A starting point, not a limit. We can bring any of our services into your proposal.</p></div></div>
+    <div class="in-areas" data-r>
+      ${SOLUTIONS.map(p => `<div><h3>${esc(p.name)}</h3><ul>${p.areas.map(id => `<li><a href="services/${area(id).page}.html"><strong>${esc(area(id).name)}</strong><span>${esc(area(id).line)}</span></a></li>`).join('')}</ul></div>`).join('')}
     </div>
   </div>
 </section>
-
-<section class="sec paper" id="packages">
+<section class="sec ink" aria-labelledby="h-count">
   <div class="wrap">
-    <div class="head" data-r>
-      <div><p class="label">One-off packages</p><h2>Single projects, fixed starting prices</h2><p class="lead">Starting points in USD. Final scope and pricing are confirmed in writing before work starts.</p></div>
-    </div>
-    <ul class="packs">
-      ${PACKAGES.map(pk => `
-        <li id="${pk.id}" data-r>
-          <div class="card tilt">
-            <div class="pic${pk.img.includes('automation-setup') ? ' is-contain' : ''}"><img src="${pk.img}" alt="${esc(pk.name)} concept preview" loading="lazy"></div>
-            <div class="in">
-              <h3 class="h4-size">${esc(pk.name)}</h3>
-              <p class="from">${esc(pk.price)}</p>
-              <p class="small">${esc(pk.desc)}</p>
-              <ul>${pk.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>
-              <a class="more" href="build.html?service=${pk.serviceSlug}">Configure this package ${ICONS.arrow}</a>
-            </div>
-          </div>
-        </li>`).join('')}
-    </ul>
-    <p class="caption" style="margin-top:20px">Mockup screens show fictional concept businesses, not completed client work.</p>
+    <h2 id="h-count" data-r style="margin-bottom:32px">What you can count on</h2>
+    <dl class="in-count" data-r>${STANDARDS.map(([t, d]) => `<div><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join('')}</dl>
   </div>
 </section>
-
-<section class="sec">
-  <div class="wrap faq">
-    <div data-r><p class="label">Pricing FAQ</p><h2>Clear answers, no fine print</h2></div>
-    <div class="qa" data-r>${pricingFaqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
-  </div>
-</section>
+${faqSection(FAQS)}
 ${ctaBand('')}`;
 
   write('pricing.html', layout({
-    title: 'Pricing | Detaillz',
-    description: 'Monthly plans from $500/mo (15% off yearly) and one-off packages from $800 USD. Transparent inclusions, comparison table and no hidden fees.',
+    title: 'Launch, Growth & Elevate Packages | Detaillz',
+    description: 'Tailored digital packages for new businesses, growing brands and ambitious companies. Tell us your goals and request a custom proposal.',
     canonical: `${SITE.domain}/pricing.html`,
-    current: 'pricing',
-    schemas: [
-      orgSchema(),
-      breadcrumbSchema([{ name: 'Home', url: SITE.domain + '/' }, { name: 'Pricing', url: SITE.domain + '/pricing.html' }]),
-      { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: pricingFaqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }
-    ],
+    current: 'packages',
+    schemas: [orgSchema(), breadcrumbSchema([{ name: 'Home', url: SITE.domain + '/' }, { name: 'Packages', url: SITE.domain + '/pricing.html' }]), faqSchemaFor(FAQS)],
     scripts: ['js/scene.js'],
     content
   }));
@@ -1147,7 +760,7 @@ const buildConfigurator = () => {
     <div class="txt">
       <p class="crumbs"><a href="index.html">Home</a> <span aria-hidden="true">/</span> Build your project</p>
       <h1>Build your project</h1>
-      <p class="lead">Configure your goals, services and timeline in six short steps. See published starting prices instantly—no account required.</p>
+      <p class="lead">Tell us your goals, the services you need and your timeline in six short steps. We reply with a written proposal.</p>
     </div>
   </div>
 </header>
@@ -1163,7 +776,7 @@ const buildConfigurator = () => {
             <span class="badge ok dot" style="margin-bottom:12px">Request accepted</span>
             <h2>Project request received</h2>
             <div class="ref-box" data-cfg-ref hidden></div>
-            <p class="lead">Thank you. A real person will review your configured project and reply within one business day with a written scope and confirmed quotation.</p>
+            <p class="lead">Thank you. A real person will review your configured project and reply within one business day with a written scope and price.</p>
           </div>
           <div data-cfg-unsent>
             <span class="badge warn diamond" style="margin-bottom:12px">Not sent automatically</span>
@@ -1189,94 +802,116 @@ const buildConfigurator = () => {
 </section>`;
 
   write('build.html', layout({
-    title: 'Build your project | Detaillz',
-    description: 'Configure your website, online store, branding, SEO, automation or AI assistant in six steps. See published starting prices and request a written quotation.',
+    title: 'Build Your Project Brief | Detaillz',
+    description: 'Share your goals, services and timeline in six short steps and receive a written proposal from Detaillz.',
     canonical: `${SITE.domain}/build.html`,
     current: 'build',
     schemas: [orgSchema(), breadcrumbSchema([{ name: 'Home', url: SITE.domain + '/' }, { name: 'Build your project', url: SITE.domain + '/build.html' }])],
-    scripts: ['js/configurator.js'],
+    scripts: [versioned('js/configurator.js')],
     showMobileBar: false,
     content
   }));
 };
 
 // =========================================================================
-// 8. ABOUT (about.html)
+// 8. ABOUT (about.html) & OUR APPROACH (approach.html)
 // =========================================================================
 const buildAbout = () => {
   const content = `
 <header class="page">
   <div class="wrap">
     <div class="txt">
-      <p class="crumbs"><a href="index.html">Home</a> <span aria-hidden="true">/</span> About</p>
-      <h1>Obsessed with the small things that make growth big</h1>
-      <p class="lead">Detaillz is an AI-first digital studio. Autonomous tools handle the repetitive work, people approve what matters, and clients retain ownership.</p>
+      ${crumbs(['About us']).html()}
+      <h1>We see the bigger picture. We care about the smallest detail.</h1>
+      <p class="lead">A multidisciplinary creative and digital studio built around a simple belief: extraordinary results begin with attention to detail.</p>
     </div>
     <div class="scene" data-scene="field" aria-hidden="true"></div>
   </div>
 </header>
-<section class="sec">
-  <div class="wrap">
-    <div class="paths" data-r>
-      <div class="card path ink">
-        <span class="badge dark-soft">Mission (proposed)</span>
-        <h2 class="h3-size">Give every small business the digital presence of a company with a full team, without asking the owner to learn tech.</h2>
-      </div>
-      <div class="card path">
-        <span class="badge">Vision (proposed)</span>
-        <h2 class="h3-size">Business owners approve the work that matters, and the routine runs itself.</h2>
-      </div>
+<section class="sec" aria-labelledby="h-story">
+  <div class="wrap in-split">
+    ${symbolPhoto('img/symbol-team.jpg', 'Two studio leads working together at a laptop')}
+    <div data-r>
+      <h2 id="h-story">One studio, built around you</h2>
+      <p class="lead">We bring together creative thinking, intelligent strategy and modern technology to help businesses establish their identity, strengthen their digital presence and connect with the people who matter.</p>
+      <p>We don’t believe in one-size-fits-all solutions. Every business has its own story, challenges and ambitions. Our approach begins with understanding yours.</p>
     </div>
   </div>
 </section>
-<section class="sec paper">
+<section class="in-mv" aria-label="Mission and vision">
+  <div class="in-m"><div><h2>Our mission</h2><p>To empower businesses through thoughtful creativity, intelligent digital solutions and meaningful brand experiences.</p></div></div>
+  <div class="in-v"><div><h2>Our vision</h2><p>To become a trusted creative and technology partner for ambitious businesses, helping brands evolve and succeed in an increasingly digital world.</p></div></div>
+</section>
+<section class="sec paper in-phil" aria-labelledby="h-phil">
   <div class="wrap">
-    <div class="head" data-r><div><p class="label">Why Detaillz exists</p><h2>Built around detail, autonomy and ownership</h2></div></div>
-    <div class="trio" data-r>
-      <div class="card"><span class="icon">${ICONS.ruler}</span><h3 class="h4-size">Detail</h3><p>Craft you can see in load speed, typography, contrast, spacing and how cleanly a form works on a phone.</p></div>
-      <div class="card"><span class="icon">${ICONS.bot}</span><h3 class="h4-size">Autonomy</h3><p>AI handles repetitive drafting, filing and triage around the clock—never publishing important brand messages without human sign-off.</p></div>
-      <div class="card"><span class="icon">${ICONS.key}</span><h3 class="h4-size">Ownership</h3><p>Once paid for, websites, brand files and final deliverables belong to you. Take over management whenever you choose.</p></div>
+    <h2 id="h-phil" data-r>Our philosophy</h2>
+    <div data-r>
+      <p class="in-lines"><span>Think strategically.</span><span>Create purposefully.</span><span>Deliver thoughtfully.</span><span>Improve continuously.</span></p>
+      <p class="lead">Because every detail matters.</p>
     </div>
   </div>
 </section>
-<section class="sec">
+${whySection()}
+${ctaBand('')}`;
+
+  write('about.html', layout({
+    title: 'About Detaillz – Your Creative Digital Partner',
+    description: 'Detaillz is a multidisciplinary creative and digital studio. Meet our mission, vision and the belief behind our work: every detail matters.',
+    canonical: `${SITE.domain}/about.html`,
+    current: 'about',
+    schemas: [orgSchema(), breadcrumbSchema([{ name: 'Home', url: SITE.domain + '/' }, { name: 'About us', url: SITE.domain + '/about.html' }])],
+    scripts: ['js/scene.js'],
+    content
+  }));
+};
+
+const buildApproach = () => {
+  const content = `
+<header class="page">
   <div class="wrap">
-    <div class="studio-split">
-      <div class="txt" data-r>
-        <p class="label">Honest studio standards</p>
-        <h2>Human oversight on every AI workflow</h2>
-        <p>We do not hide behind fake staff profiles, stock office photos or fabricated awards. Detaillz is a lean, focused studio pairing modern autonomous tooling with direct human accountability.</p>
-        <p>Every enquiry is read by a person. Every quoted price is written before work starts. And every concept project on this website is clearly labelled until real clients approve publishing their names and results.</p>
-        <div class="btns">
-          <a class="btn" href="contact.html">Talk to us ${ICONS.arrow}</a>
-          <a class="btn second" href="work.html">Inspect concept work</a>
-        </div>
-      </div>
-      <div data-r>
-        <img src="img/hero/hero-strategy.jpg" alt="Two Detaillz studio leads collaborating calmly over a laptop in natural daylight" width="900" height="675" loading="lazy" style="border-radius:16px;border:1px solid var(--line);width:100%;height:auto;object-fit:cover">
-      </div>
+    <div class="txt">
+      ${crumbs(['Our approach']).html()}
+      <h1>How we turn ideas into results</h1>
+      <p class="lead">Five clear steps, from the first conversation to what comes after launch. You always know what is happening and what happens next.</p>
+      <div class="btns"><a class="btn lg" href="contact.html">Start your project</a></div>
+    </div>
+    <div class="scene" data-scene="steps" aria-hidden="true"></div>
+  </div>
+</header>
+<section class="sec" aria-labelledby="h-steps">
+  <div class="wrap in-steps">
+    <h2 id="h-steps">From idea to impact</h2>
+    <ol data-steps>${PROCESS.map((p, i) => `<li>
+      <span class="in-n" aria-hidden="true">${i + 1}</span>
+      <div><h3>${esc(p.name)}</h3><p class="lead">${esc(p.text)}</p>
+      <dl><div><dt>Your part</dt><dd>${esc(p.you)}</dd></div><div><dt>What you receive</dt><dd>${esc(p.get)}</dd></div></dl></div>
+    </li>`).join('')}</ol>
+  </div>
+</section>
+<section class="sec paper" aria-labelledby="h-human">
+  <div class="wrap in-pair">
+    <h2 id="h-human" data-r>Human creativity. Intelligent technology.</h2>
+    <div data-r>
+      <p class="lead">Great work begins with understanding people.</p>
+      <p>Technology enhances our capabilities. Creativity gives our work meaning. Attention to detail brings everything together.</p>
+      <p>The result? Digital experiences designed around your business, not generic templates.</p>
     </div>
   </div>
 </section>
-<section class="sec ink">
+<section class="sec ink" aria-labelledby="h-count">
   <div class="wrap">
-    <div class="head" data-r><div><p class="label">Values (proposed)</p><h2>Four promises we keep</h2></div></div>
-    <div class="quad" data-r>
-      <div class="card"><span class="icon">${ICONS.receipt}</span><h3 class="h4-size">Say the price first</h3><p>Written scope, timeline and price before anything begins.</p></div>
-      <div class="card"><span class="icon">${ICONS.user}</span><h3 class="h4-size">One person answers</h3><p>Talk directly to the team building your work.</p></div>
-      <div class="card"><span class="icon">${ICONS.key}</span><h3 class="h4-size">You own what we build</h3><p>Final deliverables belong to you once paid.</p></div>
-      <div class="card"><span class="icon">${ICONS.shield}</span><h3 class="h4-size">Proof, not promises</h3><p>We claim numbers only when genuinely measured.</p></div>
-    </div>
+    <h2 id="h-count" data-r style="margin-bottom:32px">What you can count on</h2>
+    <dl class="in-count" data-r>${STANDARDS.map(([t, d]) => `<div><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join('')}</dl>
   </div>
 </section>
 ${ctaBand('')}`;
 
-  write('about.html', layout({
-    title: 'About | Detaillz',
-    description: 'Detaillz is an AI-first digital studio guided by Detail, Autonomy and Ownership. Honest positioning with human oversight.',
-    canonical: `${SITE.domain}/about.html`,
-    current: 'about',
-    schemas: [orgSchema(), breadcrumbSchema([{ name: 'Home', url: SITE.domain + '/' }, { name: 'About', url: SITE.domain + '/about.html' }])],
+  write('approach.html', layout({
+    title: 'Our Approach: From Idea to Impact | Detaillz',
+    description: 'Discover, strategise, create, deliver and evolve. See how Detaillz turns your ideas into digital experiences, and what you receive at every step.',
+    canonical: `${SITE.domain}/approach.html`,
+    current: 'approach',
+    schemas: [orgSchema(), breadcrumbSchema([{ name: 'Home', url: SITE.domain + '/' }, { name: 'Our approach', url: SITE.domain + '/approach.html' }])],
     scripts: ['js/scene.js'],
     content
   }));
@@ -1291,9 +926,9 @@ const buildBlog = () => {
 <header class="page">
   <div class="wrap">
     <div class="txt">
-      <p class="crumbs"><a href="index.html">Home</a> <span aria-hidden="true">/</span> Blog</p>
-      <h1>Thoughts and practical guides</h1>
-      <p class="lead">Short, jargon-free reads on websites, local search and automation for business owners.</p>
+      <p class="crumbs"><a href="index.html">Home</a> <span aria-hidden="true">/</span> Insights</p>
+      <h1>Insights for growing businesses</h1>
+      <p class="lead">Digital trends and practical business knowledge, in short reads without the jargon.</p>
     </div>
     <div class="scene" data-scene="pages" aria-hidden="true"></div>
   </div>
@@ -1342,11 +977,11 @@ const buildBlog = () => {
 ${ctaBand('')}`;
 
   write('blog.html', layout({
-    title: 'Blog | Detaillz',
+    title: 'Insights: Digital Trends & Business Knowledge | Detaillz',
     description: 'Practical guides on website costs, local SEO and small-business automation from Detaillz.',
     canonical: `${SITE.domain}/blog.html`,
     current: 'blog',
-    schemas: [orgSchema(), breadcrumbSchema([{ name: 'Home', url: SITE.domain + '/' }, { name: 'Blog', url: SITE.domain + '/blog.html' }])],
+    schemas: [orgSchema(), breadcrumbSchema([{ name: 'Home', url: SITE.domain + '/' }, { name: 'Insights', url: SITE.domain + '/blog.html' }])],
     scripts: ['js/scene.js', 'js/blog.js'],
     content
   }));
@@ -1379,7 +1014,7 @@ ${ctaBand('')}`;
 <header class="page">
   <div class="wrap">
     <div class="txt">
-      <p class="crumbs"><a href="index.html">Home</a> <span aria-hidden="true">/</span> <a href="blog.html">Blog</a> <span aria-hidden="true">/</span> ${esc(a.category)}</p>
+      <p class="crumbs"><a href="index.html">Home</a> <span aria-hidden="true">/</span> <a href="blog.html">Insights</a> <span aria-hidden="true">/</span> ${esc(a.category)}</p>
       <h1>${esc(a.title)}</h1>
       <p class="lead">${esc(a.desc)}</p>
       <p class="small muted">${esc(a.date)} · ${esc(a.readTime)}</p>
@@ -1394,7 +1029,7 @@ ${ctaBand('')}`;
       ${bodies[a.slug]}
       <div class="card help" style="background:var(--paper)">
         <h3 class="h4-size">Need help with this?</h3>
-        <p>Explore <a href="services/${svc.slug}.html">${esc(svc.name)}</a> or <a href="build.html?service=${svc.slug}">estimate your project</a>.</p>
+        <p>Explore <a href="services/${svc.slug}.html">${esc(svc.name)}</a> or <a href="contact.html?service=${svc.slug}">start your project</a>.</p>
       </div>
     </article>
 
@@ -1418,7 +1053,7 @@ ${ctaBand('')}`;
         orgSchema(),
         breadcrumbSchema([
           { name: 'Home', url: SITE.domain + '/' },
-          { name: 'Blog', url: SITE.domain + '/blog.html' },
+          { name: 'Insights', url: SITE.domain + '/blog.html' },
           { name: a.title, url: `${SITE.domain}/${a.slug}` }
         ]),
         {
@@ -1443,30 +1078,25 @@ ${ctaBand('')}`;
 // =========================================================================
 const buildContact = () => {
   const needs = [
-    ['need-website', 'Design or redesign our website'],
-    ['need-branding', 'Graphic design and branding'],
-    ['need-marketing', 'Digital marketing to make more sales'],
-    ['need-social', 'Social media content'],
-    ['need-app', 'Build a mobile app'],
-    ['need-store', 'Build an online store'],
-    ['need-ai', 'Use artificial intelligence'],
-    ['need-automation', 'Automate my business'],
-    ['need-consulting', 'Technology advice'],
-    ['need-seo', 'SEO and search visibility'],
-    ['need-hosting', 'Hosting and domains'],
-    ['need-studio', 'Early access to Detaillz Studio'],
-    ['need-questions', 'I have questions, please get in touch']
+    ['need-branding', 'Branding & creative design'],
+    ['need-social', 'Social media management'],
+    ['need-marketing', 'Digital marketing'],
+    ['need-website', 'Website development'],
+    ['need-technology', 'Technology & digital support'],
+    ['need-complete', 'Complete digital solution'],
+    ['need-unsure', 'I’m not sure yet']
   ];
+  const budgets = ['Let’s discuss', 'Under $1,000', '$1,000 – $2,500', '$2,500 – $5,000', '$5,000 – $10,000', '$10,000+'];
 
   const content = `
 <header class="page">
   <div class="wrap">
     <div class="txt">
       <p class="crumbs"><a href="index.html">Home</a> <span aria-hidden="true">/</span> Contact</p>
-      <h1>Get a free estimate</h1>
-      <p class="lead">Two quick steps. A real person reads every request and replies within one business day with a clear plan and written price.</p>
+      <h1>Let’s build something great</h1>
+      <p class="lead">Every great project starts with a conversation. Share a little about your business, your goals and what you would like to achieve. Together, we can explore the right digital solution for you.</p>
       <div class="btns">
-        <a class="btn second" href="build.html">Need a detailed quote? Open Project Builder ${ICONS.arrow}</a>
+        <a class="btn second" href="build.html">Prefer to write a detailed brief?</a>
       </div>
     </div>
     <div class="scene" data-scene="steps" aria-hidden="true"></div>
@@ -1478,14 +1108,14 @@ const buildContact = () => {
     <div class="aside">
       <h2 class="h3-size">What happens next</h2>
       <ol class="steps-list">
-        <li><b>We read it</b><span>A real person reviews what you need.</span></li>
-        <li><b>We reply with a plan &amp; price</b><span>In writing, within one business day.</span></li>
+        <li><b>We read it</b><span>A real person reviews your goals.</span></li>
+        <li><b>We reply with a proposal</b><span>Within one business day, in writing.</span></li>
         <li><b>You decide</b><span>No cost and no obligation until you approve.</span></li>
       </ol>
       <div class="card" style="padding:20px">
         <p><strong style="color:var(--ink)">Rather email?</strong><br><a href="mailto:${SITE.email}">${SITE.email}</a></p>
         <p style="margin-top:12px"><strong style="color:var(--ink)">Rather talk?</strong><br><a href="${SITE.bookingUrl}">Book a call</a></p>
-        <p class="caption" style="margin-top:12px">Estimate request only — no payment is taken online.</p>
+        <p class="caption" style="margin-top:12px">This is an enquiry only. No payment is taken online.</p>
       </div>
     </div>
 
@@ -1493,7 +1123,7 @@ const buildContact = () => {
       <form class="card form" id="estimate-form" novalidate>
         <div class="progress" aria-hidden="true"><i class="on"></i><i></i></div>
         <fieldset>
-          <legend><span class="stepno">Step 1 of 2</span>What do you need?</legend>
+          <legend><span class="stepno">Step 1 of 2</span>What can we help you with?</legend>
           <div class="opts">
             ${needs.map(([id, val]) => `<label><input type="checkbox" id="${id}" name="need[]" value="${esc(val)}">${esc(val)}</label>`).join('')}
           </div>
@@ -1504,16 +1134,17 @@ const buildContact = () => {
         <fieldset hidden>
           <legend><span class="stepno">Step 2 of 2</span>Where should we reply?</legend>
           <div class="fields">
-            <label>Your name *<input id="est-name" name="name" autocomplete="name" required></label>
-            <label>Email *<input id="est-email" name="email" type="email" autocomplete="email" required></label>
-            <label>Phone (optional)<input id="est-phone" name="phone" type="tel" autocomplete="tel"></label>
+            <label>Full name *<input id="est-name" name="name" autocomplete="name" required></label>
+            <label>Email address *<input id="est-email" name="email" type="email" autocomplete="email" required></label>
+            <label>Phone / WhatsApp (optional)<input id="est-phone" name="phone" type="tel" autocomplete="tel"></label>
             <label>Business name (optional)<input id="est-business" name="business" autocomplete="organization"></label>
+            <label class="wide">Estimated budget in USD (optional)<select id="est-budget" name="budget">${budgets.map(b => `<option>${esc(b)}</option>`).join('')}</select></label>
             <label class="wide">Tell us about your project (optional)<textarea id="est-message" name="message" maxlength="5000" placeholder="Goals, current website link, timeline..."></textarea></label>
           </div>
           <label class="hp" aria-hidden="true">Leave this empty<input id="est-website" name="website" tabindex="-1" autocomplete="off"></label>
           <p class="err" role="alert"></p>
           <div class="btns">
-            <button class="btn lg" type="submit"><span>Send my request</span> ${ICONS.arrow}</button>
+            <button class="btn lg" type="submit"><span>Send enquiry</span> ${ICONS.arrow}</button>
             <button class="btn second lg" type="button" data-back>Back</button>
           </div>
           <p class="small muted" style="margin-top:14px">We use your details only to reply to this enquiry. See our <a href="privacy.html">privacy policy</a>.</p>
@@ -1522,10 +1153,10 @@ const buildContact = () => {
 
       <div class="card form done" id="estimate-done" tabindex="-1" hidden>
         <div data-sent>
-          <span class="badge ok dot" style="margin-bottom:12px">Request received</span>
-          <h2>Request sent</h2>
+          <span class="badge ok dot" style="margin-bottom:12px">Enquiry received</span>
+          <h2>Enquiry sent</h2>
           <div class="ref-box" data-ref hidden></div>
-          <p class="lead">Thank you. We will reply within one business day with a clear plan and written price.</p>
+          <p class="lead">Thank you. We will reply within one business day.</p>
         </div>
         <div data-unsent>
           <span class="badge warn diamond" style="margin-bottom:12px">Not sent automatically</span>
@@ -1546,12 +1177,12 @@ const buildContact = () => {
 </section>`;
 
   write('contact.html', layout({
-    title: 'Get a free estimate | Detaillz',
-    description: 'Request a free estimate from Detaillz in two quick steps. A real person replies within one business day with a clear plan and written price.',
+    title: 'Start Your Digital Project with Detaillz',
+    description: 'Tell us about your next big idea. Share your business, goals and budget, and a real person will reply within one business day.',
     canonical: `${SITE.domain}/contact.html`,
     current: 'contact',
     schemas: [orgSchema(), breadcrumbSchema([{ name: 'Home', url: SITE.domain + '/' }, { name: 'Contact', url: SITE.domain + '/contact.html' }])],
-    scripts: ['js/scene.js', 'js/contact.js'],
+    scripts: ['js/scene.js', versioned('js/contact.js')],
     showMobileBar: false,
     content
   }));
@@ -1605,7 +1236,7 @@ const buildLegalAnd404 = () => {
     robots: 'noindex',
     scripts: ['js/scene.js'],
     content: `
-<header class="page"><div class="wrap"><div class="txt"><p class="crumbs">Error 404</p><h1>We couldn&rsquo;t find that page</h1><p class="lead">The link may be old or mistyped. Use these shortcuts to get back on track.</p><div class="btns"><a class="btn lg" href="index.html">Go to home page ${ICONS.arrow}</a><a class="btn second lg" href="services.html">Browse services</a><a class="btn second lg" href="build.html">Build your project</a></div></div><div class="scene" data-scene="calm" aria-hidden="true"></div></div></header>`
+<header class="page"><div class="wrap"><div class="txt"><p class="crumbs">Error 404</p><h1>We couldn&rsquo;t find that page</h1><p class="lead">The link may be old or mistyped. Use these shortcuts to get back on track.</p><div class="btns"><a class="btn lg" href="index.html">Go to home page ${ICONS.arrow}</a><a class="btn second lg" href="services.html">Browse services</a><a class="btn second lg" href="contact.html">Contact us</a></div></div><div class="scene" data-scene="calm" aria-hidden="true"></div></div></header>`
   }));
 };
 
@@ -1613,13 +1244,13 @@ const buildLegalAnd404 = () => {
 // 12. SITEMAP & ROBOTS
 // =========================================================================
 const buildSeoFiles = () => {
-  const today = '2026-12-22';
+  const today = '2026-12-26';
   const urls = [
     '/',
     '/services.html',
     ...SERVICES.map(s => `/services/${s.slug}.html`),
     '/work.html',
-    '/studio.html',
+    '/approach.html',
     '/pricing.html',
     '/build.html',
     '/about.html',
@@ -1641,12 +1272,13 @@ buildServicesHub();
 buildServicePages();
 buildWork();
 buildStudio();
-buildPricing();
+buildPackages();
 buildConfigurator();
 buildAbout();
+buildApproach();
 buildBlog();
 buildContact();
 buildLegalAnd404();
 buildSeoFiles();
 
-console.log('Generated all 27 HTML pages + sitemap.xml + robots.txt successfully.');
+console.log('Generated all 31 HTML pages + sitemap.xml + robots.txt successfully.');

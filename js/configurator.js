@@ -1,5 +1,5 @@
 // Signature Feature: Interactive 6-Step Project Configurator ("Build your project")
-// Uses ONLY published starting prices. Never invents add-on pricing.
+// Collects a brief. Prices are never shown: every project gets a written proposal.
 // Saves non-personal configuration draft in localStorage only (never stores email/phone/name).
 {
   const root = document.querySelector('#project-configurator');
@@ -17,21 +17,23 @@
     ];
 
     const services = [
-      { id: 'websites', label: 'Website design & development', desc: 'Responsive site you can edit yourself', price: 1500, priceLabel: 'From $1,500' },
-      { id: 'ecommerce', label: 'E-commerce development', desc: 'Online store setup, payments & shipping', price: 3500, priceLabel: 'From $3,500' },
-      { id: 'mobile-apps', label: 'Mobile app development', desc: 'iOS & Android app build', price: null, priceLabel: 'Custom quotation' },
-      { id: 'web-hosting', label: 'Web hosting', desc: 'Managed, secure hosting & support', price: null, priceLabel: 'Custom quotation' },
-      { id: 'domains', label: 'Domain registration', desc: 'Find, register and connect your domain', price: null, priceLabel: 'Custom quotation' },
-      { id: 'seo', label: 'Search engine optimisation (SEO)', desc: 'Local SEO Boost & technical fixes', price: 800, priceLabel: 'From $800' },
-      { id: 'digital-marketing', label: 'Digital marketing', desc: 'Campaigns, ads & social content', price: null, priceLabel: 'From $1,200/mo plan or custom' },
-      { id: 'branding', label: 'Graphic design & branding', desc: 'Brand Starter: logo, guide & assets', price: 900, priceLabel: 'From $900' },
-      { id: 'media-production', label: 'Media production', desc: 'Video, audio & visual brand assets', price: null, priceLabel: 'Custom quotation' },
-      { id: 'automation', label: 'Business automation', desc: 'Automation Setup (up to 3 workflows)', price: 1200, priceLabel: 'From $1,200' },
-      { id: 'artificial-intelligence', label: 'Artificial intelligence', desc: 'AI Chat Assistant trained on your site', price: 1800, priceLabel: 'From $1,800' },
-      { id: 'tech-consulting', label: 'Tech consulting', desc: 'Plain-English technical advisory', price: null, priceLabel: 'Custom quotation' }
+      { id: 'social-media', label: 'Social media management', desc: 'Planning, content and publishing' },
+      { id: 'strategy', label: 'Strategy & market intelligence', desc: 'Research, positioning and planning' },
+      { id: 'websites', label: 'Website design & development', desc: 'Responsive site you can edit yourself' },
+      { id: 'ecommerce', label: 'E-commerce development', desc: 'Online store setup, payments & shipping' },
+      { id: 'mobile-apps', label: 'Mobile app development', desc: 'iOS & Android app build' },
+      { id: 'web-hosting', label: 'Web hosting', desc: 'Managed, secure hosting & support' },
+      { id: 'domains', label: 'Domain registration', desc: 'Find, register and connect your domain' },
+      { id: 'seo', label: 'Search engine optimisation (SEO)', desc: 'Local search and technical fixes' },
+      { id: 'digital-marketing', label: 'Digital marketing', desc: 'Campaigns, ads & social content' },
+      { id: 'branding', label: 'Graphic design & branding', desc: 'Logo, brand guide and assets' },
+      { id: 'media-production', label: 'Media production', desc: 'Video, audio & visual brand assets' },
+      { id: 'automation', label: 'Business automation', desc: 'Follow-ups, reminders and connected tools' },
+      { id: 'artificial-intelligence', label: 'Artificial intelligence', desc: 'A chat assistant that knows your business' },
+      { id: 'tech-consulting', label: 'Tech consulting', desc: 'Plain-English technical advisory' }
     ];
 
-    const budgets = ['Under $1,000', '$1,000 – $2,500', '$2,500 – $5,000', '$5,000 – $10,000', '$10,000+', 'Monthly plan (from $500/mo)', 'Not sure yet'];
+    const budgets = ['Under $1,000', '$1,000 – $2,500', '$2,500 – $5,000', '$5,000 – $10,000', '$10,000+', 'Let’s discuss'];
     const timelines = ['As soon as possible', 'Within 2–4 weeks', 'Within 1–2 months', 'Flexible / planning ahead'];
     const stepNames = ['Goal', 'Services', 'Details', 'Timeline', 'Review', 'Submit'];
 
@@ -40,7 +42,7 @@
       goal: '',
       services: [],
       details: {
-        webPages: 'Up to 7 pages (Launch website)',
+        webPages: 'Up to 7 pages',
         webBooking: 'Yes, booking or enquiry form',
         webContent: 'I have draft text & images',
         webDomain: 'Yes, I already have a domain',
@@ -81,13 +83,7 @@
     const stepperEl = root.querySelector('#cfg-stepper');
     const doneEl = root.querySelector('#cfg-done');
 
-    const calcTotals = () => {
-      const picked = services.filter(s => state.services.includes(s.id));
-      const priced = picked.filter(s => typeof s.price === 'number');
-      const unpriced = picked.filter(s => s.price === null);
-      const sum = priced.reduce((acc, s) => acc + s.price, 0);
-      return { picked, priced, unpriced, sum };
-    };
+    const pickedServices = () => services.filter(s => state.services.includes(s.id));
 
     const renderStepper = () => {
       stepperEl.innerHTML = stepNames.map((n, idx) => {
@@ -98,20 +94,19 @@
     };
 
     const renderSummary = () => {
-      const { picked, priced, unpriced, sum } = calcTotals();
+      const picked = pickedServices();
       const goalObj = goals.find(g => g.id === state.goal);
       summaryEl.innerHTML = `
         <div class="cfg-sum-list">
           <div class="cfg-sum-row"><span>Goal</span><strong>${goalObj ? goalObj.label : 'Not picked yet'}</strong></div>
           <div class="cfg-sum-row"><span>Services</span><strong>${picked.length} selected</strong></div>
-          ${picked.map(s => `<div class="cfg-sum-row"><span>${s.label}</span><strong>${s.price ? '$' + s.price.toLocaleString('en-US') + '+' : 'Custom'}</strong></div>`).join('')}
+          ${picked.map(s => `<div class="cfg-sum-row"><span>${s.label}</span></div>`).join('')}
           ${state.budget ? `<div class="cfg-sum-row"><span>Budget</span><strong>${state.budget}</strong></div>` : ''}
           ${state.timeline ? `<div class="cfg-sum-row"><span>Timeline</span><strong>${state.timeline}</strong></div>` : ''}
         </div>
         <div class="cfg-total-box">
-          <span>Indicative starting prices (USD)</span>
-          <strong>${priced.length ? 'From $' + sum.toLocaleString('en-US') + (unpriced.length ? ' + custom' : '') : (unpriced.length ? 'Custom quotation' : 'Select services')}</strong>
-          <p class="caption" style="color:#A5B4CE;margin-top:6px">Not a binding quote. Published starting prices only — add-ons are quoted in writing before work starts.</p>
+          <span>What happens next</span>
+          <p class="caption" style="color:#CBD5E1;margin-top:6px">We read your brief and reply within one business day with a written scope and price.</p>
         </div>
         <button type="button" class="btn second sm" data-clear-draft style="width:100%">Start fresh</button>`;
     };
@@ -148,13 +143,13 @@
         panel.innerHTML = `
           <span class="stepno">Step 2 of 6</span>
           <h2 class="h3-size">Select the services you need</h2>
-          <p class="muted" style="margin-top:6px">Pick one or more. Starting prices shown are our published one-off packages.</p>
+          <p class="muted" style="margin-top:6px">Pick one or more. You can change this at any time.</p>
           <p class="err" id="cfg-err" role="alert"></p>
           <div class="cfg-choices">
             ${services.map(sv => `
               <label class="cfg-opt">
                 <input type="checkbox" name="cfg-svc" value="${sv.id}" ${state.services.includes(sv.id) ? 'checked' : ''}>
-                <span><b>${sv.label}</b><small>${sv.desc}</small><span class="price-tag">${sv.priceLabel}</span></span>
+                <span><b>${sv.label}</b><small>${sv.desc}</small></span>
               </label>`).join('')}
           </div>
           ${navBar(true, 'Customise requirements')}`;
@@ -168,7 +163,7 @@
         panel.innerHTML = `
           <span class="stepno">Step 3 of 6</span>
           <h2 class="h3-size">Tailor your requirements</h2>
-          <p class="muted" style="margin-top:6px">Answer only what applies so we can prepare a sharper written estimate. No unpriced add-on fees are invented here.</p>
+          <p class="muted" style="margin-top:6px">Answer only what applies, so we can prepare a sharper proposal.</p>
           <div style="margin-top:20px">
             ${hasWeb ? `
               <div class="cfg-qblock">
@@ -176,7 +171,7 @@
                 <div class="fields" style="margin:0">
                   <label>Approximate number of pages
                     <select data-d="webPages">
-                      ${['1–3 pages (simple landing)', 'Up to 7 pages (Launch website)', '8–15 pages', '15+ pages / custom'].map(v => `<option ${state.details.webPages === v ? 'selected' : ''}>${v}</option>`).join('')}
+                      ${['1–3 pages (simple landing)', 'Up to 7 pages', '8–15 pages', '15+ pages / custom'].map(v => `<option ${state.details.webPages === v ? 'selected' : ''}>${v}</option>`).join('')}
                     </select>
                   </label>
                   <label>Booking or enquiry functionality
@@ -263,7 +258,7 @@
         panel.innerHTML = `
           <span class="stepno">Step 4 of 6</span>
           <h2 class="h3-size">Budget and launch timeline</h2>
-          <p class="muted" style="margin-top:6px">Helps us recommend the cleanest scope — fixed one-off package or monthly plan.</p>
+          <p class="muted" style="margin-top:6px">This helps us recommend the right scope.</p>
           <p class="err" id="cfg-err" role="alert"></p>
           <div style="margin-top:18px">
             <h3 class="h4-size">Approximate budget (USD)</h3>
@@ -280,7 +275,7 @@
       }
 
       if (s === 5) {
-        const { picked, priced, unpriced, sum } = calcTotals();
+        const picked = pickedServices();
         const goalObj = goals.find(g => g.id === state.goal);
         panel.innerHTML = `
           <span class="stepno">Step 5 of 6</span>
@@ -292,12 +287,7 @@
           </div>
           <div class="cfg-qblock">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><h4>Selected services (${picked.length})</h4><button type="button" class="btn ghost sm" data-goto="2">Edit</button></div>
-            ${picked.map(sv => `<div class="studio-row"><span>${sv.label}</span><strong>${sv.priceLabel}</strong></div>`).join('')}
-          </div>
-          <div class="cfg-qblock">
-            <h4>Indicative starting total</h4>
-            <p style="font-size:20px;font-weight:700;color:var(--ink)">${priced.length ? 'From $' + sum.toLocaleString('en-US') + (unpriced.length ? ' + custom quoted items' : '') : 'Custom quotation'}</p>
-            <p class="small muted" style="margin-top:6px">This is an indicative starting point based only on published packages, not a confirmed quote or paid order. We reply within one business day with a written scope and final price.</p>
+            ${picked.map(sv => `<div class="studio-row"><span>${sv.label}</span></div>`).join('')}
           </div>
           ${navBar(true, 'Continue to submit')}`;
         return;
@@ -306,7 +296,7 @@
       if (s === 6) {
         panel.innerHTML = `
           <span class="stepno">Step 6 of 6</span>
-          <h2 class="h3-size">Where should we send your written quote?</h2>
+          <h2 class="h3-size">Where should we send your proposal?</h2>
           <p class="muted" style="margin-top:6px">No account required. We use your details only to prepare and reply to this request.</p>
           <p class="err" id="cfg-err" role="alert"></p>
           <form id="cfg-submit-form" novalidate>
@@ -314,7 +304,7 @@
               <label>Full name *<input id="cfg-name" name="name" autocomplete="name" required></label>
               <label>Business name<input id="cfg-biz" name="business" autocomplete="organization"></label>
               <label>Email *<input id="cfg-email" name="email" type="email" autocomplete="email" required></label>
-              <label>Phone (optional)<input id="cfg-phone" name="phone" type="tel" autocomplete="tel"></label>
+              <label>Phone / WhatsApp (optional)<input id="cfg-phone" name="phone" type="tel" autocomplete="tel"></label>
               <label class="wide">Preferred contact method
                 <select id="cfg-pref" name="preferred_contact">
                   <option>Email</option>
@@ -329,19 +319,18 @@
               <button type="button" class="btn second" data-prev>Back to review</button>
               <button type="submit" class="btn lg"><span>Submit project request</span><svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
             </div>
-            <p class="caption" style="margin-top:12px">Estimate request only — no payment is taken today. See our <a href="privacy.html">privacy policy</a>.</p>
+            <p class="caption" style="margin-top:12px">This is an enquiry only. No payment is taken. See our <a href="privacy.html">privacy policy</a>.</p>
           </form>`;
       }
     };
 
     const buildSummaryText = (name, biz, email, phone, pref, desc) => {
-      const { picked, priced, unpriced, sum } = calcTotals();
+      const picked = pickedServices();
       const goalObj = goals.find(g => g.id === state.goal);
       return [
         'DETAILLZ PROJECT REQUEST',
         'Goal: ' + (goalObj ? goalObj.label : '—'),
-        'Services: ' + picked.map(s => s.label + ' (' + s.priceLabel + ')').join(', '),
-        'Indicative published total: ' + (priced.length ? 'From $' + sum.toLocaleString('en-US') + (unpriced.length ? ' + custom' : '') : 'Custom quotation'),
+        'Services: ' + picked.map(s => s.label).join(', '),
         'Budget: ' + (state.budget || 'Not specified'),
         'Timeline: ' + (state.timeline || 'Not specified'),
         '---',

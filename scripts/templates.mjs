@@ -1,4 +1,10 @@
-import { SITE, ICONS, SERVICE_GROUPS, SERVICES } from './data.mjs';
+import fs from 'node:fs';
+import crypto from 'node:crypto';
+import { SITE, ICONS, SERVICES } from './data.mjs';
+import { EXPERTISE } from './content.mjs';
+
+// Content-based version tag, so browsers fetch a changed file straight away
+const v = rel => `${rel}?v=${crypto.createHash('md5').update(fs.readFileSync(rel, 'utf8').replace(/\r\n/g, '\n')).digest('hex').slice(0, 8)}`;
 
 export const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -29,19 +35,10 @@ export function breadcrumbSchema(items) {
 }
 
 export function headerHtml(base, current) {
-  const megaCols = SERVICE_GROUPS.map(g => {
-    const list = SERVICES.filter(s => s.group === g.id);
-    return `<div class="mega-col"><h3>${esc(g.title)}</h3><ul>${
-      list.map(s => `<li><a href="${base}services/${s.slug}.html"><strong>${esc(s.shortName)}</strong><span>${esc(s.navDesc)}</span></a></li>`).join('')
-    }</ul></div>`;
-  }).join('');
-
-  const drawerGroups = SERVICE_GROUPS.map(g => {
-    const list = SERVICES.filter(s => s.group === g.id);
-    return `<div class="drawer-sub-group"><h4>${esc(g.title)}</h4>${
-      list.map(s => `<a href="${base}services/${s.slug}.html">${esc(s.shortName)}</a>`).join('')
-    }</div>`;
-  }).join('');
+  const areaLink = e => `<li><a href="${base}services/${e.page}.html"><strong>${esc(e.name)}</strong><span>${esc(e.tags.join(', '))}</span></a></li>`;
+  const megaCols = [EXPERTISE.slice(0, 3), EXPERTISE.slice(3, 5), EXPERTISE.slice(5)]
+    .map(col => `<div class="mega-col"><ul>${col.map(areaLink).join('')}</ul></div>`).join('');
+  const drawerGroups = `<div class="drawer-sub-group">${EXPERTISE.map(e => `<a href="${base}services/${e.page}.html">${esc(e.name)}</a>`).join('')}</div>`;
 
   const isCurrent = id => current === id ? ' aria-current="page"' : '';
 
@@ -58,15 +55,15 @@ export function headerHtml(base, current) {
             Services ${ICONS.chevDown}
           </button>
         </li>
-        <li><a class="nav-link" href="${base}work.html"${isCurrent('work')}>Work</a></li>
-        <li><a class="nav-link" href="${base}studio.html"${isCurrent('studio')}>Studio</a></li>
-        <li><a class="nav-link" href="${base}pricing.html"${isCurrent('pricing')}>Pricing</a></li>
-        <li><a class="nav-link" href="${base}about.html"${isCurrent('about')}>About</a></li>
-        <li><a class="nav-link" href="${base}blog.html"${isCurrent('blog')}>Blog</a></li>
+        <li><a class="nav-link" href="${base}work.html"${isCurrent('work')}>Our work</a></li>
+        <li><a class="nav-link" href="${base}approach.html"${isCurrent('approach')}>Our approach</a></li>
+        <li><a class="nav-link" href="${base}pricing.html"${isCurrent('packages')}>Packages</a></li>
+        <li><a class="nav-link" href="${base}about.html"${isCurrent('about')}>About us</a></li>
+        <li><a class="nav-link" href="${base}blog.html"${isCurrent('blog')}>Insights</a></li>
       </ul>
     </nav>
     <div class="top-actions">
-      <a class="btn" href="${base}contact.html">Get a free estimate</a>
+      <a class="btn" href="${base}contact.html">Start your project</a>
       <button class="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
         <span class="bars"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></span>
         <span class="x"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span>
@@ -81,11 +78,11 @@ export function headerHtml(base, current) {
     <div class="mega-cta">
       <div>
         <h4>Not sure where to start?</h4>
-        <p style="margin-top:6px">Use our 6-step project builder to combine services and see published starting prices.</p>
+        <p style="margin-top:6px">Tell us where you are today and where you want to go. We will help you find the right approach.</p>
       </div>
       <div style="display:grid;gap:8px;width:100%">
-        <a class="btn" href="${base}build.html">Build your project ${ICONS.arrow}</a>
-        <a class="btn second" href="${base}services.html" style="border-color:rgba(255,255,255,.3)">All 12 services</a>
+        <a class="btn" href="${base}contact.html">Request a custom proposal</a>
+        <a class="btn second" href="${base}services.html" style="border-color:rgba(255,255,255,.3)">All services</a>
       </div>
     </div>
   </div>
@@ -99,21 +96,19 @@ export function headerHtml(base, current) {
         Services ${ICONS.chevDown}
       </button>
       <div class="drawer-sub" id="drawer-services-sub" hidden>
-        <a class="more" href="${base}services.html" style="color:var(--indigo);min-height:40px">view all 12 services ${ICONS.arrow}</a>
+        <a class="more" href="${base}services.html" style="color:var(--indigo);min-height:40px">View all services ${ICONS.arrow}</a>
         ${drawerGroups}
       </div>
     </li>
-    <li><a class="drawer-link" href="${base}work.html"${isCurrent('work')}>Work</a></li>
-    <li><a class="drawer-link" href="${base}studio.html"${isCurrent('studio')}>Studio</a></li>
-    <li><a class="drawer-link" href="${base}pricing.html"${isCurrent('pricing')}>Pricing</a></li>
-    <li><a class="drawer-link" href="${base}build.html"${isCurrent('build')}>Build your project</a></li>
-    <li><a class="drawer-link" href="${base}about.html"${isCurrent('about')}>About</a></li>
-    <li><a class="drawer-link" href="${base}blog.html"${isCurrent('blog')}>Blog</a></li>
+    <li><a class="drawer-link" href="${base}work.html"${isCurrent('work')}>Our work</a></li>
+    <li><a class="drawer-link" href="${base}approach.html"${isCurrent('approach')}>Our approach</a></li>
+    <li><a class="drawer-link" href="${base}pricing.html"${isCurrent('packages')}>Packages</a></li>
+    <li><a class="drawer-link" href="${base}about.html"${isCurrent('about')}>About us</a></li>
+    <li><a class="drawer-link" href="${base}blog.html"${isCurrent('blog')}>Insights</a></li>
     <li><a class="drawer-link" href="${base}contact.html"${isCurrent('contact')}>Contact</a></li>
   </ul>
   <div class="drawer-cta">
-    <a class="btn lg" href="${base}contact.html">Get a free estimate ${ICONS.arrow}</a>
-    <a class="btn second lg" href="${base}build.html">Build your project</a>
+    <a class="btn lg" href="${base}contact.html">Start your project</a>
   </div>
   <div class="drawer-meta">
     <p>We reply within one business day.</p>
@@ -122,13 +117,16 @@ export function headerHtml(base, current) {
 </div>`;
 }
 
-export function ctaBand(base, heading = 'Need more information or want to get started?') {
-  return `<section class="sec cta pulse-cta-strip" aria-labelledby="cta-band-h">
+export function ctaBand(base) {
+  return `<section class="sec ink in-cta" aria-labelledby="cta-band-h">
   <div class="wrap">
-    <h2 id="cta-band-h" data-r>${esc(heading)}</h2>
-    <div class="pulse-cta-actions" data-r>
-      <a class="btn lg" href="${base}contact.html">Get in touch ${ICONS.arrow}</a>
-      <a class="btn second lg" href="${base}build.html">Build your project</a>
+    <h2 class="in-big" id="cta-band-h" data-r>Let’s create something extraordinary.</h2>
+    <div data-r>
+      <p class="lead">Have an idea? Planning a launch? Ready to take your brand to the next level? Whatever your next move, we’re ready to explore it with you.</p>
+      <div class="btns">
+        <a class="btn lg" href="${base}contact.html">Start your project</a>
+        <a class="btn second lg" href="mailto:${SITE.email}">Email ${SITE.email}</a>
+      </div>
     </div>
   </div>
 </section>`;
@@ -139,40 +137,31 @@ export function footerHtml(base, showMobileBar = true) {
   <div class="wrap foot-top">
     <div class="brand">
       <img src="${base}img/brand/detaillz-horizontal-reversed.png" alt="Detaillz" width="240" height="52" loading="lazy">
-      <p>Every detail, handled. Detaillz builds and runs your website, brand and content, so you can focus on running your business.</p>
+      <p>A creative digital studio bringing strategy, design and technology together to build brands that matter.</p>
+      <p class="foot-tag">Every detail, handled.</p>
       <span class="foot-status"><i aria-hidden="true"></i>Replies within 1 business day</span>
     </div>
-    <nav aria-label="Services">
-      <h2 class="label">Services</h2>
+    <nav aria-label="Explore">
+      <h2 class="label">Explore</h2>
       <ul>
-        <li><a href="${base}services/websites.html">Websites</a></li>
-        <li><a href="${base}services/ecommerce.html">Online stores</a></li>
-        <li><a href="${base}services/seo.html">SEO</a></li>
-        <li><a href="${base}services/digital-marketing.html">Digital marketing</a></li>
-        <li><a href="${base}services/branding.html">Branding</a></li>
-        <li><a href="${base}services/automation.html">Automation</a></li>
-        <li><a href="${base}services/artificial-intelligence.html">AI assistants</a></li>
-      </ul>
-    </nav>
-    <nav aria-label="Studio">
-      <h2 class="label">Detaillz</h2>
-      <ul>
-        <li><a href="${base}work.html">Work</a></li>
-        <li><a href="${base}studio.html">Detaillz Studio</a></li>
-        <li><a href="${base}build.html">Build your project</a></li>
-        <li><a href="${base}pricing.html">Pricing</a></li>
-        <li><a href="${base}about.html">About</a></li>
-        <li><a href="${base}blog.html">Blog</a></li>
+        <li><a href="${base}index.html">Home</a></li>
+        <li><a href="${base}about.html">About us</a></li>
+        <li><a href="${base}work.html">Our work</a></li>
+        <li><a href="${base}approach.html">Our approach</a></li>
+        <li><a href="${base}pricing.html">Packages</a></li>
+        <li><a href="${base}blog.html">Insights</a></li>
         <li><a href="${base}contact.html">Contact</a></li>
       </ul>
+    </nav>
+    <nav aria-label="Our expertise">
+      <h2 class="label">Our expertise</h2>
+      <ul>${EXPERTISE.map(e => `<li><a href="${base}services/${e.page}.html">${esc(e.name)}</a></li>`).join('')}</ul>
     </nav>
     <div class="reach">
       <h2 class="label">Contact</h2>
       <a href="mailto:${SITE.email}">${SITE.email}</a>
       <p class="small muted">We reply within one business day.</p>
       <a href="${SITE.bookingUrl}">Book a call</a>
-      <a href="${SITE.portalUrl}">Client login</a>
-      <a href="${SITE.catalogueUrl}">Task catalogue</a>
     </div>
   </div>
   <div class="legal-band">
@@ -180,15 +169,15 @@ export function footerHtml(base, showMobileBar = true) {
       <div class="legal small">
         <span>&copy; 2026 Detaillz. All rights reserved.</span>
         <div>
-          <a href="${base}privacy.html">privacy policy</a>
-          <a href="${base}terms.html">terms</a>
-          <a href="#top">back to top</a>
+          <a href="${base}privacy.html">Privacy policy</a>
+          <a href="${base}terms.html">Terms &amp; conditions</a>
+          <a href="#top">Back to top</a>
         </div>
       </div>
     </div>
   </div>
 </footer>
-${showMobileBar ? `<div class="mobile-bar" id="mobile-bar"><a class="btn" href="${base}contact.html">Get a free estimate ${ICONS.arrow}</a></div>` : ''}`;
+${showMobileBar ? `<div class="mobile-bar" id="mobile-bar"><a class="btn" href="${base}contact.html">Start your project</a></div>` : ''}`;
 }
 
 export function layout({
@@ -234,6 +223,7 @@ ${headExtra}
 <link rel="stylesheet" href="${base}css/site.css">
 <link rel="stylesheet" href="${base}css/features.css">
 <link rel="stylesheet" href="${base}css/pulse-theme.css">
+<link rel="stylesheet" href="${base}${v('css/inside.css')}">
 ${styles.map(s => `<link rel="stylesheet" href="${base}${s}">\n`).join('')}<script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">${JSON.stringify(schemas.length === 1 ? schemas[0] : schemas)}</script>
 </head>
@@ -245,6 +235,7 @@ ${content}
 ${footerHtml(base, showMobileBar)}
 <script src="${base}js/site.js" defer></script>
 <script src="${base}js/showcase.js" defer></script>
+<script src="${base}${v('js/inside.js')}" defer></script>
 ${scripts.map(s => `<script src="${base}${s}" defer></script>`).join('\n')}
 </body>
 </html>

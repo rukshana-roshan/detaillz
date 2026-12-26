@@ -32,23 +32,20 @@
       }
       const sp = new URLSearchParams(location.search);
       const map = {
-        websites: 'need-website', ecommerce: 'need-store', 'mobile-apps': 'need-app',
-        'web-hosting': 'need-hosting', domains: 'need-hosting', seo: 'need-seo',
-        'digital-marketing': 'need-marketing', branding: 'need-branding',
-        'media-production': 'need-marketing', automation: 'need-automation',
-        'artificial-intelligence': 'need-ai', 'tech-consulting': 'need-consulting',
-        studio: 'need-studio'
+        branding: 'need-branding', 'media-production': 'need-branding', 'social-media': 'need-social',
+        'digital-marketing': 'need-marketing', seo: 'need-marketing', strategy: 'need-marketing',
+        websites: 'need-website', ecommerce: 'need-website', 'mobile-apps': 'need-website',
+        'web-hosting': 'need-technology', domains: 'need-technology', automation: 'need-technology',
+        'artificial-intelligence': 'need-technology', 'tech-consulting': 'need-technology', 'technology-support': 'need-technology'
       };
       const svc = sp.get('service');
       if (svc && map[svc]) {
         const el = document.getElementById(map[svc]);
         if (el) el.checked = true;
       }
-      const plan = sp.get('plan');
-      if (plan) {
-        const msg = form.querySelector('#est-message');
-        if (msg && !msg.value) msg.value = `Interested in the ${plan} monthly plan.\n`;
-      }
+      const pack = { launch: 'Launch', growth: 'Growth', elevate: 'Elevate' }[sp.get('package')];
+      const msg = form.querySelector('#est-message');
+      if (pack && msg && !msg.value) msg.value = `I’m interested in the ${pack} package.\n`;
     };
     preset();
     addEventListener('hashchange', preset);
@@ -85,12 +82,16 @@
 
       const data = new FormData(form);
       data.append('source', 'contact_quick');
+      // The server keeps name, contact details, needs and message, so the budget travels in the message
+      const note = (data.get('message') || '').trim();
+      data.set('message', 'Estimated budget (USD): ' + data.get('budget') + (note ? '\n\n' + note : ''));
+      data.delete('budget');
       lastData = data;
       const summary = [
         'I need: ' + picked().join(', '),
         'Name: ' + data.get('name'),
         'Email: ' + data.get('email'),
-        data.get('phone') && 'Phone: ' + data.get('phone'),
+        data.get('phone') && 'Phone / WhatsApp: ' + data.get('phone'),
         data.get('business') && 'Business: ' + data.get('business'),
         data.get('message') && '\n' + data.get('message')
       ].filter(Boolean).join('\n');
@@ -114,7 +115,7 @@
 
       submitting = false;
       sendBtn.disabled = false;
-      sendLabel.textContent = 'Send my request';
+      sendLabel.textContent = 'Send enquiry';
 
       form.hidden = true;
       done.hidden = false;
@@ -132,7 +133,7 @@
         if (reason) reason.textContent = serverMsg;
       }
       done.querySelector('.msg').textContent = summary;
-      done.querySelector('[data-mail]').href = 'mailto:hello@detaillz.com?subject=' + encodeURIComponent('Free estimate request') + '&body=' + encodeURIComponent(summary);
+      done.querySelector('[data-mail]').href = 'mailto:hello@detaillz.com?subject=' + encodeURIComponent('Project enquiry') + '&body=' + encodeURIComponent(summary);
       done.focus();
       done.scrollIntoView({ block: 'center', behavior: smooth });
     };
